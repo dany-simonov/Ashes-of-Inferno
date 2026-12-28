@@ -27,12 +27,30 @@ VAR rune_angel = 0
 VAR rep_cult = 0
 VAR rep_pyro = 0
 VAR rep_kriptos = 0
-VAR debt_korvus = 1
+VAR debt_korvus = 0
 VAR trust_ariel = 0
 
-// Кодекс (записи, открытые по ходу чтения — список ID через запятую)
-VAR codex_unlocked = "world_three_levels,faction_korvus"
+// Кодекс (записи, открытые по ходу чтения — изначально пуст, без спойлеров!)
+VAR codex_unlocked = ""
 
 // Флаги технических демонстрационных развилок
 VAR took_plate = false
 VAR demo_rest_done = false
+
+// Безопасное ограничение характеристик (чтобы математика Ink не уходила за рамки)
+=== function clamp_body() ===
+{ body < 0:
+    ~ body = 0
+}
+{ body > 4:
+    ~ body = 4
+}
+
+=== function clamp_mind() ===
+{ ash_mind < 0:
+    ~ ash_mind = 0
+}
+{ ash_mind > 100:
+    ~ ash_mind = 100
+}
+
