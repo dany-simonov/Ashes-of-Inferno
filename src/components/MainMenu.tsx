@@ -2,6 +2,12 @@ import { BookOpen, Bookmark, Feather, Settings, Volume2, VolumeX } from 'lucide-
 import type { SaveSlot } from '../types/game';
 import { formatSaveDate } from '../engine/saveStore';
 import { audioEngine } from '../engine/audioEngine';
+import {
+  OrnamentalDivider,
+  RuneCrest,
+  StoneButtonCorners,
+  VerticalRuneRail,
+} from './Ornaments';
 
 interface MainMenuProps {
   latestSave: SaveSlot | null;
@@ -17,13 +23,14 @@ interface MainMenuProps {
 interface MenuButtonProps {
   label: string;
   hint?: string;
+  rune: string;
   primary?: boolean;
   disabled?: boolean;
   icon: React.ReactNode;
   onClick: () => void;
 }
 
-function MenuButton({ label, hint, primary, disabled, icon, onClick }: MenuButtonProps) {
+function MenuButton({ label, hint, rune, primary, disabled, icon, onClick }: MenuButtonProps) {
   return (
     <button
       type="button"
@@ -35,38 +42,56 @@ function MenuButton({ label, hint, primary, disabled, icon, onClick }: MenuButto
         onClick();
       }}
       className={[
-        'group relative flex w-full max-w-[340px] items-center justify-between gap-4 border px-5 py-3.5 text-left transition-all duration-300',
+        'group relative flex w-full max-w-[360px] items-center justify-between gap-4 px-5 py-3.5 text-left',
         disabled
-          ? 'cursor-not-allowed border-white/5 bg-white/[0.015] text-[#59534b]'
+          ? 'cursor-not-allowed stone-choice-locked text-[#59534b]'
           : primary
-            ? 'border-[#c47a44]/45 bg-[#c47a44]/[0.09] text-[#f3ece0] hover:border-[#c47a44]/85 hover:bg-[#c47a44]/[0.16] hover:pl-6'
-            : 'border-white/10 bg-[#0d0f13]/55 text-[#dfd7c9] hover:border-[#c47a44]/50 hover:bg-[#14171c]/80 hover:text-[#f6efe3] hover:pl-6',
+            ? 'stone-btn-primary text-[#f5ede0] hover:pl-6'
+            : 'stone-btn text-[#e2dacb] hover:text-[#f8f1e4] hover:pl-6',
       ].join(' ')}
     >
-      {/* Скользящая медная метка слева */}
+      {!disabled && <StoneButtonCorners active={primary} />}
+
+      {/* Скользящая медная руна-прожилка слева */}
       {!disabled && (
         <span
           className={[
-            'absolute left-0 top-1/2 h-0 w-[2px] -translate-y-1/2 bg-[#c47a44] transition-all duration-300 group-hover:h-3/5',
+            'absolute left-0 top-1/2 h-0 w-[2px] -translate-y-1/2 bg-[#d8894c] shadow-[0_0_8px_rgba(216,137,76,0.7)] transition-all duration-300 group-hover:h-3/5',
             primary ? 'h-2/5' : '',
           ].join(' ')}
         />
       )}
 
-      <div className="flex flex-col">
+      <div className="flex items-center gap-3.5">
         <span
           className={[
-            'text-[15px] tracking-[0.06em] uppercase',
-            primary ? 'font-medium' : 'font-normal',
+            'flex h-7 w-7 shrink-0 items-center justify-center border text-[13px] transition-all duration-300',
+            disabled
+              ? 'border-white/8 text-[#4a443d]'
+              : primary
+                ? 'border-[#c47a44]/60 bg-[#120d0a]/75 text-[#e4a36a] rune-glow'
+                : 'border-white/12 bg-black/35 text-[#9c8c78] rune-carved group-hover:border-[#c47a44]/55 group-hover:text-[#e09d63]',
           ].join(' ')}
+          aria-hidden="true"
         >
-          {label}
+          {rune}
         </span>
-        {hint && (
-          <span className="mt-0.5 text-[11px] tracking-[0.02em] text-[#90887b] group-hover:text-[#b4a894]">
-            {hint}
+
+        <div className="flex flex-col">
+          <span
+            className={[
+              'font-display text-[19px] tracking-[0.08em] uppercase leading-tight',
+              primary ? 'font-semibold' : 'font-medium',
+            ].join(' ')}
+          >
+            {label}
           </span>
-        )}
+          {hint && (
+            <span className="mt-0.5 text-[10.5px] tracking-[0.03em] text-[#968d80] group-hover:text-[#bfb19b]">
+              {hint}
+            </span>
+          )}
+        </div>
       </div>
 
       <span
@@ -75,8 +100,8 @@ function MenuButton({ label, hint, primary, disabled, icon, onClick }: MenuButto
           disabled
             ? 'text-[#48433c]'
             : primary
-              ? 'text-[#c47a44] group-hover:translate-x-0.5'
-              : 'text-[#7f786d] group-hover:translate-x-0.5 group-hover:text-[#c47a44]',
+              ? 'text-[#d89054] group-hover:translate-x-0.5'
+              : 'text-[#847c70] group-hover:translate-x-0.5 group-hover:text-[#d89054]',
         ].join(' ')}
       >
         {icon}
@@ -97,10 +122,13 @@ export function MainMenu({
 }: MainMenuProps) {
   return (
     <div className="relative z-20 flex h-full w-full flex-col justify-between px-10 py-10 md:px-16 md:py-12 lg:px-24">
+      <VerticalRuneRail side="right" />
+
       {/* Верхняя тихая полоса */}
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3 text-[11px] tracking-[0.26em] text-[#958d80] uppercase">
+        <div className="flex items-center gap-3 text-[11px] tracking-[0.26em] text-[#a09585] uppercase">
           <span className="inline-block h-[1px] w-7 bg-[#c47a44]/60" />
+          <span className="text-[#c47a44]/85 rune-carved">ᛉ</span>
           <span>Интерактивная книга</span>
         </div>
 
@@ -110,7 +138,7 @@ export function MainMenu({
             audioEngine.playSfx('click');
             onToggleMute();
           }}
-          className="flex items-center gap-2 border border-white/10 bg-[#0d0f13]/60 px-3.5 py-2 text-[11px] tracking-[0.14em] text-[#b4ab9d] uppercase backdrop-blur-sm transition hover:border-[#c47a44]/50 hover:text-[#f0e9dc]"
+          className="stone-btn-ghost flex items-center gap-2 px-3.5 py-2 text-[11px] tracking-[0.14em] text-[#c2b8a8] uppercase hover:text-[#f3ece0]"
           title={muted ? 'Включить музыку' : 'Выключить музыку'}
         >
           {muted ? <VolumeX className="h-3.5 w-3.5 text-[#8a8275]" /> : <Volume2 className="h-3.5 w-3.5 text-[#c47a44]" />}
@@ -120,35 +148,31 @@ export function MainMenu({
 
       {/* Центральный блок — Заголовок и меню */}
       <div className="my-auto max-w-[540px] animate-fade-rise">
-        <div className="mb-3 flex items-center gap-2.5 text-[11px] tracking-[0.32em] text-[#c47a44]/90 uppercase">
-          <span>ᛉ</span>
-          <span>Три уровня пепла</span>
-        </div>
+        <RuneCrest className="mb-3" />
 
         <h1
-          className="font-display text-5xl font-medium tracking-[0.06em] text-[#f2ebe0] uppercase sm:text-6xl lg:text-[76px] lg:leading-[0.98]"
-          style={{ textShadow: '0 8px 40px rgba(0, 0, 0, 0.85)' }}
+          className="font-display text-5xl font-medium tracking-[0.08em] text-[#f2ebe0] uppercase sm:text-6xl lg:text-[78px] lg:leading-[0.96]"
+          style={{
+            textShadow: '0 2px 0 rgba(0,0,0,0.95), 0 10px 44px rgba(0, 0, 0, 0.9)',
+          }}
         >
           Пепел
           <br />
           Инферно
         </h1>
 
-        <p className="mt-5 max-w-[400px] font-serif text-[15px] italic leading-relaxed text-[#a8a092]">
+        <p className="mt-5 max-w-[410px] font-serif text-[15px] italic leading-relaxed text-[#b2a898]">
           Здесь сначала теряют имя, долги и привычку жалеть себя. Всё остальное остаётся внутри тумана.
         </p>
 
-        {/* Гравированный разделитель */}
-        <div className="my-8 flex max-w-[340px] items-center gap-3">
-          <span className="h-[1px] flex-1 bg-gradient-to-r from-[#c47a44]/55 to-transparent" />
-          <span className="h-1.5 w-1.5 rotate-45 border border-[#c47a44]/70 bg-[#c47a44]/20" />
-          <span className="h-[1px] w-16 bg-gradient-to-l from-white/15 to-transparent" />
-        </div>
+        {/* Резной разделитель с вензелями и руной */}
+        <OrnamentalDivider rune="ᛟ" align="left" className="my-7 max-w-[360px]" />
 
-        <nav className="flex flex-col gap-2.5" aria-label="Главное меню">
+        <nav className="flex flex-col gap-3" aria-label="Главное меню">
           {latestSave && (
             <MenuButton
               label="Продолжить"
+              rune="ᛉ"
               hint={`${latestSave.chapterTitle} · ${formatSaveDate(latestSave.timestamp)}`}
               primary
               icon={<BookOpen className="h-4 w-4" />}
@@ -158,6 +182,7 @@ export function MainMenu({
 
           <MenuButton
             label={latestSave ? 'Новая книга' : 'Начать чтение'}
+            rune="ᚲ"
             hint="Технический образец всех 5 форматов"
             primary={!latestSave}
             icon={<Feather className="h-4 w-4" />}
@@ -166,6 +191,7 @@ export function MainMenu({
 
           <MenuButton
             label="Сохранения"
+            rune="ᛃ"
             hint="Автосохранение и 3 слота"
             icon={<Bookmark className="h-4 w-4" />}
             onClick={onOpenSaves}
@@ -173,6 +199,7 @@ export function MainMenu({
 
           <MenuButton
             label="Кодекс"
+            rune="ᛞ"
             hint="Устройство мира, руны и силы"
             icon={<BookOpen className="h-4 w-4" />}
             onClick={onOpenCodex}
@@ -180,6 +207,7 @@ export function MainMenu({
 
           <MenuButton
             label="Настройки"
+            rune="ᚦ"
             hint="Шрифт, контраст, звук и атмосфера"
             icon={<Settings className="h-4 w-4" />}
             onClick={onOpenSettings}
@@ -188,15 +216,15 @@ export function MainMenu({
       </div>
 
       {/* Нижняя строка */}
-      <div className="flex items-end justify-between text-[11px] tracking-[0.12em] text-[#756e64]">
+      <div className="flex items-end justify-between text-[11px] tracking-[0.12em] text-[#7c7569]">
         <div className="flex items-center gap-4">
           <span>Пробел / Enter — дальше</span>
-          <span className="hidden text-[#4c4740] sm:inline">•</span>
+          <span className="hidden text-[#4c4740] sm:inline">◆</span>
           <span className="hidden sm:inline">1–4 — выбор</span>
-          <span className="hidden text-[#4c4740] sm:inline">•</span>
+          <span className="hidden text-[#4c4740] sm:inline">◆</span>
           <span className="hidden sm:inline">Esc — меню</span>
         </div>
-        <span className="uppercase tracking-[0.2em] text-[#6d665c]">v2.0 · Ink Engine</span>
+        <span className="uppercase tracking-[0.22em] text-[#7b7164]">ᛉ v0.4 · Ink Engine</span>
       </div>
     </div>
   );
