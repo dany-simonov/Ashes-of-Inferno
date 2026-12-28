@@ -1,0 +1,78 @@
+{
+  "places": {
+    "menu_hero": "/assets/places/menu_hero.jpg",
+    "ruins_mist": "/assets/places/ruins_mist.jpg",
+    "tunnel_light": "/assets/places/tunnel_light.jpg",
+    "kriptos_city": "/assets/places/kriptos_city.webp",
+    "tavern_ext": "/assets/places/tavern_ext.jpg",
+    "tavern_int": "/assets/places/tavern_int.jpg",
+    "campfire_rest": "/assets/places/campfire_rest.jpg",
+    "rain_quarter": "/assets/places/rain_quarter.jpg",
+    "ash_cemetery": "/assets/places/ash_cemetery.jpg",
+    "lower_crossing": "/assets/places/lower_crossing.jpg",
+    "ash_horizon": "/assets/places/ash_horizon.jpg",
+    "cave_gate": "/assets/places/cave_gate.png",
+    "flash_memory": "/assets/places/flash_memory.jpg"
+  },
+  "portraits": {
+    "korvus": {
+      "src": "/assets/portraits/korvus.jpg",
+      "name": "Корвус",
+      "role": "Путник-стервятник"
+    },
+    "hekata": {
+      "src": "/assets/portraits/hekata.jpg",
+      "name": "Геката",
+      "role": "Богиня Чёрного Ангела"
+    },
+    "helda": {
+      "src": "/assets/portraits/helda.webp",
+      "name": "Хельда",
+      "role": "Хозяйка «Ржавого Гвоздя»"
+    },
+    "ariel": {
+      "src": "/assets/portraits/ariel.png",
+      "name": "Ариэль",
+      "role": "Спутница с двойным дном"
+    },
+    "zakaria": {
+      "src": "/assets/portraits/zakaria.jpg",
+      "name": "Закария",
+      "role": "Правая Рука Секты"
+    },
+    "famir": {
+      "src": "/assets/portraits/famir.jpg",
+      "name": "Фамир",
+      "role": "Маг фиолетового дыма"
+    },
+    "ayato": {
+      "src": "/assets/portraits/ayato.webp",
+      "name": "Аято",
+      "role": "Наёмный клинок"
+    },
+    "terizla": {
+      "src": "/assets/portraits/terizla.jpg",
+      "name": "Тэризла",
+      "role": "Гончий наёмник"
+    },
+    "guardian": {
+      "src": "/assets/portraits/guardian.webp",
+      "name": "Стражник",
+      "role": "Врата Криптоса"
+    },
+    "troll": {
+      "src": "/assets/portraits/troll.jpg",
+      "name": "Падальщик",
+      "role": "Тварь Пепелища"
+    },
+    "traveler": {
+      "src": "/assets/portraits/traveler.jpg",
+      "name": "Безымянный",
+      "role": "Носитель клейма"
+    }
+  },
+  "music": {
+    "ash_theme": "/assets/music/ash_theme.mp3",
+    "kriptos_theme": "/assets/music/kriptos_theme.mp3"
+  }
+}
