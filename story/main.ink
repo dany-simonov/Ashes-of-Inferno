@@ -27,5 +27,9 @@ INCLUDE chapters/ch05/02_mid_river.ink
 INCLUDE chapters/ch05/03_bank_of_nav.ink
 INCLUDE chapters/ch05/03b_ash_lanterns.ink
 INCLUDE chapters/ch05/04_hall_of_names.ink
+INCLUDE chapters/ch06/01_lit_lanterns.ink
+INCLUDE chapters/ch06/02_hekata_descends.ink
+INCLUDE chapters/ch06/03_third_door.ink
+INCLUDE chapters/ch06/04_five_epilogues.ink
 
 -> ch01_opening

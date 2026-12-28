@@ -92,15 +92,15 @@ async function run() {
     await page.goto(url, { waitUntil: 'domcontentloaded' });
     await page.locator('h1', { hasText: 'Пепел' }).waitFor({ state: 'visible', timeout: 10000 });
     await page.waitForTimeout(450);
-    await assertText(page, 'v0.9');
+    await assertText(page, 'v1.0');
     await assertText(page, 'Глава I · Пробуждение в пепле');
     assert.equal(await page.getByRole('button', { name: /Продолжить/ }).count(), 0);
     await page.getByRole('button', { name: /Кодекс/ }).click();
     await page.waitForTimeout(220);
-    await assertText(page, 'Открыто записей: 0 / 30');
+    await assertText(page, 'Открыто записей: 0 / 33');
     await page.keyboard.press('Escape');
     await page.waitForTimeout(180);
-    console.log('PASS 1: Main menu v0.8 & empty Codex (0 / 30)');
+    console.log('PASS 1: Main menu v1.0 & empty Codex (0 / 33)');
 
     // 2. Запуск Главы I (0 рун, чистые Нити сил)
     await page.getByRole('button', { name: /Начать чтение/ }).click();
@@ -421,6 +421,54 @@ async function run() {
     await assertText(page, '7 рун');
     await page.screenshot({ path: path.join(shotsDir, 'ch05_04_ending.png') });
     console.log('PASS 10: Full browser playthrough completes Chapter 5 with ALL 7 RUNES!');
+
+    // 11. Финальная Глава VI («Цена Корвуса») -> Истинная концовка V из V!
+    await page.getByRole('button', { name: /Принять последний разговор/ }).click();
+    await page.waitForTimeout(350);
+    await assertText(page, 'Цена Корвуса');
+
+    let guard6 = 0;
+    let capturedDoor = false;
+    let capturedTrue = false;
+    while (guard6 < 60) {
+      guard6++;
+      const text = await page.locator('body').innerText();
+      if (text.includes('Вы завершили «Пепел Инферно»')) break;
+
+      if (!capturedDoor && text.includes('ТРЕТЬЯ ДВЕРЬ') && text.includes('Глухая плита')) {
+        capturedDoor = true;
+        await page.screenshot({ path: path.join(shotsDir, 'ch06_01_door.png') });
+      }
+      if (!capturedTrue && text.includes('ИСТИННАЯ КОНЦОВКА')) {
+        capturedTrue = true;
+        await page.screenshot({ path: path.join(shotsDir, 'ch06_02_true_name.png') });
+      }
+
+      const clickIf = async (re) => {
+        const l = page.getByRole('button', { name: re });
+        if ((await l.count()) > 0 && !(await l.first().isDisabled())) {
+          await l.first().click();
+          return true;
+        }
+        return false;
+      };
+
+      const clicked =
+        (await clickIf(/Сказать спокойно, что даже зажжённые фонари/)) ||
+        (await clickIf(/Выйти на прямой камень/)) ||
+        (await clickIf(/Произнести своё настоящее имя целиком/));
+
+      if (!clicked) {
+        const firstUnlocked = page.locator('main button:not([disabled])').last();
+        await firstUnlocked.click();
+      }
+      await page.waitForTimeout(160);
+    }
+
+    await assertText(page, 'Вы завершили «Пепел Инферно»');
+    await assertText(page, 'Настоящее имя');
+    await page.screenshot({ path: path.join(shotsDir, 'ch06_03_credits.png') });
+    console.log('PASS 11: Full browser playthrough unlocks TRUE ENDING «Настоящее имя» (V / V)!');
 
     assert.deepEqual(consoleErrors, [], `Console errors: ${consoleErrors.join('; ')}`);
     assert.deepEqual(pageErrors, [], `Page errors: ${pageErrors.join('; ')}`);

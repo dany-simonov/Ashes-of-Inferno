@@ -31,6 +31,10 @@ const chapterFiles = [
   'story/chapters/ch05/03_bank_of_nav.ink',
   'story/chapters/ch05/03b_ash_lanterns.ink',
   'story/chapters/ch05/04_hall_of_names.ink',
+  'story/chapters/ch06/01_lit_lanterns.ink',
+  'story/chapters/ch06/02_hekata_descends.ink',
+  'story/chapters/ch06/03_third_door.ink',
+  'story/chapters/ch06/04_five_epilogues.ink',
 ];
 
 const manifest = JSON.parse(
@@ -144,7 +148,7 @@ for (const m of loreSource.matchAll(/varName:\s*'([^']+)'/g)) {
   }
 }
 
-console.log('=== STORY GRAPH AUDIT (CH 1–5) ===');
+console.log('=== STORY GRAPH AUDIT (CH 1–6) ===');
 console.log(`Files scanned: ${chapterFiles.length}`);
 console.log(`Total knots: ${knots.size}`);
 console.log(`Total unique references: ${refs.size}`);

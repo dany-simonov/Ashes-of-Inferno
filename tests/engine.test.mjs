@@ -97,6 +97,10 @@ test('chapters 1-3: all referenced bg, portrait, and music tags exist in manifes
     'story/chapters/ch05/03_bank_of_nav.ink',
     'story/chapters/ch05/03b_ash_lanterns.ink',
     'story/chapters/ch05/04_hall_of_names.ink',
+    'story/chapters/ch06/01_lit_lanterns.ink',
+    'story/chapters/ch06/02_hekata_descends.ink',
+    'story/chapters/ch06/03_third_door.ink',
+    'story/chapters/ch06/04_five_epilogues.ink',
   ];
   for (const f of files) {
     const content = fs.readFileSync(path.join(rootDir, f), 'utf8');
@@ -324,7 +328,8 @@ test('chapters 1 -> 2 -> 3: full playthrough earns Ember & Mask runes and reache
       find('Прочесть ржавые бирки') ||
       find('Сломать чёрную печать') ||
       find('Выдумать ровную холодную ложь') ||
-      find('Вдарить Печатью Угля') ||
+      find('Произнести своё настоящее имя целиком') ||
+      find('Вдарить Печатью Угля в сухой') ||
       cur.choices.find((c) => !c.tags.locked);
 
     assert.ok(pick, `No unlocked choice at step ${steps}`);
@@ -384,7 +389,8 @@ test('chapters 1 -> 4: full playthrough reaches Hekata, earns Angel & Charon run
       find('Прочесть ржавые бирки') ||
       find('Сломать чёрную печать') ||
       find('Выдумать ровную холодную ложь') ||
-      find('Вдарить Печатью Угля') ||
+      find('Произнести своё настоящее имя целиком') ||
+      find('Вдарить Печатью Угля в сухой') ||
       find('Вернуться в «Ржавый Гвоздь»') ||
       find('Напомнить о Бранне') ||
       find('Присесть рядом, выслушать') ||
@@ -448,7 +454,8 @@ test('chapters 1 -> 5: full playthrough collects all 7 runes and completes Hall 
       find('Прочесть ржавые бирки') ||
       find('Сломать чёрную печать') ||
       find('Выдумать ровную холодную ложь') ||
-      find('Вдарить Печатью Угля') ||
+      find('Произнести своё настоящее имя целиком') ||
+      find('Вдарить Печатью Угля в сухой') ||
       find('Вернуться в «Ржавый Гвоздь»') ||
       find('Напомнить о Бранне') ||
       find('Присесть рядом, выслушать') ||
@@ -478,6 +485,93 @@ test('chapters 1 -> 5: full playthrough collects all 7 runes and completes Hall 
   assert.equal(s.variablesState.ch5_toll_paid, 'coin');
   assert.equal(s.variablesState.ch5_break_seen, true);
   assert.equal(s.variablesState.ch5_archive_choice, 'witness_all');
+});
+
+test('chapters 1 -> 6: all 5 endings are reachable cleanly via Chapter 6 replay', () => {
+  const s = new Story(compiled);
+  let steps = 0;
+
+  while (steps < 520) {
+    steps++;
+    const cur = stepStory(s);
+    if (cur.lines.some((l) => l.includes('Вы завершили «Пепел Инферно»'))) break;
+    const find = (sub) => cur.choices.find((c) => c.text.includes(sub) && !c.tags.locked);
+    const pick =
+      find('Перевернуть тело') ||
+      find('Перехватить руку') ||
+      find('Прижать левую ладонь') ||
+      find('Попытаться приподнять балку') ||
+      find('Отодвинуть кирпич') ||
+      find('Двигаться дальше') ||
+      find('Закрыть глаза') ||
+      find('Высечь искру') ||
+      find('Взять клинки Корвуса') ||
+      find('Сделать шаг к стене') ||
+      find('Вслушаться в туман') ||
+      find('Спуститься в Криптос') ||
+      find('Бранн с акведука ещё дышит') ||
+      find('Привалить сверху старый ящик') ||
+      find('Броситься вперёд с клинками') ||
+      find('Согласиться прямо') ||
+      find('Вложить в его сухую ладонь') ||
+      find('Шагнуть вперёд и прикрыть Ариэль') ||
+      find('Подсесть к углу') ||
+      find('Принять дело и взять железный жетон') ||
+      find('Выйти в Пустоши') ||
+      find('Попросить у Даррена знак огня') ||
+      find('Прочесть ржавые бирки') ||
+      find('Сломать чёрную печать') ||
+      find('Выдумать ровную холодную ложь') ||
+      find('Произнести своё настоящее имя целиком') ||
+      find('Вдарить Печатью Угля в сухой') ||
+      find('Вернуться в «Ржавый Гвоздь»') ||
+      find('Напомнить о Бранне') ||
+      find('Присесть рядом, выслушать') ||
+      find('Бросить на стол перехваченное письмо') ||
+      find('Заглянуть прямо в её фонарь') ||
+      find('Взять медную монету с выступа') ||
+      find('Спуститься к чёрной воде') ||
+      find('Ступить в узкую лодку') ||
+      find('Опустить в углубление медную монету') ||
+      find('Опустить над водой предплечье') ||
+      find('Присесть рядом без оружия') ||
+      find('Пропустить голос залы сквозь Оболонь') ||
+      find('Принять последний разговор') ||
+      find('Сказать спокойно, что даже зажжённые фонари') ||
+      find('Выйти на прямой камень') ||
+      find('Произнести своё настоящее имя целиком') ||
+      cur.choices.find((c) => !c.tags.locked);
+
+    assert.ok(pick, `No unlocked choice at step ${steps}`);
+    s.ChooseChoiceIndex(pick.index);
+  }
+
+  assert.equal(s.variablesState.ch6_ending, 'true_name', 'Should unlock TRUE ending with all 7 runes');
+
+  // Verify the other 4 endings are ALL unlocked & reachable via Ch6 replay!
+  const otherEndings = [
+    ['Запечатать Третью Дверь собой', 'ash_seal'],
+    ['Взять фонарь у Гекаты', 'throne'],
+    ['Вдарить Печатью Угля сразу', 'ember'],
+    ['Отдать ключ Корвусу', 'vulture'],
+  ];
+
+  for (const [labelSub, expectedId] of otherEndings) {
+    const replayCh6 = s.currentChoices.find((c) => c.text.includes('Переиграть Главу VI'));
+    assert.ok(replayCh6, 'Must offer Ch6 replay');
+    s.ChooseChoiceIndex(replayCh6.index);
+    let g = 0;
+    while (g < 40) {
+      g++;
+      const c = stepStory(s);
+      if (c.lines.some((l) => l.includes('Вы завершили «Пепел Инферно»'))) break;
+      const target = c.choices.find((x) => x.text.includes(labelSub) && !x.tags.locked);
+      const pact = c.choices.find((x) => x.text.includes('Предложить последний союз') && !x.tags.locked);
+      const pick = target || pact || c.choices.find((x) => !x.tags.locked);
+      s.ChooseChoiceIndex(pick.index);
+    }
+    assert.equal(s.variablesState.ch6_ending, expectedId, `Expected ending "${expectedId}"`);
+  }
 });
 
 test('story: save/load JSON roundtrip preserves mid-chapter flags and choices', () => {

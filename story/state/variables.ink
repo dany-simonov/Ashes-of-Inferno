@@ -101,6 +101,12 @@ VAR ch5_camp_inspected = false
 VAR ch5_archive_choice = ""  // "read_own" | "burn_wire" | "witness_all" | "seal_mask"
 VAR ch5_final_stance = ""    // "confront" | "keep_secret" | "call_ariel"
 
+// Флаги и концовки Главы VI («Цена Корвуса» — Финал)
+VAR ch6_korvus_stance = ""   // "compassion" | "pact" | "defy" | "deceive"
+VAR ch6_camp_rest = false
+VAR ch6_camp_ariel = false
+VAR ch6_ending = ""          // "ash_seal" | "throne" | "ember" | "vulture" | "true_name"
+
 // Служебные счётчики и старые совместимости
 VAR took_plate = false
 VAR demo_rest_done = false

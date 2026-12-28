@@ -291,7 +291,7 @@ async function run() {
     await assertText(p2, 'Серая черта');
     await p2.keyboard.press('c');
     await p2.waitForTimeout(200);
-    await assertText(p2, 'Открыто записей: 0 / 30');
+    await assertText(p2, 'Открыто записей: 0 / 33');
     await p2.keyboard.press('Escape');
     console.log('  ✓ Verified replay from Ch3 ending fully resets Codex to 0 / 21');
 

@@ -224,7 +224,7 @@ export function MainMenu({
           <span className="hidden text-[#4c4740] sm:inline">◆</span>
           <span className="hidden sm:inline">Esc — меню</span>
         </div>
-        <span className="uppercase tracking-[0.22em] text-[#7b7164]">ᛉ v0.9 · Ink Engine</span>
+        <span className="uppercase tracking-[0.22em] text-[#7b7164]">ᛉ v1.0 · Ink Engine</span>
       </div>
     </div>
   );
