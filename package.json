@@ -1,7 +1,7 @@
 {
   "name": "ashes-of-inferno",
   "private": true,
-  "version": "0.6.0",
+  "version": "0.7.0",
   "type": "module",
   "scripts": {
     "compile:story": "node scripts/compile-ink.mjs",
@@ -10,8 +10,10 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test:engine": "npm run compile:story && node --test tests/engine.test.mjs",
+    "test:audit": "node tests/graph_audit.mjs",
     "test:e2e": "node tests/e2e.mjs",
-    "test": "npm run test:engine && npm run build && npm run test:e2e"
+    "test:matrix": "node tests/e2e_matrix.mjs",
+    "test": "npm run test:engine && npm run test:audit && npm run build && npm run test:e2e && npm run test:matrix"
   },
   "dependencies": {
     "inkjs": "^2.3.2",

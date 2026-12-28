@@ -92,15 +92,15 @@ async function run() {
     await page.goto(url, { waitUntil: 'domcontentloaded' });
     await page.locator('h1', { hasText: 'Пепел' }).waitFor({ state: 'visible', timeout: 10000 });
     await page.waitForTimeout(450);
-    await assertText(page, 'v0.6');
+    await assertText(page, 'v0.7');
     await assertText(page, 'Глава I · Пробуждение в пепле');
     assert.equal(await page.getByRole('button', { name: /Продолжить/ }).count(), 0);
     await page.getByRole('button', { name: /Кодекс/ }).click();
     await page.waitForTimeout(220);
-    await assertText(page, 'Открыто записей: 0 / 15');
+    await assertText(page, 'Открыто записей: 0 / 21');
     await page.keyboard.press('Escape');
     await page.waitForTimeout(180);
-    console.log('PASS 1: Main menu v0.5 & empty Codex (0 / 15)');
+    console.log('PASS 1: Main menu v0.6 & empty Codex (0 / 21)');
 
     // 2. Запуск Главы I (0 рун, чистые Нити сил)
     await page.getByRole('button', { name: /Начать чтение/ }).click();
@@ -262,6 +262,62 @@ async function run() {
     await assertText(page, 'Глава II («Город без неба») пройдена');
     await page.screenshot({ path: path.join(shotsDir, 'ch02_05_ending.png') });
     console.log('PASS 7: Full browser playthrough reaches Chapter 2 ending cleanly');
+
+    // 8. Идём дальше в Главу III («Пустоши и Маска») и доходим до финала!
+    await page.getByRole('button', { name: /Выйти в Пустоши/ }).click();
+    await page.waitForTimeout(350);
+    await assertText(page, 'Пустоши и Маска');
+    await page.screenshot({ path: path.join(shotsDir, 'ch03_01_spread.png') });
+
+    let guard3 = 0;
+    let capturedDarren = false;
+    let capturedMaska = false;
+    let capturedFamir = false;
+    while (guard3 < 80) {
+      guard3++;
+      const text = await page.locator('body').innerText();
+      if (text.includes('Глава III («Пустоши и Маска») пройдена')) break;
+
+      if (!capturedDarren && text.includes('Даррен Угленосец') && text.includes('РАЗГОВОР')) {
+        capturedDarren = true;
+        await page.screenshot({ path: path.join(shotsDir, 'ch03_02_darren.png') });
+      }
+      if (!capturedMaska && text.includes('Маска') && text.includes('ПЕРЕЛОМНЫЙ ВЫБОР')) {
+        capturedMaska = true;
+        await page.screenshot({ path: path.join(shotsDir, 'ch03_03_maska.png') });
+      }
+      if (!capturedFamir && text.includes('Фамир') && text.includes('ПЕРЕЛОМНЫЙ ВЫБОР')) {
+        capturedFamir = true;
+        await page.screenshot({ path: path.join(shotsDir, 'ch03_04_famir_choice.png') });
+      }
+
+      const clickIf = async (re) => {
+        const l = page.getByRole('button', { name: re });
+        if ((await l.count()) > 0 && !(await l.first().isDisabled())) {
+          await l.first().click();
+          return true;
+        }
+        return false;
+      };
+
+      const clicked =
+        (await clickIf(/Попросить у Даррена знак огня/)) ||
+        (await clickIf(/Прочесть ржавые бирки/)) ||
+        (await clickIf(/Сломать чёрную печать/)) ||
+        (await clickIf(/Выдумать ровную холодную ложь/)) ||
+        (await clickIf(/Вдарить Печатью Угля/)) ||
+        (await clickIf(/Выхватить склянку/));
+
+      if (!clicked) {
+        const firstUnlocked = page.locator('main button:not([disabled])').last();
+        await firstUnlocked.click();
+      }
+      await page.waitForTimeout(160);
+    }
+
+    await assertText(page, 'Глава III («Пустоши и Маска») пройдена');
+    await page.screenshot({ path: path.join(shotsDir, 'ch03_05_ending.png') });
+    console.log('PASS 8: Full browser playthrough reaches Chapter 3 ending cleanly');
 
     assert.deepEqual(consoleErrors, [], `Console errors: ${consoleErrors.join('; ')}`);
     assert.deepEqual(pageErrors, [], `Page errors: ${pageErrors.join('; ')}`);

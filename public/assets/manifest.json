@@ -12,7 +12,9 @@
     "lower_crossing": "/assets/places/lower_crossing.jpg",
     "ash_horizon": "/assets/places/ash_horizon.jpg",
     "cave_gate": "/assets/places/cave_gate.png",
-    "flash_memory": "/assets/places/flash_memory.jpg"
+    "flash_memory": "/assets/places/flash_memory.jpg",
+    "wastes_road": "/assets/places/wastes_road.jpg",
+    "wastes_citadel": "/assets/places/wastes_citadel.jpg"
   },
   "portraits": {
     "korvus": {
@@ -69,6 +71,16 @@
       "src": "/assets/portraits/traveler.jpg",
       "name": "Безымянный",
       "role": "Носитель клейма"
+    },
+    "maska": {
+      "src": "/assets/portraits/maska.jpg",
+      "name": "Маска",
+      "role": "Странница Пустошей"
+    },
+    "pyro_elder": {
+      "src": "/assets/portraits/pyro_elder.jpg",
+      "name": "Даррен Угленосец",
+      "role": "Старший Ордена Угля"
     }
   },
   "music": {

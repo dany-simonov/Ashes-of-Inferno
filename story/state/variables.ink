@@ -72,6 +72,16 @@ VAR ch2_met_zakaria = false
 VAR ch2_heard_hekata = false
 VAR ch2_heard_famir = false
 
+// Вещи и флаги Главы III («Пустоши и Маска»)
+VAR has_memory_vial = false
+VAR has_zakaria_letter = false
+VAR ch3_coal_outcome = ""    // "blessed" | "branded" | "slipped" | "fought"
+VAR ch3_camp1_done = false
+VAR ch3_read_markers = false
+VAR ch3_courier_action = ""  // "read" | "rations" | "burn"
+VAR ch3_maska_stance = ""    // "truth" | "ember" | "lie" | "dagger"
+VAR ch3_famir_outcome = ""   // "drank" | "hidden" | "ember_wall" | "ariel" | "captured"
+
 // Служебные счётчики и старые совместимости
 VAR took_plate = false
 VAR demo_rest_done = false

@@ -12,5 +12,10 @@ INCLUDE chapters/ch02/02_mercenaries_and_ariel.ink
 INCLUDE chapters/ch02/02b_blind_chronicler.ink
 INCLUDE chapters/ch02/03_street_war.ink
 INCLUDE chapters/ch02/04_rusty_nail.ink
+INCLUDE chapters/ch03/01_coal_yard.ink
+INCLUDE chapters/ch03/02_wastes_road.ink
+INCLUDE chapters/ch03/02b_bone_bridge.ink
+INCLUDE chapters/ch03/03_maska_trial.ink
+INCLUDE chapters/ch03/04_violet_smoke_famir.ink
 
 -> ch01_opening
