@@ -8,6 +8,7 @@ import type {
 } from '../types/game';
 import { DEFAULT_SETTINGS } from '../engine/settingsStore';
 import { audioEngine } from '../engine/audioEngine';
+import { CornerFlourishes, StoneButtonCorners } from './Ornaments';
 
 interface SettingsModalProps {
   open: boolean;
@@ -37,15 +38,16 @@ export function SettingsModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-md animate-fade-slow"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md animate-fade-panel"
       onClick={onClose}
     >
       <div
-        className="relative flex max-h-[88vh] w-full max-w-[700px] flex-col overflow-hidden border border-white/12 bg-[#0d0f13]/95 shadow-[0_30px_90px_rgba(0,0,0,0.85)]"
+        className="stone-panel-solid relative flex max-h-[88vh] w-full max-w-[720px] flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
+        <CornerFlourishes size="md" />
         {/* Заголовок */}
-        <div className="flex items-center justify-between border-b border-white/8 px-7 py-5">
+        <div className="flex items-center justify-between border-b border-white/10 px-9 py-5">
           <div className="flex items-center gap-3">
             <Sliders className="h-4 w-4 text-[#c47a44]" />
             <h2 className="font-display text-2xl tracking-[0.08em] text-[#f0e9dc] uppercase">
@@ -58,15 +60,15 @@ export function SettingsModal({
               audioEngine.playSfx('click');
               onClose();
             }}
-            className="p-1.5 text-[#8c8578] transition hover:text-[#f0e9dc]"
+            className="stone-btn-ghost p-1.5 text-[#a9a092] hover:text-[#f0e9dc]"
             aria-label="Закрыть настройки"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        {/* Вкладки */}
-        <div className="flex border-b border-white/8 px-7">
+        {/* Вкладки — резные каменные ярлыки */}
+        <div className="flex gap-1.5 border-b border-white/10 px-7 pt-3">
           {(
             [
               { id: 'reading', label: 'Чтение и текст', icon: <Type className="h-3.5 w-3.5" /> },
@@ -82,14 +84,14 @@ export function SettingsModal({
                 setTab(item.id);
               }}
               className={[
-                'relative flex items-center gap-2 px-4 py-3.5 text-[12px] tracking-[0.12em] uppercase transition',
-                tab === item.id ? 'text-[#f2ebe0]' : 'text-[#7f786d] hover:text-[#cbc3b5]',
+                'stone-tab relative flex items-center gap-2 px-4 py-2.5 text-[11.5px] tracking-[0.12em] uppercase',
+                tab === item.id ? 'stone-tab-active' : 'text-[#877f72]',
               ].join(' ')}
             >
               {item.icon}
               <span>{item.label}</span>
               {tab === item.id && (
-                <span className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#c47a44]" />
+                <span className="absolute bottom-[-1px] left-0 right-0 h-[1.5px] bg-[#c47a44]" />
               )}
             </button>
           ))}
@@ -99,10 +101,11 @@ export function SettingsModal({
         <div className="custom-scroll flex-1 space-y-6 overflow-y-auto px-7 py-6">
           {tab === 'reading' && (
             <>
-              {/* Живой предпросмотр */}
-              <div className="border border-white/8 bg-[#08090c] p-5">
-                <div className="mb-2 text-[10px] tracking-[0.22em] text-[#7c756a] uppercase">
-                  Предпросмотр страницы
+              {/* Живой предпросмотр — утопленная скрижаль */}
+              <div className="stone-inset p-5">
+                <div className="mb-2 flex items-center justify-between text-[10px] tracking-[0.22em] text-[#837b6e] uppercase">
+                  <span>Предпросмотр страницы</span>
+                  <span className="text-[#c47a44]/75 rune-carved">ᛉ ᛟ</span>
                 </div>
                 <p
                   className="transition-all duration-150"
@@ -169,16 +172,19 @@ export function SettingsModal({
                     <button
                       key={f.id}
                       type="button"
-                      onClick={() => update('fontFamily', f.id)}
+                      onClick={() => {
+                        audioEngine.playSfx('click');
+                        update('fontFamily', f.id);
+                      }}
                       className={[
-                        'border px-4 py-3 text-left transition',
+                        'stone-option px-4 py-3 text-left',
                         settings.fontFamily === f.id
-                          ? 'border-[#c47a44]/70 bg-[#c47a44]/10 text-[#f2ebe0]'
-                          : 'border-white/10 bg-white/[0.02] text-[#9b9488] hover:border-white/25',
+                          ? 'stone-option-active text-[#f4ece0]'
+                          : 'text-[#a39a8c]',
                       ].join(' ')}
                     >
                       <div className="text-[13px] font-medium">{f.label}</div>
-                      <div className="mt-0.5 text-[11px] text-[#7f786d]">{f.sample}</div>
+                      <div className="mt-0.5 text-[11px] text-[#857d71]">{f.sample}</div>
                     </button>
                   ))}
                 </div>
@@ -198,16 +204,19 @@ export function SettingsModal({
                     <button
                       key={c.id}
                       type="button"
-                      onClick={() => update('contrast', c.id)}
+                      onClick={() => {
+                        audioEngine.playSfx('click');
+                        update('contrast', c.id);
+                      }}
                       className={[
-                        'border px-3 py-2.5 text-left transition',
+                        'stone-option px-3 py-2.5 text-left',
                         settings.contrast === c.id
-                          ? 'border-[#c47a44]/70 bg-[#c47a44]/10 text-[#f2ebe0]'
-                          : 'border-white/10 bg-white/[0.02] text-[#9b9488] hover:border-white/25',
+                          ? 'stone-option-active text-[#f4ece0]'
+                          : 'text-[#a39a8c]',
                       ].join(' ')}
                     >
                       <div className="text-[13px]">{c.label}</div>
-                      <div className="mt-0.5 text-[10px] text-[#7f786d]">{c.desc}</div>
+                      <div className="mt-0.5 text-[10px] text-[#857d71]">{c.desc}</div>
                     </button>
                   ))}
                 </div>
@@ -227,12 +236,15 @@ export function SettingsModal({
                     <button
                       key={w.id}
                       type="button"
-                      onClick={() => update('readingWidth', w.id)}
+                      onClick={() => {
+                        audioEngine.playSfx('click');
+                        update('readingWidth', w.id);
+                      }}
                       className={[
-                        'border px-3 py-2.5 text-center text-[12px] transition',
+                        'stone-option px-3 py-2.5 text-center text-[12px]',
                         settings.readingWidth === w.id
-                          ? 'border-[#c47a44]/70 bg-[#c47a44]/10 text-[#f2ebe0]'
-                          : 'border-white/10 bg-white/[0.02] text-[#9b9488] hover:border-white/25',
+                          ? 'stone-option-active text-[#f4ece0]'
+                          : 'text-[#a39a8c]',
                       ].join(' ')}
                     >
                       {w.label}
@@ -323,24 +335,29 @@ export function SettingsModal({
                       audioEngine.playSfx('click');
                       update(toggle.key, !active);
                     }}
-                    className="flex w-full items-center justify-between gap-4 border border-white/10 bg-white/[0.02] px-4 py-3.5 text-left transition hover:border-white/25"
+                    className={[
+                      'stone-option flex w-full items-center justify-between gap-4 px-4 py-3.5 text-left',
+                      active ? 'stone-option-active' : '',
+                    ].join(' ')}
                   >
                     <div>
-                      <div className="text-[13px] text-[#ece5d8]">{toggle.title}</div>
-                      <div className="mt-0.5 text-[11px] text-[#867e72]">{toggle.desc}</div>
+                      <div className="text-[13px] text-[#f0e9dc]">{toggle.title}</div>
+                      <div className="mt-0.5 text-[11px] text-[#8d8477]">{toggle.desc}</div>
                     </div>
                     <span
                       className={[
-                        'relative h-5 w-10 shrink-0 border transition-colors',
+                        'relative flex h-6 w-11 shrink-0 items-center border transition-colors',
                         active
-                          ? 'border-[#c47a44]/80 bg-[#c47a44]/30'
-                          : 'border-white/15 bg-black/40',
+                          ? 'border-[#d48646]/80 bg-[#2a1a10] shadow-[inset_0_0_10px_rgba(212,134,70,0.3)]'
+                          : 'border-white/15 bg-black/60 shadow-[inset_0_2px_4px_rgba(0,0,0,0.8)]',
                       ].join(' ')}
                     >
                       <span
                         className={[
-                          'absolute top-0.5 h-3.5 w-3.5 transition-all',
-                          active ? 'left-5 bg-[#d98c52]' : 'left-0.5 bg-[#6e675d]',
+                          'h-4 w-4 border transition-all',
+                          active
+                            ? 'translate-x-5.5 border-[#f4d0aa] bg-[#d88848] shadow-[0_0_8px_rgba(216,136,72,0.75)]'
+                            : 'translate-x-1 border-white/15 bg-[#5d564d]',
                         ].join(' ')}
                       />
                     </span>
@@ -359,8 +376,11 @@ export function SettingsModal({
                   {!confirmReset ? (
                     <button
                       type="button"
-                      onClick={() => setConfirmReset(true)}
-                      className="border border-[#9e3d3d]/45 px-4 py-2 text-[11px] tracking-[0.12em] text-[#cf7d7d] uppercase transition hover:border-[#b54949] hover:bg-[#9e3d3d]/15"
+                      onClick={() => {
+                        audioEngine.playSfx('click');
+                        setConfirmReset(true);
+                      }}
+                      className="stone-btn-danger px-4 py-2 text-[11px] tracking-[0.12em] text-[#e09595] uppercase"
                     >
                       Очистить
                     </button>
@@ -373,14 +393,14 @@ export function SettingsModal({
                           setConfirmReset(false);
                           audioEngine.playSfx('lock');
                         }}
-                        className="border border-[#b54949] bg-[#9e3d3d]/25 px-3.5 py-2 text-[11px] tracking-[0.12em] text-[#f5d5d5] uppercase"
+                        className="stone-btn-danger px-4 py-2 text-[11px] tracking-[0.12em] text-[#fae0e0] uppercase"
                       >
                         Точно удалить
                       </button>
                       <button
                         type="button"
                         onClick={() => setConfirmReset(false)}
-                        className="border border-white/12 px-3 py-2 text-[11px] text-[#9b9488]"
+                        className="stone-btn-ghost px-3.5 py-2 text-[11px] text-[#b4ab9d]"
                       >
                         Отмена
                       </button>
@@ -400,7 +420,7 @@ export function SettingsModal({
               audioEngine.playSfx('click');
               onChange({ ...DEFAULT_SETTINGS });
             }}
-            className="flex items-center gap-2 text-[11px] tracking-[0.12em] text-[#8a8275] uppercase transition hover:text-[#e7e0d3]"
+            className="stone-btn-ghost flex items-center gap-2 px-3.5 py-2 text-[11px] tracking-[0.12em] text-[#a9a092] uppercase hover:text-[#f0e9dc]"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             <span>По умолчанию</span>
@@ -412,8 +432,9 @@ export function SettingsModal({
               audioEngine.playSfx('click');
               onClose();
             }}
-            className="border border-[#c47a44]/60 bg-[#c47a44]/15 px-5 py-2 text-[12px] tracking-[0.14em] text-[#f2ebe0] uppercase transition hover:bg-[#c47a44]/25"
+            className="group stone-btn-primary px-6 py-2 font-display text-[14px] tracking-[0.18em] text-[#f4ece0] uppercase"
           >
+            <StoneButtonCorners active />
             Готово
           </button>
         </div>
