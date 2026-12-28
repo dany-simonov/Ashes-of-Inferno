@@ -1,23 +1,57 @@
-# Ashes of Inferno: A Text-Based Fantasy Adventure
+# Пепел Инферно (Ashes of Inferno)
 
-## Overview
+Интерактивная литературная книга в духе «Тумана» (The Fog). Старая Python/Pygame-версия сохранена без изменений в папке `legacy/`.
 
-Ashes of Inferno is a text-based fantasy game developed in Python using the Pygame library. 
-The game immerses players in a dark and atmospheric world of Inferno, where they must make choices that determine their fate. 
-Players will encounter a variety of characters, explore dangerous locations, and uncover the secrets of their past.
+## Стек
 
-## Features
+- **Сюжетный движок:** [Ink](https://www.inklestudios.com/ink/) (`inkjs` + встроенный компилятор `scripts/compile-ink.mjs`)
+- **Интерфейс:** React 19 + TypeScript + Vite + Tailwind CSS v4
+- **Хранение:** `localStorage` (настройки, автосохранение и 3 ручных слота с полным снимком сцены)
 
-*   **Engaging Narrative:** A rich and branching storyline filled with mystery and intrigue.
-*   **Choice-Driven Gameplay:** Meaningful choices that impact the story and character progression.
-*   **Atmospheric Setting:** A dark and immersive world of Inferno, brought to life through vivid descriptions and evocative imagery.
-*   **Character Interactions:** Encounters with memorable characters, each with their own motivations and secrets.
-*   **Resource Management:** Manage your character's health and strength to survive the dangers of Inferno.
-*   **Dynamic Combat:** Face a variety of enemies, each with their own strengths and weaknesses.
+## Запуск
 
-## Story
+```bash
+npm install
+npm run dev
+```
 
-The game begins with the protagonist awakening in the ruins of Inferno, with no memory of their past. 
-They are surrounded by ash and decay, and haunted by glimpses of a forgotten life. 
-As they explore the world, they will uncover clues about their identity and the events that led to their amnesia. 
-They will also encounter a variety of characters, some of whom will help them, and others who will try to exploit them.
+Открыть в браузере адрес, который покажет Vite (обычно `http://localhost:5173`).
+
+Проверка типов и продакшен-сборка:
+
+```bash
+npm run compile:story
+npm run typecheck
+npm run build
+```
+
+## Как писать новые главы (модульно)
+
+1. Создай файл в `story/chapters/`, например `story/chapters/01_ashfield.ink`.
+2. Подключи его в `story/main.ink` строкой `INCLUDE chapters/01_ashfield.ink`.
+3. Внутри сцены используй теги для оформления:
+   - `# format: narrative | spread | choice | dialogue | camp`
+   - `# bg: ruins_mist` (ключ из `public/assets/manifest.json`)
+   - `# music: ash_theme | kriptos_theme`
+   - `# portrait: korvus` (для `dialogue` и `choice`)
+   - `# speaker: Корвус` и `# speaker_role: Путник-стервятник`
+   - `# chapter: Название` и `# subtitle: Уровень I` (для `spread`)
+   - `# unlock_codex: id_записи` и `# toast: Короткое уведомление`
+   - На варианте выбора (внутри квадратных скобок!): `+ [Текст # locked: Нужна Печать Угля]`
+
+## Горячие клавиши
+
+- `Пробел` / `Enter` — дальше (когда один доступный переход)
+- `1–4` — выбор варианта
+- `C` / `С` — открыть Кодекс
+- `R` / `К` — открыть Состояние и клейма
+- `Esc` — закрыть панель или выйти в меню
+
+## Структура проекта
+
+- `story/` — исходники книги на Ink (переменные + главы по отдельным файлам)
+- `scripts/compile-ink.mjs` — сборка `story/main.ink` → `src/story/compiled.json`
+- `public/assets/` — отобранные фоны, портреты, музыка и `manifest.json`
+- `src/engine/` — обёртка над `inkjs`, аудиодвижок с кроссфейдом, сейвы и настройки
+- `src/components/` — главное меню, 5 форматов чтения, настройки, закладки, кодекс, состояние
+- `legacy/` — архив старого Python-проекта

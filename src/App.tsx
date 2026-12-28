@@ -1,0 +1,352 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import compiledStoryJson from './story/compiled.json';
+import type {
+  AssetManifest,
+  GameSettings,
+  SaveSlot,
+  ScreenMode,
+  StorySceneState,
+} from './types/game';
+import { InkEngine } from './engine/inkEngine';
+import { audioEngine } from './engine/audioEngine';
+import { loadSettings, saveSettings } from './engine/settingsStore';
+import {
+  AUTO_SAVE_ID,
+  clearAllSaves,
+  deleteSave,
+  getLatestSave,
+  loadAllSaves,
+  persistSave,
+} from './engine/saveStore';
+import { BackgroundStage } from './components/BackgroundStage';
+import { AshParticles } from './components/AshParticles';
+import { MainMenu } from './components/MainMenu';
+import { ReaderView } from './components/ReaderView';
+import { SettingsModal } from './components/SettingsModal';
+import { SavesModal } from './components/SavesModal';
+import { CodexDrawer } from './components/CodexDrawer';
+import { StateDrawer } from './components/StateDrawer';
+
+const FALLBACK_MANIFEST: AssetManifest = {
+  places: {
+    menu_hero: '/assets/places/menu_hero.jpg',
+    ruins_mist: '/assets/places/ruins_mist.jpg',
+  },
+  portraits: {},
+  music: {
+    ash_theme: '/assets/music/ash_theme.mp3',
+    kriptos_theme: '/assets/music/kriptos_theme.mp3',
+  },
+};
+
+export function App() {
+  const [manifest, setManifest] = useState<AssetManifest>(FALLBACK_MANIFEST);
+  const [settings, setSettings] = useState<GameSettings>(() => loadSettings());
+  const [muted, setMuted] = useState(false);
+  const [mode, setMode] = useState<ScreenMode>('menu');
+  const [saves, setSaves] = useState<Record<string, SaveSlot>>(() => loadAllSaves());
+  const [scene, setScene] = useState<StorySceneState | null>(null);
+  const [sceneNonce, setSceneNonce] = useState(0);
+
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [savesOpen, setSavesOpen] = useState(false);
+  const [codexOpen, setCodexOpen] = useState(false);
+  const [stateOpen, setStateOpen] = useState(false);
+
+  const engineRef = useRef<InkEngine | null>(null);
+  if (!engineRef.current) {
+    engineRef.current = new InkEngine(compiledStoryJson as Record<string, unknown>);
+  }
+
+  useEffect(() => {
+    fetch('/assets/manifest.json')
+      .then((res) => (res.ok ? res.json() : FALLBACK_MANIFEST))
+      .then((data: AssetManifest) => setManifest(data))
+      .catch(() => setManifest(FALLBACK_MANIFEST));
+  }, []);
+
+  useEffect(() => {
+    saveSettings(settings);
+    audioEngine.setVolumes(muted ? 0 : settings.musicVolume, settings.sfxVolume);
+  }, [settings, muted]);
+
+  const activeMusicSrc = useMemo(() => {
+    if (mode === 'menu') return manifest.music.ash_theme;
+    const key = scene?.musicKey ?? 'ash_theme';
+    return manifest.music[key] ?? manifest.music.ash_theme;
+  }, [mode, scene?.musicKey, manifest.music]);
+
+  const activeBgSrc = useMemo(() => {
+    if (mode === 'menu') {
+      return manifest.places.menu_hero ?? manifest.places.ruins_mist;
+    }
+    const key = scene?.bgKey ?? 'ruins_mist';
+    return manifest.places[key] ?? manifest.places.ruins_mist;
+  }, [mode, scene?.bgKey, manifest.places]);
+
+  useEffect(() => {
+    if (activeMusicSrc) {
+      audioEngine.playTrack(activeMusicSrc);
+    }
+  }, [activeMusicSrc]);
+
+  const writeAutoSave = useCallback((nextScene: StorySceneState) => {
+    const engine = engineRef.current;
+    if (!engine) return;
+    const snippet = (nextScene.paragraphs[0] ?? '').slice(0, 140);
+    const updated = persistSave({
+      id: AUTO_SAVE_ID,
+      label: 'Автосохранение',
+      isAuto: true,
+      timestamp: Date.now(),
+      chapterTitle: nextScene.chapterTitle,
+      locationName: nextScene.locationName,
+      levelNum: nextScene.levelNum,
+      snippet,
+      bgKey: nextScene.bgKey,
+      inkState: engine.getStateJson(),
+      sceneSnapshot: nextScene,
+    });
+    setSaves(updated);
+  }, []);
+
+  const handleNewGame = useCallback(() => {
+    const engine = engineRef.current;
+    if (!engine) return;
+    audioEngine.unlock();
+    engine.reset(compiledStoryJson as Record<string, unknown>);
+    const firstScene = engine.advance();
+    setScene(firstScene);
+    setSceneNonce((n) => n + 1);
+    setMode('playing');
+    writeAutoSave(firstScene);
+  }, [writeAutoSave]);
+
+  const handleLoadSlot = useCallback((slot: SaveSlot) => {
+    const engine = engineRef.current;
+    if (!engine) return;
+    audioEngine.unlock();
+    try {
+      engine.reset(compiledStoryJson as Record<string, unknown>);
+      engine.loadStateJson(slot.inkState);
+      const restored = slot.sceneSnapshot ?? engine.advance();
+      restored.bgKey = slot.bgKey;
+      setScene(restored);
+      setSceneNonce((n) => n + 1);
+      setSavesOpen(false);
+      setMode('playing');
+    } catch {
+      handleNewGame();
+    }
+  }, [handleNewGame]);
+
+  const handleContinue = useCallback(() => {
+    const latest = getLatestSave(saves);
+    if (latest) {
+      handleLoadSlot(latest);
+    } else {
+      handleNewGame();
+    }
+  }, [saves, handleLoadSlot, handleNewGame]);
+
+  const handleChoose = useCallback(
+    (choiceIndex: number) => {
+      const engine = engineRef.current;
+      if (!engine) return;
+      audioEngine.unlock();
+      const prevRunesCount = scene
+        ? Object.values(scene.runes).filter(Boolean).length
+        : 0;
+      const nextScene = engine.choose(choiceIndex);
+      const nextRunesCount = Object.values(nextScene.runes).filter(Boolean).length;
+      if (nextRunesCount > prevRunesCount) {
+        audioEngine.playSfx('rune');
+      }
+      setScene(nextScene);
+      setSceneNonce((n) => n + 1);
+      writeAutoSave(nextScene);
+    },
+    [scene, writeAutoSave]
+  );
+
+  const handleSaveToSlot = useCallback(
+    (slotId: string, label: string) => {
+      const engine = engineRef.current;
+      if (!engine || !scene) return;
+      const snippet = (scene.paragraphs[0] ?? '').slice(0, 140);
+      const updated = persistSave({
+        id: slotId,
+        label,
+        timestamp: Date.now(),
+        chapterTitle: scene.chapterTitle,
+        locationName: scene.locationName,
+        levelNum: scene.levelNum,
+        snippet,
+        bgKey: scene.bgKey,
+        inkState: engine.getStateJson(),
+        sceneSnapshot: scene,
+      });
+      setSaves(updated);
+    },
+    [scene]
+  );
+
+  const handleDeleteSlot = useCallback((slotId: string) => {
+    setSaves(deleteSave(slotId));
+  }, []);
+
+  const handleClearSaves = useCallback(() => {
+    clearAllSaves();
+    setSaves({});
+  }, []);
+
+  // Горячие клавиши под ноутбук
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (settingsOpen) setSettingsOpen(false);
+        else if (savesOpen) setSavesOpen(false);
+        else if (codexOpen) setCodexOpen(false);
+        else if (stateOpen) setStateOpen(false);
+        else if (mode === 'playing') setMode('menu');
+        return;
+      }
+
+      if (settingsOpen || savesOpen || codexOpen || stateOpen || mode !== 'playing' || !scene) {
+        return;
+      }
+
+      if (e.key === 'c' || e.key === 'с' || e.key === 'C' || e.key === 'С') {
+        setCodexOpen(true);
+        return;
+      }
+      if (e.key === 'r' || e.key === 'к' || e.key === 'R' || e.key === 'К') {
+        setStateOpen(true);
+        return;
+      }
+
+      if (e.code === 'Space' || e.key === 'Enter') {
+        const single =
+          scene.choices.length === 1 && !scene.choices[0].lockedReason
+            ? scene.choices[0]
+            : null;
+        if (single) {
+          e.preventDefault();
+          audioEngine.playSfx('turn');
+          handleChoose(single.index);
+        }
+        return;
+      }
+
+      if (['1', '2', '3', '4'].includes(e.key)) {
+        const num = Number(e.key);
+        const unlocked = scene.choices.filter((c) => !c.lockedReason);
+        const target = unlocked[num - 1];
+        if (target) {
+          e.preventDefault();
+          audioEngine.playSfx('turn');
+          handleChoose(target.index);
+        }
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [
+    mode,
+    scene,
+    settingsOpen,
+    savesOpen,
+    codexOpen,
+    stateOpen,
+    handleChoose,
+  ]);
+
+  const latestSave = getLatestSave(saves);
+  const bgVariant = mode === 'menu' ? 'menu' : scene?.format === 'spread' ? 'spread' : 'reading';
+  const bgDim =
+    mode === 'menu'
+      ? 0
+      : scene?.format === 'spread'
+        ? 0.42
+        : scene?.format === 'camp'
+          ? 0.56
+          : 0.62;
+
+  return (
+    <div
+      className="relative h-full w-full overflow-hidden bg-[#07080a]"
+      onPointerDown={() => audioEngine.unlock()}
+    >
+      <BackgroundStage
+        src={activeBgSrc}
+        motionEnabled={settings.bgMotionEnabled}
+        variant={bgVariant}
+        dim={bgDim}
+      />
+      <AshParticles enabled={settings.particlesEnabled} density={mode === 'menu' ? 'normal' : 'low'} />
+      <div className="grain-overlay" aria-hidden="true" />
+
+      {mode === 'menu' ? (
+        <MainMenu
+          latestSave={latestSave}
+          muted={muted}
+          onToggleMute={() => setMuted((m) => !m)}
+          onNewGame={handleNewGame}
+          onContinue={handleContinue}
+          onOpenSaves={() => setSavesOpen(true)}
+          onOpenCodex={() => setCodexOpen(true)}
+          onOpenSettings={() => setSettingsOpen(true)}
+        />
+      ) : (
+        scene && (
+          <ReaderView
+            scene={scene}
+            manifest={manifest}
+            settings={settings}
+            muted={muted}
+            sceneNonce={sceneNonce}
+            onChoose={handleChoose}
+            onReturnMenu={() => setMode('menu')}
+            onOpenSaves={() => setSavesOpen(true)}
+            onOpenCodex={() => setCodexOpen(true)}
+            onOpenState={() => setStateOpen(true)}
+            onOpenSettings={() => setSettingsOpen(true)}
+            onToggleMute={() => setMuted((m) => !m)}
+          />
+        )
+      )}
+
+      <SettingsModal
+        open={settingsOpen}
+        settings={settings}
+        onChange={setSettings}
+        onClearSaves={handleClearSaves}
+        onClose={() => setSettingsOpen(false)}
+      />
+
+      <SavesModal
+        open={savesOpen}
+        canSaveNow={Boolean(scene)}
+        saves={saves}
+        manifest={manifest}
+        onSaveToSlot={handleSaveToSlot}
+        onLoadSlot={handleLoadSlot}
+        onDeleteSlot={handleDeleteSlot}
+        onClose={() => setSavesOpen(false)}
+      />
+
+      <CodexDrawer
+        open={codexOpen}
+        unlockedIds={scene?.codexUnlocked ?? ['world_three_levels', 'faction_korvus']}
+        onClose={() => setCodexOpen(false)}
+      />
+
+      <StateDrawer
+        open={stateOpen}
+        scene={scene}
+        onClose={() => setStateOpen(false)}
+      />
+    </div>
+  );
+}
