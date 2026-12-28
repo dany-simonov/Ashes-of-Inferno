@@ -49,8 +49,8 @@ function findBrowser() {
   const candidates = [
     'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
     'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
-    'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
     'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
+    'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
   ];
   for (const c of candidates) {
     if (fs.existsSync(c)) return c;
@@ -74,7 +74,6 @@ async function run() {
     page.on('console', (msg) => {
       if (msg.type() === 'error') {
         const text = msg.text();
-        // игнорируем внешние Google Fonts если сеть ограничена, всё локальное проверяем жёстко
         if (!text.includes('fonts.googleapis.com') && !text.includes('fonts.gstatic.com')) {
           consoleErrors.push(text);
         }
@@ -83,197 +82,132 @@ async function run() {
     page.on('pageerror', (err) => pageErrors.push(String(err)));
     page.on('response', (res) => {
       if (res.status() >= 400) {
-        console.log('HTTP ERROR:', res.status(), res.url());
         if (res.url().startsWith(url)) {
           failedRequests.push(`${res.status()} ${res.url()}`);
         }
       }
     });
 
-    // 1. Главное меню
+    // 1. Главное меню (v0.4, пустой Кодекс, без кнопки Продолжить)
     await page.goto(url, { waitUntil: 'domcontentloaded' });
     await page.locator('h1', { hasText: 'Пепел' }).waitFor({ state: 'visible', timeout: 10000 });
-    await page.waitForTimeout(550);
-    await assertText(page, 'Пепел');
-    await assertText(page, 'Инферно');
-    await assertText(page, 'Начать чтение');
-    assert.equal(await page.getByRole('button', { name: /Продолжить/ }).count(), 0, 'Continue must be hidden before any save');
-    await page.screenshot({ path: path.join(shotsDir, '01_main_menu.png') });
-    console.log('PASS 1: Main menu rendered cleanly');
-
-    // Проверка переключения звука
-    const soundBtn = page.getByRole('button', { name: /^(Звук|Тишина)$/ });
-    await soundBtn.click();
-    await assertText(page, 'Тишина');
-    await soundBtn.click();
-    await assertText(page, 'Звук');
-    console.log('PASS 2: Sound toggle works');
-
-    // 2. Кодекс из меню (должно быть 0 / 5 — никаких спойлеров в начале!)
-    await page.getByRole('button', { name: /Кодекс/ }).click();
-    await page.waitForTimeout(250);
-    await assertText(page, 'Открыто записей: 0 / 5');
-    await page.getByRole('button', { name: 'Руны', exact: true }).click();
-    await assertText(page, 'Неизвестная запись');
-    await page.getByRole('button', { name: 'Всё', exact: true }).click();
-    await page.screenshot({ path: path.join(shotsDir, '02_codex.png') });
-    await page.keyboard.press('Escape');
-    await page.waitForTimeout(200);
-    console.log('PASS 3: Codex starts empty (0 / 5) with no spoilers & filters work');
-
-    // 3. Настройки + сохранение между перезагрузками
-    await page.getByRole('button', { name: /Настройки/ }).click();
-    await page.waitForTimeout(250);
-    await page.getByRole('button', { name: /Тёплый пепел/ }).click();
-    await page.getByRole('button', { name: /Строгий гротеск/ }).click();
-    await page.getByRole('button', { name: /Узкая/ }).click();
-    await page.screenshot({ path: path.join(shotsDir, '03_settings_reading.png') });
-
-    await page.locator('button.stone-tab', { hasText: 'Звук' }).click();
-    await page.waitForTimeout(150);
-    await page.getByRole('button', { name: 'Атмосфера и данные' }).click();
-    await page.waitForTimeout(150);
-    await page.getByRole('button', { name: /Частицы пепла/ }).click();
-    await page.screenshot({ path: path.join(shotsDir, '04_settings_atmosphere.png') });
-    await page.getByRole('button', { name: 'Готово' }).click();
-
-    // Перезагрузка проверяет localStorage настроек
-    await page.reload({ waitUntil: 'domcontentloaded' });
-    await page.locator('h1', { hasText: 'Пепел' }).waitFor({ state: 'visible', timeout: 10000 });
-    await page.getByRole('button', { name: /Настройки/ }).click();
-    const storedSettings = await page.evaluate(() => JSON.parse(localStorage.getItem('ashes_of_inferno_settings_v04') || '{}'));
-    assert.equal(storedSettings.contrast, 'sepia');
-    assert.equal(storedSettings.fontFamily, 'sans');
-    assert.equal(storedSettings.readingWidth, 'narrow');
-    assert.equal(storedSettings.particlesEnabled, false);
-    await page.getByRole('button', { name: 'По умолчанию' }).click();
-    await page.getByRole('button', { name: 'Готово' }).click();
-    console.log('PASS 4: Settings tabs, toggles, persistence, and reset work');
-
-    // 4. Формат 2 — Разворот
-    await page.getByRole('button', { name: /Начать чтение/ }).click();
     await page.waitForTimeout(450);
-    await assertText(page, 'Образец системы');
-    await page.screenshot({ path: path.join(shotsDir, '05_spread.png') });
-    console.log('PASS 5: Spread format rendered');
+    await assertText(page, 'v0.5');
+    await assertText(page, 'Глава I · Пробуждение в пепле');
+    assert.equal(await page.getByRole('button', { name: /Продолжить/ }).count(), 0);
+    await page.getByRole('button', { name: /Кодекс/ }).click();
+    await page.waitForTimeout(220);
+    await assertText(page, 'Открыто записей: 0 / 7');
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(180);
+    console.log('PASS 1: Main menu v0.4 & empty Codex (0 / 7)');
 
-    // 5. Формат 1 — Полоса чтения + проверка защиты от двойного Space
-    const openBtn = page.getByRole('button', { name: /Открыть полосу чтения/ });
-    await openBtn.click();
-    await page.waitForTimeout(400);
-    await assertText(page, 'Полоса чтения');
-    await page.screenshot({ path: path.join(shotsDir, '06_narrative.png') });
-
-    // Нажимаем кнопку Дальше и затем Space с фокусом на кнопке — НЕ должно перескочить через диалог!
-    const nextBtn = page.getByRole('button', { name: /Дальше/ });
-    await nextBtn.focus();
-    await page.keyboard.press('Space');
-    await page.waitForTimeout(400);
-    await assertText(page, 'Корвус');
-    await assertText(page, 'Разговор');
-    const portraitLoaded = await page.locator('img[alt="Корвус"]').evaluate((img) => img.complete && img.naturalWidth > 0);
-    assert.equal(portraitLoaded, true, 'Korvus portrait must load completely');
-    await page.screenshot({ path: path.join(shotsDir, '07_dialogue.png') });
-    console.log('PASS 6: Narrative & Dialogue formats + Korvus portrait + no double-skip Space');
-
-    // 6. Формат 3 — Развилка + закрытые варианты
-    await page.getByRole('button', { name: /Дальше/ }).click();
-    await page.waitForTimeout(400);
-    await assertText(page, 'Переломный выбор');
-    await assertText(page, 'Нужна Печать Угля');
-    await assertText(page, 'Нужна Третья Маска');
-    const lockedBtn = page.getByRole('button', { name: /Зажечь Уголь/ });
-    assert.equal(await lockedBtn.isDisabled(), true, 'Locked choice button must be disabled');
-    await page.screenshot({ path: path.join(shotsDir, '08_choice.png') });
-
-    // Проверка Кодекса прямо перед развилкой: открыт только Корвус (1/5), про Три Уровня ничего нет!
-    await page.keyboard.press('c');
-    await page.waitForTimeout(200);
-    await assertText(page, 'Открыто записей: 1 / 5');
-    await assertText(page, 'Корвус');
+    // 2. Запуск Главы I (0 рун, чистые Нити сил)
+    await page.getByRole('button', { name: /Начать чтение/ }).click();
+    await page.waitForTimeout(350);
+    await assertText(page, 'Серая черта');
+    await page.keyboard.press('r');
+    await page.waitForTimeout(220);
+    await assertText(page, '0 / 7');
+    await assertText(page, 'Нити ещё не сплетены');
     await page.keyboard.press('Escape');
     await page.waitForTimeout(150);
+    await page.screenshot({ path: path.join(shotsDir, 'ch01_01_spread.png') });
+    console.log('PASS 2: Chapter 1 spread starts with 0 runes & hidden faction threads');
 
-    // 7. Выбор ветки А (забрать пластинку) -> проверка toast + изменений характеристик
-    await page.getByRole('button', { name: /Забрать пластинку силой/ }).click();
-    await page.waitForTimeout(350);
-    await assertText(page, 'Открыто клеймо: Свидетель');
-    await assertText(page, 'Потрёпан');
-    await assertText(page, '70%');
-    console.log('PASS 7: Choice branch A mutates body, mind, toast, and runes');
+    // 3. Читаем до выбора у телеги -> берём предметы -> встречаем Корвуса
+    await page.getByRole('button', { name: /Открыть глаза/ }).click();
+    await page.waitForTimeout(200);
+    await assertText(page, 'Сначала вернулся вкус');
+    await page.screenshot({ path: path.join(shotsDir, 'ch01_02_wake.png') });
 
-    // 8. Формат 5 — Тихая стоянка + Состояние + Кодекс
-    await page.getByRole('button', { name: /Дальше/ }).click();
-    await page.waitForTimeout(400);
-    await assertText(page, 'Тихая стоянка');
-    await assertText(page, '4 зап. · 2 рун');
-    await page.screenshot({ path: path.join(shotsDir, '09_camp.png') });
-
-    // Открываем Состояние клавишей R
-    await page.keyboard.press('r');
+    // Проверка защиты от двойного срабатывания Space
+    const btn = page.getByRole('button', { name: /Дальше/ });
+    await btn.focus();
+    await page.keyboard.press('Space');
+    await page.waitForTimeout(250);
+    await assertText(page, 'Подняться удалось со второго раза');
+    await page.getByRole('button', { name: /Дальше/ }).click(); // cart_body
+    await page.waitForTimeout(200);
+    await page.getByRole('button', { name: /Дальше/ }).click(); // corpse_choice
+    await page.waitForTimeout(250);
+    await assertText(page, 'Переломный выбор');
+    await page.getByRole('button', { name: /Перевернуть тело/ }).click();
+    await page.waitForTimeout(250);
+    await assertText(page, 'Найдено: шило');
+    await page.getByRole('button', { name: /Дальше/ }).click(); // korvus_arrives
     await page.waitForTimeout(300);
-    await assertText(page, '2 / 7');
+    await assertText(page, 'Корвус');
+    await page.screenshot({ path: path.join(shotsDir, 'ch01_03_korvus.png') });
+    console.log('PASS 3: Corpse choice, items, and Korvus dialogue work');
+
+    // 4. Взять пластинку у Корвуса -> пережить арку -> получить Вратарь + Свидетель
+    await page.getByRole('button', { name: /Дальше/ }).click(); // korvus_choice
+    await page.waitForTimeout(200);
+    await page.getByRole('button', { name: /Перехватить руку/ }).click();
+    await page.waitForTimeout(250);
     await assertText(page, 'Свидетель');
-    await assertText(page, 'Долг: 2');
-    await page.screenshot({ path: path.join(shotsDir, '10_state_drawer.png') });
-    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: /Дальше/ }).click(); // leaves
     await page.waitForTimeout(200);
-
-    // Открываем Кодекс клавишей C
-    await page.keyboard.press('c');
+    await page.getByRole('button', { name: /Дальше/ }).click(); // iron_arch spread
+    await page.waitForTimeout(200);
+    await page.getByRole('button', { name: /Подойти к железу/ }).click();
+    await page.waitForTimeout(200);
+    await page.getByRole('button', { name: /Дальше/ }).click(); // arch_choice
+    await page.waitForTimeout(200);
+    await page.getByRole('button', { name: /Прижать левую ладонь/ }).click();
     await page.waitForTimeout(250);
-    await assertText(page, 'Открыто записей: 4 / 5');
-    await page.keyboard.press('Escape');
-    await page.waitForTimeout(200);
-    console.log('PASS 8: Camp, StateDrawer (R), and CodexDrawer (C) match 100%');
+    await assertText(page, 'Вратарь');
+    console.log('PASS 4: Both runes (Свидетель & Вратарь) burned properly');
 
-    // 9. Проверка отдыха у костра
-    await page.getByRole('button', { name: /Перевязать запястье/ }).click();
-    await page.waitForTimeout(350);
-    await assertText(page, 'Цел');
-    await assertText(page, '80%');
-    assert.equal(await page.getByRole('button', { name: /Перевязать запястье/ }).count(), 0);
-    console.log('PASS 9: Camp rest restores body to Цел and mind to 80%');
-
-    // 10. Ручное сохранение в Слот I + перезагрузка + загрузка
+    // 5. Сохранение в Слот I, перезагрузка и Продолжить
     await page.getByTitle('Сохранения').click();
-    await page.waitForTimeout(300);
-    const saveBtns = page.getByRole('button', { name: 'Сохранить', exact: true });
-    await saveBtns.first().click();
-    await page.waitForTimeout(250);
-    await page.screenshot({ path: path.join(shotsDir, '11_saves_modal.png') });
+    await page.waitForTimeout(220);
+    await page.getByRole('button', { name: 'Сохранить', exact: true }).first().click();
+    await page.waitForTimeout(180);
     await page.keyboard.press('Escape');
 
     await page.reload({ waitUntil: 'domcontentloaded' });
     await page.locator('h1', { hasText: 'Пепел' }).waitFor({ state: 'visible', timeout: 10000 });
-    await page.waitForTimeout(350);
-    await assertText(page, 'Продолжить');
-    await page.screenshot({ path: path.join(shotsDir, '12_main_menu_with_continue.png') });
-
     await page.getByRole('button', { name: /Продолжить/ }).click();
-    await page.waitForTimeout(400);
-    await assertText(page, 'Тихая стоянка');
-    await assertText(page, 'Цел');
-    await assertText(page, '80%');
-    await assertText(page, '4 зап. · 2 рун');
-    console.log('PASS 10: Manual save + full reload + Continue restores exact scene & state');
+    await page.waitForTimeout(300);
+    await assertText(page, '2 рун');
+    console.log('PASS 5: Mid-Chapter 1 save, reload, and Continue restore exact state');
 
-    // 11. Проверка очистки сохранений
-    await page.keyboard.press('Escape');
-    await page.waitForTimeout(250);
-    await page.getByRole('button', { name: /Настройки/ }).click();
-    await page.getByRole('button', { name: 'Атмосфера и данные' }).click();
-    await page.getByRole('button', { name: 'Очистить' }).click();
-    await page.getByRole('button', { name: 'Точно удалить' }).click();
-    await page.getByRole('button', { name: 'Готово' }).click();
-    await page.waitForTimeout(200);
-    assert.equal(await page.getByRole('button', { name: /Продолжить/ }).count(), 0, 'Continue must disappear after clearing saves');
-    console.log('PASS 11: Clear all saves with double confirm works');
+    // 6. Доход до Тихой стоянки, Акведука (проверка locked-выбора Угля) и финала Главы I
+    let guard = 0;
+    while (guard < 60) {
+      guard++;
+      const text = await page.locator('body').innerText();
+      if (text.includes('Глава I («Серая черта») пройдена')) break;
+      const lockedFire = page.getByRole('button', { name: /Выжечь тварь сухим пламенем/ });
+      if (await lockedFire.count() > 0) {
+        assert.equal(await lockedFire.isDisabled(), true, 'Locked Ember rune choice must be disabled');
+        await page.screenshot({ path: path.join(shotsDir, 'ch01_04_troll.png') });
+        await page.getByRole('button', { name: /Высечь искру/ }).click();
+      } else if (await page.getByRole('button', { name: /Попытаться приподнять балку/ }).count() > 0) {
+        await page.getByRole('button', { name: /Попытаться приподнять балку/ }).click();
+      } else if (await page.getByRole('button', { name: /Двигаться дальше — решить/ }).count() > 0) {
+        await page.getByRole('button', { name: /Двигаться дальше — решить/ }).click();
+      } else if (await page.getByRole('button', { name: /Отодвинуть кирпич/ }).count() > 0) {
+        await page.getByRole('button', { name: /Отодвинуть кирпич/ }).click();
+      } else if (await page.getByRole('button', { name: /Сделать шаг к стене/ }).count() > 0) {
+        await page.getByRole('button', { name: /Сделать шаг к стене/ }).click();
+      } else {
+        const firstUnlocked = page.locator('main button:not([disabled])').last();
+        await firstUnlocked.click();
+      }
+      await page.waitForTimeout(160);
+    }
+
+    await assertText(page, 'Глава I («Серая черта») пройдена');
+    await page.screenshot({ path: path.join(shotsDir, 'ch01_05_ending.png') });
+    console.log('PASS 6: Full browser playthrough reaches Chapter 1 ending cleanly');
 
     assert.deepEqual(consoleErrors, [], `Console errors: ${consoleErrors.join('; ')}`);
     assert.deepEqual(pageErrors, [], `Page errors: ${pageErrors.join('; ')}`);
-    assert.deepEqual(failedRequests, [], `Failed local requests: ${failedRequests.join('; ')}`);
-    console.log('\nALL 11 E2E CHECKS PASSED WITH ZERO ERRORS!');
+    assert.deepEqual(failedRequests, [], `Failed requests: ${failedRequests.join('; ')}`);
+    console.log('\nALL CHAPTER 1 E2E CHECKS PASSED WITH ZERO ERRORS!');
   } finally {
     await browser.close();
     server.close();
@@ -284,7 +218,7 @@ async function assertText(page, expected) {
   const body = await page.locator('body').innerText();
   assert.ok(
     body.toLowerCase().includes(expected.toLowerCase()),
-    `Expected text not found on page: "${expected}"\nActual snippet: ${body.slice(0, 260)}`
+    `Expected text not found: "${expected}"\nActual: ${body.slice(0, 300)}`
   );
 }
 

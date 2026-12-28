@@ -48,7 +48,7 @@ function stepStory(story) {
   };
 }
 
-test('manifest: every place, portrait, and music asset exists on disk', () => {
+test('manifest: every place, portrait, music, and stone texture exists on disk', () => {
   for (const [key, rel] of Object.entries(manifest.places)) {
     const p = path.join(rootDir, 'public', rel.replace(/^\//, ''));
     assert.ok(fs.existsSync(p), `Missing place "${key}": ${p}`);
@@ -71,117 +71,159 @@ test('manifest: every place, portrait, and music asset exists on disk', () => {
   }
 });
 
-test('story: traverses all 5 formats with locked choice metadata', () => {
-  const s = new Story(compiled);
-  const s1 = stepStory(s);
-  assert.equal(s1.tags.format, 'spread');
-  assert.equal(s1.tags.bg, 'menu_hero');
-  assert.equal(s1.choices.length, 1);
-
-  s.ChooseChoiceIndex(0);
-  const s2 = stepStory(s);
-  assert.equal(s2.tags.format, 'narrative');
-  assert.equal(s2.tags.bg, 'ruins_mist');
-
-  s.ChooseChoiceIndex(0);
-  const s3 = stepStory(s);
-  assert.equal(s3.tags.format, 'dialogue');
-  assert.equal(s3.tags.portrait, 'korvus');
-
-  s.ChooseChoiceIndex(0);
-  const s4 = stepStory(s);
-  assert.equal(s4.tags.format, 'choice');
-  assert.equal(s4.choices.length, 4);
-  assert.equal(s4.choices[0].tags.locked, undefined);
-  assert.equal(s4.choices[1].tags.locked, undefined);
-  assert.equal(s4.choices[2].tags.locked, 'Нужна Печать Угля');
-  assert.equal(s4.choices[3].tags.locked, 'Нужна Третья Маска');
+test('chapter 1: all referenced bg, portrait, and music tags exist in manifest', () => {
+  const files = [
+    'story/chapters/ch01/01_awakening.ink',
+    'story/chapters/ch01/02_dead_quarter.ink',
+    'story/chapters/ch01/03_aqueduct.ink',
+    'story/chapters/ch01/04_black_wall.ink',
+  ];
+  for (const f of files) {
+    const content = fs.readFileSync(path.join(rootDir, f), 'utf8');
+    for (const m of content.matchAll(/#\s*bg:\s*([a-zA-Z0-9_]+)/g)) {
+      assert.ok(manifest.places[m[1]], `Unknown bg "${m[1]}" in ${f}`);
+    }
+    for (const m of content.matchAll(/#\s*portrait:\s*([a-zA-Z0-9_]+)/g)) {
+      assert.ok(manifest.portraits[m[1]], `Unknown portrait "${m[1]}" in ${f}`);
+    }
+    for (const m of content.matchAll(/#\s*music:\s*([a-zA-Z0-9_]+)/g)) {
+      assert.ok(manifest.music[m[1]], `Unknown music "${m[1]}" in ${f}`);
+    }
+  }
 });
 
-test('story: branch A mutates body, ash_mind, rune_witness, debt_korvus', () => {
+test('chapter 1: starts spoiler-free with 0 runes, 0 debt, empty codex', () => {
   const s = new Story(compiled);
-  for (let i = 0; i < 3; i++) {
-    stepStory(s);
-    s.ChooseChoiceIndex(0);
-  }
-  stepStory(s);
-  s.ChooseChoiceIndex(0); // Забрать пластинку силой
-  const after = stepStory(s);
-  assert.equal(after.tags.format, 'narrative');
-  assert.equal(after.tags.unlock_codex, 'rune_witness_lore');
-  assert.equal(s.variablesState.body, 3);
-  assert.equal(s.variablesState.ash_mind, 70);
-  assert.equal(s.variablesState.rune_witness, 1);
-  assert.equal(s.variablesState.debt_korvus, 2);
-});
-
-test('story: branch B leaves plate, keeps body intact, boosts Kriptos rep', () => {
-  const s = new Story(compiled);
-  for (let i = 0; i < 3; i++) {
-    stepStory(s);
-    s.ChooseChoiceIndex(0);
-  }
-  stepStory(s);
-  s.ChooseChoiceIndex(1); // Оставить вещь мертвеца
-  stepStory(s);
-  assert.equal(s.variablesState.body, 4);
-  assert.equal(s.variablesState.ash_mind, 78);
-  assert.equal(s.variablesState.rune_witness, 0);
-  assert.equal(s.variablesState.rep_kriptos, 1);
-});
-
-test('story: camp rest restores body, clamps mind, and disappears after use', () => {
-  const s = new Story(compiled);
-  for (let i = 0; i < 3; i++) {
-    stepStory(s);
-    s.ChooseChoiceIndex(0);
-  }
-  stepStory(s);
-  s.ChooseChoiceIndex(0); // take plate: body=3, mind=70
-  stepStory(s);
-  s.ChooseChoiceIndex(0); // -> camp
-  const camp1 = stepStory(s);
-  assert.equal(camp1.tags.format, 'camp');
-  assert.equal(camp1.choices.length, 3);
-
-  s.ChooseChoiceIndex(0); // rest
-  const camp2 = stepStory(s);
-  assert.equal(s.variablesState.body, 4);
-  assert.equal(s.variablesState.ash_mind, 80);
-  assert.equal(camp2.choices.length, 2);
-
-  // replay resets demo variables cleanly
-  s.ChooseChoiceIndex(0); // Пройти образец ещё раз
-  stepStory(s);
-  assert.equal(s.variablesState.body, 4);
-  assert.equal(s.variablesState.ash_mind, 78);
+  const first = stepStory(s);
+  assert.equal(first.tags.format, 'spread');
+  assert.equal(first.tags.chapter, 'Серая черта');
+  assert.equal(s.variablesState.rune_gatekeeper, 0);
   assert.equal(s.variablesState.rune_witness, 0);
   assert.equal(s.variablesState.debt_korvus, 0);
   assert.equal(s.variablesState.codex_unlocked, '');
-  assert.equal(s.variablesState.demo_rest_done, false);
+  assert.equal(s.variablesState.body, 4);
 });
 
-test('story: save/load JSON roundtrip preserves variables and choice branch', () => {
+test('chapter 1: complete playthrough branch A (inspect, plate, help scout, ledger, fire, pact, whisper)', () => {
   const s = new Story(compiled);
-  for (let i = 0; i < 3; i++) {
-    stepStory(s);
-    s.ChooseChoiceIndex(0);
-  }
-  stepStory(s);
-  s.ChooseChoiceIndex(0); // take plate
-  stepStory(s);
-  const saved = s.state.ToJson();
+  let steps = 0;
+  let reachedEnd = false;
 
-  const restored = new Story(compiled);
-  restored.state.LoadJson(saved);
-  assert.equal(restored.variablesState.body, 3);
-  assert.equal(restored.variablesState.ash_mind, 70);
-  assert.equal(restored.variablesState.rune_witness, 1);
-  assert.equal(restored.variablesState.debt_korvus, 2);
-  assert.equal(restored.currentChoices.length, 1);
-  restored.ChooseChoiceIndex(0);
-  const next = stepStory(restored);
-  assert.equal(next.tags.format, 'camp');
+  while (steps < 120) {
+    steps++;
+    const cur = stepStory(s);
+    if (cur.lines.some((l) => l.includes('Глава I («Серая черта») пройдена'))) {
+      reachedEnd = true;
+      break;
+    }
+    assert.ok(cur.choices.length > 0, `Dead end at step ${steps}: ${cur.lines[0]}`);
+
+    const findChoice = (sub) =>
+      cur.choices.find((c) => c.text.includes(sub) && !c.tags.locked);
+
+    const pick =
+      findChoice('Перевернуть тело') ||
+      findChoice('Перехватить руку') ||
+      findChoice('Прижать левую ладонь') ||
+      findChoice('Попытаться приподнять балку') ||
+      findChoice('Отодвинуть кирпич') ||
+      findChoice('Двигаться дальше') ||
+      findChoice('Закрыть глаза') ||
+      findChoice('Высечь искру') ||
+      findChoice('Взять клинки Корвуса') ||
+      findChoice('Сделать шаг к стене') ||
+      findChoice('Вслушаться в туман') ||
+      cur.choices.find((c) => !c.tags.locked);
+
+    assert.ok(pick, `No unlocked choice at step ${steps}`);
+    s.ChooseChoiceIndex(pick.index);
+  }
+
+  assert.equal(reachedEnd, true, 'Must reach Chapter 1 summary');
+  assert.equal(s.variablesState.rune_gatekeeper, 1);
+  assert.equal(s.variablesState.rune_witness, 1);
+  assert.equal(s.variablesState.has_plate, true);
+  assert.equal(s.variablesState.has_brass_token, true);
+  assert.equal(s.variablesState.has_korvus_knife, true);
+  assert.equal(s.variablesState.ch1_scout_fate, 'helped');
+  assert.equal(s.variablesState.ch1_troll_method, 'fire');
+  assert.equal(s.variablesState.ch1_ledger_read, true);
+  assert.equal(s.variablesState.debt_korvus, 3);
+  assert.equal(s.variablesState.rep_kriptos, 2);
+  assert.equal(s.variablesState.level_num, 2);
+  assert.ok(s.variablesState.body >= 1 && s.variablesState.body <= 4);
+  assert.ok(s.variablesState.ash_mind >= 0 && s.variablesState.ash_mind <= 100);
+});
+
+test('chapter 1: hostile/minimal playthrough never drops body below 1 and unlocks replay cleanly', () => {
+  const s = new Story(compiled);
+  let steps = 0;
+  let reachedEnd = false;
+
+  while (steps < 120) {
+    steps++;
+    const cur = stepStory(s);
+    if (cur.lines.some((l) => l.includes('Глава I («Серая черта») пройдена'))) {
+      reachedEnd = true;
+      break;
+    }
+    const findChoice = (sub) =>
+      cur.choices.find((c) => c.text.includes(sub) && !c.tags.locked);
+
+    const pick =
+      findChoice('Отойти в тень') ||
+      findChoice('Перехватить руку') ||
+      findChoice('Прижать левую ладонь') ||
+      findChoice('Срезать латунный жетон') ||
+      findChoice('Двигаться дальше') ||
+      findChoice('Сидеть у лестницы') ||
+      findChoice('броситься вниз напролом') ||
+      findChoice('Пройти мимо него молча') ||
+      findChoice('Сделать шаг к стене') ||
+      findChoice('проломиться внутрь вслепую') ||
+      cur.choices.find((c) => !c.tags.locked);
+
+    s.ChooseChoiceIndex(pick.index);
+  }
+
+  assert.equal(reachedEnd, true);
+  assert.ok(s.variablesState.body >= 1, `Expected body >= 1 at Chapter 1 end, got ${s.variablesState.body}`);
+  assert.equal(s.variablesState.ch1_scout_fate, 'robbed');
+  assert.equal(s.variablesState.ch1_troll_method, 'fight');
+  assert.equal(s.variablesState.ch1_korvus_pact, 'refused');
+
+  // Replay resets everything cleanly
+  s.ChooseChoiceIndex(0);
+  stepStory(s);
+  assert.equal(s.variablesState.body, 4);
+  assert.equal(s.variablesState.ash_mind, 80);
+  assert.equal(s.variablesState.rune_gatekeeper, 0);
+  assert.equal(s.variablesState.rune_witness, 0);
+  assert.equal(s.variablesState.debt_korvus, 0);
+  assert.equal(s.variablesState.has_plate, false);
+});
+
+test('story: save/load JSON roundtrip preserves mid-chapter flags and choices', () => {
+  const s = new Story(compiled);
+  stepStory(s);
+  s.ChooseChoiceIndex(0); // wake_1
+  stepStory(s);
+  s.ChooseChoiceIndex(0); // wake_2
+  stepStory(s);
+  s.ChooseChoiceIndex(0); // cart_body
+  stepStory(s);
+  s.ChooseChoiceIndex(0); // corpse_choice
+  const cNode = stepStory(s);
+  assert.equal(cNode.tags.format, 'choice');
+
+  const saved = s.state.ToJson();
+  const r = new Story(compiled);
+  r.state.LoadJson(saved);
+  assert.equal(r.currentChoices.length, 3);
+  r.ChooseChoiceIndex(1); // Сорвать медную пластинку
+  stepStory(r);
+  assert.equal(r.variablesState.ch1_took_plate, true);
+  assert.equal(r.variablesState.rune_witness, 1);
 });
 
 test('story: boundary clamp functions work at extreme values', () => {

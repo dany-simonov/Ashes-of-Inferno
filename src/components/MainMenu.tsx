@@ -183,7 +183,7 @@ export function MainMenu({
           <MenuButton
             label={latestSave ? 'Новая книга' : 'Начать чтение'}
             rune="ᚲ"
-            hint="Технический образец всех 5 форматов"
+            hint="Глава I · Пробуждение в пепле"
             primary={!latestSave}
             icon={<Feather className="h-4 w-4" />}
             onClick={onNewGame}
@@ -224,7 +224,7 @@ export function MainMenu({
           <span className="hidden text-[#4c4740] sm:inline">◆</span>
           <span className="hidden sm:inline">Esc — меню</span>
         </div>
-        <span className="uppercase tracking-[0.22em] text-[#7b7164]">ᛉ v0.4 · Ink Engine</span>
+        <span className="uppercase tracking-[0.22em] text-[#7b7164]">ᛉ v0.5 · Ink Engine</span>
       </div>
     </div>
   );
