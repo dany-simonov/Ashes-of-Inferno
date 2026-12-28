@@ -43,8 +43,15 @@ export class InkEngine {
     return this.story.state.ToJson();
   }
 
-  public loadStateJson(json: string): void {
+  public loadStateJson(json: string, restoreMeta?: { bgKey?: string; musicKey?: string }): void {
     this.story.state.LoadJson(json);
+    if (restoreMeta?.bgKey) this.lastBg = restoreMeta.bgKey;
+    if (restoreMeta?.musicKey) this.lastMusic = restoreMeta.musicKey;
+  }
+
+  public syncMedia(bgKey?: string, musicKey?: string): void {
+    if (bgKey) this.lastBg = bgKey;
+    if (musicKey) this.lastMusic = musicKey;
   }
 
   public reset(compiledJson: Record<string, unknown>): void {
@@ -54,6 +61,14 @@ export class InkEngine {
   }
 
   public choose(choiceIndex: number): StorySceneState {
+    const choice = this.story.currentChoices.find((c) => c.index === choiceIndex);
+    if (!choice) {
+      throw new Error(`Несуществующий индекс выбора: ${choiceIndex}`);
+    }
+    const cTags = parseTagPairs(choice.tags);
+    if (cTags.locked || cTags.lock) {
+      throw new Error(`Выбор заблокирован: ${cTags.locked || cTags.lock}`);
+    }
     this.story.ChooseChoiceIndex(choiceIndex);
     return this.advance();
   }
@@ -92,6 +107,14 @@ export class InkEngine {
       this.story.variablesState['codex_unlocked'] = Array.from(set).join(',');
     }
 
+    // Держим числовые границы в Ink в синхронизации с UI
+    const rawBody = Number(this.story.variablesState['body'] ?? 4);
+    const clampedBody = Math.max(0, Math.min(4, Number.isFinite(rawBody) ? Math.round(rawBody) : 4));
+    const rawMind = Number(this.story.variablesState['ash_mind'] ?? 75);
+    const clampedMind = Math.max(0, Math.min(100, Number.isFinite(rawMind) ? Math.round(rawMind) : 75));
+    this.story.variablesState['body'] = clampedBody;
+    this.story.variablesState['ash_mind'] = clampedMind;
+
     const choices: StoryChoice[] = this.story.currentChoices.map((choice) => {
       const cTags = parseTagPairs(choice.tags);
       const lockedReason = cTags.locked || cTags.lock || undefined;
@@ -114,10 +137,8 @@ export class InkEngine {
       format = 'choice';
     }
 
-    const bodyRaw = Number(this.story.variablesState['body'] ?? 4);
-    const body = Math.max(0, Math.min(4, Number.isFinite(bodyRaw) ? bodyRaw : 4));
-    const mindRaw = Number(this.story.variablesState['ash_mind'] ?? 75);
-    const ashMind = Math.max(0, Math.min(100, Number.isFinite(mindRaw) ? mindRaw : 75));
+    const body = clampedBody;
+    const ashMind = clampedMind;
 
     const runes: Record<string, boolean> = {};
     for (const def of RUNE_DEFINITIONS) {

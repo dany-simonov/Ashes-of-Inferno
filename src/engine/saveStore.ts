@@ -1,6 +1,6 @@
 import type { SaveSlot } from '../types/game';
 
-const SAVES_KEY = 'ashes_of_inferno_saves_v2';
+const SAVES_KEY = 'ashes_of_inferno_saves_v04';
 export const AUTO_SAVE_ID = 'auto';
 export const MANUAL_SLOT_IDS = ['slot_1', 'slot_2', 'slot_3'];
 

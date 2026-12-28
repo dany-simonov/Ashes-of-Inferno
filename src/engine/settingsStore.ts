@@ -1,6 +1,6 @@
 import type { GameSettings } from '../types/game';
 
-const SETTINGS_KEY = 'ashes_of_inferno_settings_v2';
+const SETTINGS_KEY = 'ashes_of_inferno_settings_v04';
 
 export const DEFAULT_SETTINGS: GameSettings = {
   musicVolume: 0.35,
