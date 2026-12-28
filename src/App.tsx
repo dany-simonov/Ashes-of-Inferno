@@ -128,9 +128,14 @@ export function App() {
     audioEngine.unlock();
     try {
       engine.reset(compiledStoryJson as Record<string, unknown>);
-      engine.loadStateJson(slot.inkState);
-      const restored = slot.sceneSnapshot ?? engine.advance();
-      restored.bgKey = slot.bgKey;
+      engine.loadStateJson(slot.inkState, {
+        bgKey: slot.bgKey,
+        musicKey: slot.sceneSnapshot?.musicKey,
+      });
+      const restored = slot.sceneSnapshot
+        ? { ...slot.sceneSnapshot, bgKey: slot.bgKey, toast: undefined }
+        : { ...engine.advance(), bgKey: slot.bgKey };
+      engine.syncMedia(restored.bgKey, restored.musicKey);
       setScene(restored);
       setSceneNonce((n) => n + 1);
       setSavesOpen(false);
@@ -226,12 +231,18 @@ export function App() {
       }
 
       if (e.code === 'Space' || e.key === 'Enter') {
+        // Не перехватываем нажатия, если фокус уже стоит на кнопке или поле ввода — иначе двойное срабатывание!
+        const target = e.target as HTMLElement | null;
+        if (target?.closest('button, input, textarea, select, [role="button"]')) {
+          return;
+        }
         const single =
           scene.choices.length === 1 && !scene.choices[0].lockedReason
             ? scene.choices[0]
             : null;
         if (single) {
           e.preventDefault();
+          audioEngine.unlock();
           audioEngine.playSfx('turn');
           handleChoose(single.index);
         }
@@ -244,6 +255,7 @@ export function App() {
         const target = unlocked[num - 1];
         if (target) {
           e.preventDefault();
+          audioEngine.unlock();
           audioEngine.playSfx('turn');
           handleChoose(target.index);
         }
@@ -263,6 +275,10 @@ export function App() {
   ]);
 
   const latestSave = getLatestSave(saves);
+  const unlockedCodex = useMemo(
+    () => scene?.codexUnlocked ?? [],
+    [scene?.codexUnlocked]
+  );
   const bgVariant = mode === 'menu' ? 'menu' : scene?.format === 'spread' ? 'spread' : 'reading';
   const bgDim =
     mode === 'menu'
@@ -338,7 +354,7 @@ export function App() {
 
       <CodexDrawer
         open={codexOpen}
-        unlockedIds={scene?.codexUnlocked ?? ['world_three_levels', 'faction_korvus']}
+        unlockedIds={unlockedCodex}
         onClose={() => setCodexOpen(false)}
       />
 
