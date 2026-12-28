@@ -17,5 +17,10 @@ INCLUDE chapters/ch03/02_wastes_road.ink
 INCLUDE chapters/ch03/02b_bone_bridge.ink
 INCLUDE chapters/ch03/03_maska_trial.ink
 INCLUDE chapters/ch03/04_violet_smoke_famir.ink
+INCLUDE chapters/ch04/01_burning_return.ink
+INCLUDE chapters/ch04/01b_burnt_shrine.ink
+INCLUDE chapters/ch04/02_envoys_at_the_table.ink
+INCLUDE chapters/ch04/03_hekata_mirror.ink
+INCLUDE chapters/ch04/04_shattered_truce.ink
 
 -> ch01_opening

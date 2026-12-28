@@ -21,6 +21,11 @@ const chapterFiles = [
   'story/chapters/ch03/02b_bone_bridge.ink',
   'story/chapters/ch03/03_maska_trial.ink',
   'story/chapters/ch03/04_violet_smoke_famir.ink',
+  'story/chapters/ch04/01_burning_return.ink',
+  'story/chapters/ch04/01b_burnt_shrine.ink',
+  'story/chapters/ch04/02_envoys_at_the_table.ink',
+  'story/chapters/ch04/03_hekata_mirror.ink',
+  'story/chapters/ch04/04_shattered_truce.ink',
 ];
 
 const manifest = JSON.parse(
@@ -134,7 +139,7 @@ for (const m of loreSource.matchAll(/varName:\s*'([^']+)'/g)) {
   }
 }
 
-console.log('=== STORY GRAPH AUDIT (CH 1–3) ===');
+console.log('=== STORY GRAPH AUDIT (CH 1–4) ===');
 console.log(`Files scanned: ${chapterFiles.length}`);
 console.log(`Total knots: ${knots.size}`);
 console.log(`Total unique references: ${refs.size}`);

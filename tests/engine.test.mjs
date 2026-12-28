@@ -87,6 +87,11 @@ test('chapters 1-3: all referenced bg, portrait, and music tags exist in manifes
     'story/chapters/ch03/02b_bone_bridge.ink',
     'story/chapters/ch03/03_maska_trial.ink',
     'story/chapters/ch03/04_violet_smoke_famir.ink',
+    'story/chapters/ch04/01_burning_return.ink',
+    'story/chapters/ch04/01b_burnt_shrine.ink',
+    'story/chapters/ch04/02_envoys_at_the_table.ink',
+    'story/chapters/ch04/03_hekata_mirror.ink',
+    'story/chapters/ch04/04_shattered_truce.ink',
   ];
   for (const f of files) {
     const content = fs.readFileSync(path.join(rootDir, f), 'utf8');
@@ -331,6 +336,70 @@ test('chapters 1 -> 2 -> 3: full playthrough earns Ember & Mask runes and reache
   assert.equal(s.variablesState.ch3_coal_outcome, 'blessed');
   assert.equal(s.variablesState.ch3_maska_stance, 'lie');
   assert.equal(s.variablesState.ch3_famir_outcome, 'ember_wall');
+});
+
+test('chapters 1 -> 4: full playthrough reaches Hekata, earns Angel & Charon runes, ends at Level III', () => {
+  const s = new Story(compiled);
+  let steps = 0;
+  let reachedCh4End = false;
+
+  while (steps < 360) {
+    steps++;
+    const cur = stepStory(s);
+    if (cur.lines.some((l) => l.includes('Глава IV («Кровь на столе перемирия») пройдена'))) {
+      reachedCh4End = true;
+      break;
+    }
+    assert.ok(cur.choices.length > 0, `Dead end at step ${steps}: ${cur.lines[0]}`);
+
+    const find = (sub) => cur.choices.find((c) => c.text.includes(sub) && !c.tags.locked);
+    const pick =
+      find('Перевернуть тело') ||
+      find('Перехватить руку') ||
+      find('Прижать левую ладонь') ||
+      find('Попытаться приподнять балку') ||
+      find('Отодвинуть кирпич') ||
+      find('Двигаться дальше') ||
+      find('Закрыть глаза') ||
+      find('Высечь искру') ||
+      find('Взять клинки Корвуса') ||
+      find('Сделать шаг к стене') ||
+      find('Вслушаться в туман') ||
+      find('Спуститься в Криптос') ||
+      find('Бранн с акведука ещё дышит') ||
+      find('Привалить сверху старый ящик') ||
+      find('Броситься вперёд с клинками') ||
+      find('Согласиться прямо') ||
+      find('Вложить в его сухую ладонь') ||
+      find('Шагнуть вперёд и прикрыть Ариэль') ||
+      find('Подсесть к углу') ||
+      find('Принять дело и взять железный жетон') ||
+      find('Выйти в Пустоши') ||
+      find('Попросить у Даррена знак огня') ||
+      find('Прочесть ржавые бирки') ||
+      find('Сломать чёрную печать') ||
+      find('Выдумать ровную холодную ложь') ||
+      find('Вдарить Печатью Угля') ||
+      find('Вернуться в «Ржавый Гвоздь»') ||
+      find('Напомнить о Бранне') ||
+      find('Присесть рядом, выслушать') ||
+      find('Бросить на стол перехваченное письмо') ||
+      find('Заглянуть прямо в её фонарь') ||
+      find('Взять медную монету с выступа') ||
+      find('Спуститься к чёрной воде') ||
+      cur.choices.find((c) => !c.tags.locked);
+
+    assert.ok(pick, `No unlocked choice at step ${steps}`);
+    s.ChooseChoiceIndex(pick.index);
+  }
+
+  assert.equal(reachedCh4End, true, 'Must reach Chapter 4 summary');
+  assert.equal(s.variablesState.ch4_exposed_betrayal, true);
+  assert.equal(s.variablesState.rune_angel, 1);
+  assert.equal(s.variablesState.rune_charon, 1);
+  assert.equal(s.variablesState.has_charon_coin, true);
+  assert.equal(s.variablesState.level_num, 3);
+  assert.ok(s.variablesState.body >= 1 && s.variablesState.body <= 4);
 });
 
 test('story: save/load JSON roundtrip preserves mid-chapter flags and choices', () => {

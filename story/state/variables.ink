@@ -82,6 +82,16 @@ VAR ch3_courier_action = ""  // "read" | "rations" | "burn"
 VAR ch3_maska_stance = ""    // "truth" | "ember" | "lie" | "dagger"
 VAR ch3_famir_outcome = ""   // "drank" | "hidden" | "ember_wall" | "ariel" | "captured"
 
+// Вещи и флаги Главы IV («Кровь на столе перемирия»)
+VAR has_charon_coin = false
+VAR ch4_checkpoint = ""      // "token" | "ember" | "mask" | "drain"
+VAR ch4_exposed_betrayal = false
+VAR ch4_table_action = ""    // "letter" | "mask" | "vial" | "wait"
+VAR ch4_hekata_action = ""   // "listen" | "burn_pool" | "witness_mirror" | "stand" | "retreat"
+VAR ch4_tavern_fate = ""     // "standing" | "fallen"
+VAR ch4_camp_done = false
+VAR ch4_asked_korvus = false
+
 // Служебные счётчики и старые совместимости
 VAR took_plate = false
 VAR demo_rest_done = false

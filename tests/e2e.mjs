@@ -92,15 +92,15 @@ async function run() {
     await page.goto(url, { waitUntil: 'domcontentloaded' });
     await page.locator('h1', { hasText: 'Пепел' }).waitFor({ state: 'visible', timeout: 10000 });
     await page.waitForTimeout(450);
-    await assertText(page, 'v0.7');
+    await assertText(page, 'v0.8');
     await assertText(page, 'Глава I · Пробуждение в пепле');
     assert.equal(await page.getByRole('button', { name: /Продолжить/ }).count(), 0);
     await page.getByRole('button', { name: /Кодекс/ }).click();
     await page.waitForTimeout(220);
-    await assertText(page, 'Открыто записей: 0 / 21');
+    await assertText(page, 'Открыто записей: 0 / 25');
     await page.keyboard.press('Escape');
     await page.waitForTimeout(180);
-    console.log('PASS 1: Main menu v0.6 & empty Codex (0 / 21)');
+    console.log('PASS 1: Main menu v0.7 & empty Codex (0 / 25)');
 
     // 2. Запуск Главы I (0 рун, чистые Нити сил)
     await page.getByRole('button', { name: /Начать чтение/ }).click();
@@ -318,6 +318,57 @@ async function run() {
     await assertText(page, 'Глава III («Пустоши и Маска») пройдена');
     await page.screenshot({ path: path.join(shotsDir, 'ch03_05_ending.png') });
     console.log('PASS 8: Full browser playthrough reaches Chapter 3 ending cleanly');
+
+    // 9. Переходим в Главу IV («Кровь на столе перемирия») и доходим до Берега Переправы!
+    await page.getByRole('button', { name: /Вернуться в «Ржавый Гвоздь»/ }).click();
+    await page.waitForTimeout(350);
+    await assertText(page, 'Кровь на столе перемирия');
+    await page.screenshot({ path: path.join(shotsDir, 'ch04_01_spread.png') });
+
+    let guard4 = 0;
+    let capturedHekata = false;
+    let capturedRiver = false;
+    while (guard4 < 90) {
+      guard4++;
+      const text = await page.locator('body').innerText();
+      if (text.includes('Глава IV («Кровь на столе перемирия») пройдена')) break;
+
+      if (!capturedHekata && text.includes('Геката') && text.includes('РАЗГОВОР')) {
+        capturedHekata = true;
+        await page.screenshot({ path: path.join(shotsDir, 'ch04_02_hekata.png') });
+      }
+      if (!capturedRiver && text.includes('Берег Переправы') && text.includes('ТИХАЯ СТОЯНКА')) {
+        capturedRiver = true;
+        await page.screenshot({ path: path.join(shotsDir, 'ch04_03_river_camp.png') });
+      }
+
+      const clickIf = async (re) => {
+        const l = page.getByRole('button', { name: re });
+        if ((await l.count()) > 0 && !(await l.first().isDisabled())) {
+          await l.first().click();
+          return true;
+        }
+        return false;
+      };
+
+      const clicked =
+        (await clickIf(/Напомнить о Бранне/)) ||
+        (await clickIf(/Присесть рядом, выслушать/)) ||
+        (await clickIf(/Бросить на стол перехваченное письмо/)) ||
+        (await clickIf(/Заглянуть прямо в её фонарь/)) ||
+        (await clickIf(/Взять медную монету с выступа/)) ||
+        (await clickIf(/Спуститься к чёрной воде/));
+
+      if (!clicked) {
+        const firstUnlocked = page.locator('main button:not([disabled])').last();
+        await firstUnlocked.click();
+      }
+      await page.waitForTimeout(160);
+    }
+
+    await assertText(page, 'Глава IV («Кровь на столе перемирия») пройдена');
+    await page.screenshot({ path: path.join(shotsDir, 'ch04_04_ending.png') });
+    console.log('PASS 9: Full browser playthrough reaches Chapter 4 ending cleanly');
 
     assert.deepEqual(consoleErrors, [], `Console errors: ${consoleErrors.join('; ')}`);
     assert.deepEqual(pageErrors, [], `Page errors: ${pageErrors.join('; ')}`);
