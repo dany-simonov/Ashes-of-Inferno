@@ -15,8 +15,15 @@ import type {
   GameSettings,
   StorySceneState,
 } from '../types/game';
-import { BODY_STAGES, RUNE_DEFINITIONS, getMindStage } from '../data/lore';
+import { BODY_STAGES, CODEX_ENTRIES, RUNE_DEFINITIONS, getMindStage } from '../data/lore';
 import { ChoiceCard } from './ChoiceCard';
+import {
+  CornerFlourishes,
+  OrnamentalDivider,
+  RuneCrest,
+  StoneButtonCorners,
+  VerticalRuneRail,
+} from './Ornaments';
 import { audioEngine } from '../engine/audioEngine';
 
 interface ReaderViewProps {
@@ -78,6 +85,10 @@ export function ReaderView({
   const bodyInfo = BODY_STAGES[scene.body] ?? BODY_STAGES[4];
   const mindInfo = getMindStage(scene.ashMind);
   const unlockedRunes = RUNE_DEFINITIONS.filter((r) => scene.runes[r.id]);
+  const unlockedCodexCount = CODEX_ENTRIES.filter((e) =>
+    scene.codexUnlocked.includes(e.id)
+  ).length;
+  const unlockedChoicesCount = scene.choices.filter((c) => !c.lockedReason).length;
 
   const singleContinue =
     scene.choices.length === 1 && !scene.choices[0].lockedReason ? scene.choices[0] : null;
@@ -86,8 +97,11 @@ export function ReaderView({
 
   return (
     <div className={`relative z-20 flex h-full w-full flex-col ${contrastClass}`}>
+      <VerticalRuneRail side="left" />
+      <VerticalRuneRail side="right" />
+
       {/* Верхняя тихая панель чтения */}
-      <header className="flex h-14 shrink-0 items-center justify-between border-b border-white/[0.07] bg-[#08090c]/65 px-5 backdrop-blur-md md:px-8">
+      <header className="flex h-14 shrink-0 items-center justify-between border-b border-white/[0.08] bg-[#0a0b0e]/78 px-5 backdrop-blur-md md:px-8">
         <div className="flex min-w-0 items-center gap-4">
           <button
             type="button"
@@ -122,7 +136,7 @@ export function ReaderView({
               audioEngine.playSfx('click');
               onOpenState();
             }}
-            className="hidden items-center gap-2 border border-white/10 bg-white/[0.025] px-2.5 py-1.5 text-[11px] text-[#b9b0a1] transition hover:border-[#c47a44]/50 hover:text-[#f2ebe0] md:flex"
+            className="stone-btn-ghost hidden items-center gap-2 px-3 py-1.5 text-[11px] text-[#c2b8a8] hover:text-[#f2ebe0] md:flex"
             title="Состояние и клейма (R)"
           >
             <span
@@ -133,7 +147,7 @@ export function ReaderView({
             <span className="text-white/20">·</span>
             <span className="tabular-nums text-[#9eb2c2]">{scene.ashMind}%</span>
             <span className="text-white/20">·</span>
-            <span className="text-[#c47a44]">{unlockedRunes.length} рун</span>
+            <span className="text-[#d48d52]">{unlockedRunes.length} рун</span>
           </button>
 
           <button
@@ -142,7 +156,7 @@ export function ReaderView({
               audioEngine.playSfx('click');
               onOpenState();
             }}
-            className="border border-white/10 p-2 text-[#9b9386] transition hover:border-[#c47a44]/50 hover:text-[#f2ebe0] md:hidden"
+            className="stone-btn-ghost p-2 text-[#9b9386] hover:text-[#f2ebe0] md:hidden"
             title="Состояние"
           >
             <Shield className="h-3.5 w-3.5" />
@@ -154,7 +168,7 @@ export function ReaderView({
               audioEngine.playSfx('click');
               onOpenCodex();
             }}
-            className="flex items-center gap-1.5 border border-white/10 px-2.5 py-1.5 text-[11px] tracking-[0.1em] text-[#a9a092] uppercase transition hover:border-[#c47a44]/50 hover:text-[#f2ebe0]"
+            className="stone-btn-ghost flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] tracking-[0.1em] text-[#b2a898] uppercase hover:text-[#f2ebe0]"
             title="Кодекс (C)"
           >
             <BookOpen className="h-3.5 w-3.5" />
@@ -167,7 +181,7 @@ export function ReaderView({
               audioEngine.playSfx('click');
               onOpenSaves();
             }}
-            className="border border-white/10 p-2 text-[#9b9386] transition hover:border-[#c47a44]/50 hover:text-[#f2ebe0]"
+            className="stone-btn-ghost p-2 text-[#9b9386] hover:text-[#f2ebe0]"
             title="Сохранения"
           >
             <Bookmark className="h-3.5 w-3.5" />
@@ -179,7 +193,7 @@ export function ReaderView({
               audioEngine.playSfx('click');
               onToggleMute();
             }}
-            className="border border-white/10 p-2 text-[#9b9386] transition hover:border-[#c47a44]/50 hover:text-[#f2ebe0]"
+            className="stone-btn-ghost p-2 text-[#9b9386] hover:text-[#f2ebe0]"
             title={muted ? 'Включить музыку' : 'Тишина'}
           >
             {muted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5 text-[#c47a44]" />}
@@ -191,7 +205,7 @@ export function ReaderView({
               audioEngine.playSfx('click');
               onOpenSettings();
             }}
-            className="border border-white/10 p-2 text-[#9b9386] transition hover:border-[#c47a44]/50 hover:text-[#f2ebe0]"
+            className="stone-btn-ghost p-2 text-[#9b9386] hover:text-[#f2ebe0]"
             title="Настройки"
           >
             <Settings className="h-3.5 w-3.5" />
@@ -219,20 +233,20 @@ export function ReaderView({
           {/* === ФОРМАТ 2: ИЛЛЮСТРИРОВАННЫЙ РАЗВОРОТ === */}
           {scene.format === 'spread' && (
             <div className="mx-auto flex min-h-[68vh] max-w-[760px] flex-col items-center justify-center text-center">
-              <div className="mb-4 flex items-center gap-3 text-[11px] tracking-[0.32em] text-[#c47a44] uppercase">
-                <span className="h-[1px] w-10 bg-[#c47a44]/55" />
-                <span>{scene.spreadSubtitle || `Уровень ${scene.levelNum}`}</span>
-                <span className="h-[1px] w-10 bg-[#c47a44]/55" />
+              <RuneCrest className="mb-5" />
+
+              <div className="mb-3 text-[11px] tracking-[0.3em] text-[#c47a44] uppercase">
+                {scene.spreadSubtitle || `Уровень ${scene.levelNum}`}
               </div>
 
               <h1
-                className="font-display text-4xl font-medium tracking-[0.06em] text-[#f3ece0] uppercase sm:text-5xl lg:text-6xl"
-                style={{ textShadow: '0 8px 36px rgba(0,0,0,0.9)' }}
+                className="font-display text-4xl font-medium tracking-[0.07em] text-[#f3ece0] uppercase sm:text-5xl lg:text-6xl"
+                style={{ textShadow: '0 2px 0 rgba(0,0,0,0.95), 0 8px 36px rgba(0,0,0,0.9)' }}
               >
                 {scene.spreadTitle || scene.chapterTitle}
               </h1>
 
-              <div className="my-7 h-1.5 w-1.5 rotate-45 border border-[#c47a44]/75 bg-[#c47a44]/25" />
+              <OrnamentalDivider rune="ᛟ" className="my-7 w-full max-w-[420px]" />
 
               <div className="mx-auto max-w-[580px] space-y-4">
                 {scene.paragraphs.map((p, idx) => (
@@ -257,10 +271,12 @@ export function ReaderView({
                     audioEngine.playSfx('turn');
                     onChoose(singleContinue.index);
                   }}
-                  className="group mt-10 flex items-center gap-3 border border-[#c47a44]/55 bg-[#c47a44]/12 px-8 py-3.5 text-[12px] tracking-[0.2em] text-[#f3ece0] uppercase transition hover:border-[#c47a44] hover:bg-[#c47a44]/22"
+                  className="group stone-btn-primary mt-10 flex items-center gap-3 px-9 py-3.5 text-[13px] font-display tracking-[0.2em] text-[#f5ede0] uppercase"
                 >
+                  <StoneButtonCorners active />
+                  <span className="text-[#e09d63] rune-glow">ᛉ</span>
                   <span>{singleContinue.text}</span>
-                  <ArrowRight className="h-4 w-4 text-[#c47a44] transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="h-4 w-4 text-[#d89054] transition-transform group-hover:translate-x-1" />
                 </button>
               )}
             </div>
@@ -268,11 +284,18 @@ export function ReaderView({
 
           {/* === ФОРМАТ 1: ПОЛОСА ЧТЕНИЯ (НАРРАТИВ) === */}
           {scene.format === 'narrative' && (
-            <div className={`mx-auto ${widthClass} border border-white/[0.06] bg-[#0a0c0f]/78 px-7 py-9 shadow-[0_24px_80px_rgba(0,0,0,0.65)] backdrop-blur-[6px] sm:px-12 sm:py-12`}>
-              <div className="mb-7 flex items-center justify-between text-[10px] tracking-[0.24em] text-[#7a7368] uppercase">
-                <span>{scene.chapterTitle}</span>
+            <div className={`stone-slab mx-auto ${widthClass} px-7 py-9 backdrop-blur-[6px] sm:px-12 sm:py-12`}>
+              <CornerFlourishes size="lg" />
+
+              <div className="mb-3 flex items-center justify-between text-[10px] tracking-[0.24em] text-[#8d8476] uppercase">
+                <span className="flex items-center gap-2">
+                  <span className="text-[#c47a44]/80 rune-carved">ᛉ</span>
+                  <span>{scene.chapterTitle}</span>
+                </span>
                 <span>Полоса чтения</span>
               </div>
+
+              <OrnamentalDivider rune="ᛟ" className="mb-7" />
 
               <div className="space-y-5">
                 {scene.paragraphs.map((p, idx) => {
@@ -293,9 +316,9 @@ export function ReaderView({
                 })}
               </div>
 
-              <div className="mt-10 flex items-center justify-between border-t border-white/[0.07] pt-6">
-                <span className="text-[10px] tracking-[0.18em] text-[#69635a] uppercase">
-                  Пробел / Enter
+              <div className="mt-10 flex items-center justify-between border-t border-white/[0.08] pt-6">
+                <span className="text-[10px] tracking-[0.18em] text-[#746d62] uppercase">
+                  ◆ Пробел / Enter
                 </span>
 
                 {singleContinue ? (
@@ -306,10 +329,11 @@ export function ReaderView({
                       audioEngine.playSfx('turn');
                       onChoose(singleContinue.index);
                     }}
-                    className="group flex items-center gap-3 border border-[#c47a44]/45 bg-[#c47a44]/10 px-6 py-2.5 text-[12px] tracking-[0.18em] text-[#f2ebe0] uppercase transition hover:border-[#c47a44]/90 hover:bg-[#c47a44]/20"
+                    className="group stone-btn-primary flex items-center gap-3 px-7 py-2.5 font-display text-[15px] tracking-[0.18em] text-[#f4ece0] uppercase"
                   >
+                    <StoneButtonCorners active />
                     <span>{singleContinue.text}</span>
-                    <ArrowRight className="h-3.5 w-3.5 text-[#c47a44] transition-transform group-hover:translate-x-1" />
+                    <ArrowRight className="h-3.5 w-3.5 text-[#d89054] transition-transform group-hover:translate-x-1" />
                   </button>
                 ) : (
                   <div className="flex w-full flex-col gap-2.5">
@@ -333,9 +357,10 @@ export function ReaderView({
           {/* === ФОРМАТ 4: ДИАЛОГ-ДАВЛЕНИЕ === */}
           {scene.format === 'dialogue' && (
             <div className="mx-auto grid max-w-[960px] gap-6 md:grid-cols-[260px_1fr] lg:grid-cols-[290px_1fr]">
-              {/* Портрет в рамке */}
-              <div className="flex flex-col border border-white/10 bg-[#0b0d10]/85 p-3 shadow-[0_20px_60px_rgba(0,0,0,0.7)] backdrop-blur-md md:self-start">
-                <div className="relative aspect-[3/4] w-full overflow-hidden border border-white/8 bg-[#07080a]">
+              {/* Портрет в резной каменной рамке */}
+              <div className="stone-slab flex flex-col p-3.5 backdrop-blur-md md:self-start">
+                <CornerFlourishes size="md" />
+                <div className="relative aspect-[3/4] w-full overflow-hidden border border-[#c47a44]/30 bg-[#07080a] shadow-[inset_0_0_24px_rgba(0,0,0,0.85)]">
                   {portrait ? (
                     <img
                       src={portrait.src}
@@ -350,10 +375,11 @@ export function ReaderView({
                   <div className="absolute inset-0 bg-gradient-to-t from-[#090a0d] via-transparent to-transparent opacity-80" />
                 </div>
 
-                <div className="px-1 pt-3.5 pb-1">
-                  <div className="font-display text-2xl tracking-[0.04em] text-[#f2ebe0]">
+                <div className="px-1 pt-3.5 pb-1 text-center">
+                  <div className="font-display text-2xl tracking-[0.06em] text-[#f2ebe0]">
                     {scene.speaker || portrait?.name || 'Незнакомец'}
                   </div>
+                  <OrnamentalDivider rune="ᛞ" className="my-2" />
                   <div className="text-[10px] tracking-[0.2em] text-[#c47a44]/85 uppercase">
                     {scene.speakerRole || portrait?.role || 'Голос в тумане'}
                   </div>
@@ -361,10 +387,15 @@ export function ReaderView({
               </div>
 
               {/* Полоса реплик */}
-              <div className="flex flex-col justify-between border border-white/[0.08] bg-[#0a0c0f]/82 px-7 py-8 shadow-[0_24px_80px_rgba(0,0,0,0.65)] backdrop-blur-md sm:px-10 sm:py-10">
+              <div className="stone-slab flex flex-col justify-between px-7 py-8 backdrop-blur-md sm:px-10 sm:py-10">
+                <CornerFlourishes size="md" tone="ash" />
                 <div>
-                  <div className="mb-6 text-[10px] tracking-[0.24em] text-[#7a7368] uppercase">
-                    Разговор
+                  <div className="mb-6 flex items-center justify-between text-[10px] tracking-[0.24em] text-[#847b6e] uppercase">
+                    <span className="flex items-center gap-2">
+                      <span className="text-[#c47a44]/75 rune-carved">ᚲ</span>
+                      <span>Разговор</span>
+                    </span>
+                    <span className="text-[#c47a44]/40 rune-carved">ᛉ ᛟ</span>
                   </div>
                   <div className="space-y-4">
                     {scene.paragraphs.map((p, idx) => {
@@ -385,7 +416,7 @@ export function ReaderView({
                   </div>
                 </div>
 
-                <div className="mt-9 border-t border-white/[0.07] pt-6">
+                <div className="mt-9 border-t border-white/[0.08] pt-6">
                   {singleContinue ? (
                     <div className="flex justify-end">
                       <button
@@ -395,10 +426,11 @@ export function ReaderView({
                           audioEngine.playSfx('turn');
                           onChoose(singleContinue.index);
                         }}
-                        className="group flex items-center gap-3 border border-[#c47a44]/45 bg-[#c47a44]/10 px-6 py-2.5 text-[12px] tracking-[0.18em] text-[#f2ebe0] uppercase transition hover:border-[#c47a44]/90 hover:bg-[#c47a44]/20"
+                        className="group stone-btn-primary flex items-center gap-3 px-7 py-2.5 font-display text-[15px] tracking-[0.18em] text-[#f4ece0] uppercase"
                       >
+                        <StoneButtonCorners active />
                         <span>{singleContinue.text}</span>
-                        <ArrowRight className="h-3.5 w-3.5 text-[#c47a44] transition-transform group-hover:translate-x-1" />
+                        <ArrowRight className="h-3.5 w-3.5 text-[#d89054] transition-transform group-hover:translate-x-1" />
                       </button>
                     </div>
                   ) : (
@@ -424,19 +456,20 @@ export function ReaderView({
           {/* === ФОРМАТ 3: РАЗВИЛКА (ТЯЖЁЛЫЙ ВЫБОР) === */}
           {scene.format === 'choice' && (
             <div className={`mx-auto ${widthClass} space-y-6`}>
-              <div className="border border-white/[0.08] bg-[#0a0c0f]/82 px-7 py-8 shadow-[0_24px_80px_rgba(0,0,0,0.7)] backdrop-blur-md sm:px-11 sm:py-10">
-                <div className="mb-6 flex items-center justify-between">
+              <div className="stone-slab px-7 py-8 backdrop-blur-md sm:px-11 sm:py-10">
+                <CornerFlourishes size="lg" />
+                <div className="mb-4 flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     {portrait && (
                       <img
                         src={portrait.src}
                         alt={portrait.name}
-                        className="h-10 w-10 border border-[#c47a44]/40 object-cover object-top"
+                        className="h-11 w-11 border border-[#c47a44]/50 object-cover object-top"
                       />
                     )}
                     <div>
                       <div className="text-[10px] tracking-[0.24em] text-[#c47a44] uppercase">
-                        Переломный выбор
+                        ᛃ Переломный выбор
                       </div>
                       {scene.speaker && (
                         <div className="font-display text-lg leading-tight text-[#ede6d9]">
@@ -445,10 +478,14 @@ export function ReaderView({
                       )}
                     </div>
                   </div>
-                  <span className="text-[10px] tracking-[0.18em] text-[#6d665c] uppercase">
-                    Клавиши 1–{scene.choices.filter((c) => !c.lockedReason).length}
-                  </span>
+                  {unlockedChoicesCount > 0 && (
+                    <span className="text-[10px] tracking-[0.18em] text-[#776f63] uppercase">
+                      Клавиши 1–{unlockedChoicesCount}
+                    </span>
+                  )}
                 </div>
+
+                <OrnamentalDivider rune="ᛃ" className="mb-6" />
 
                 <div className="space-y-4">
                   {scene.paragraphs.map((p, idx) => {
@@ -469,7 +506,7 @@ export function ReaderView({
                 </div>
               </div>
 
-              <div className="space-y-2.5">
+              <div className="space-y-3">
                 {scene.choices.map((c) => {
                   const num = c.lockedReason ? undefined : ++unlockedCounter;
                   return (
@@ -488,11 +525,14 @@ export function ReaderView({
           {/* === ФОРМАТ 5: ТИХАЯ СТОЯНКА === */}
           {scene.format === 'camp' && (
             <div className="mx-auto max-w-[820px] space-y-6">
-              <div className="border border-[#c47a44]/25 bg-[#0c0d10]/86 px-7 py-8 shadow-[0_24px_80px_rgba(0,0,0,0.72)] backdrop-blur-md sm:px-11 sm:py-10">
-                <div className="mb-5 flex items-center gap-2.5 text-[11px] tracking-[0.26em] text-[#c47a44] uppercase">
+              <div className="stone-slab px-7 py-8 backdrop-blur-md sm:px-11 sm:py-10">
+                <CornerFlourishes size="lg" />
+                <div className="mb-3 flex items-center gap-2.5 text-[11px] tracking-[0.26em] text-[#c47a44] uppercase">
                   <Flame className="h-4 w-4" />
                   <span>Тихая стоянка · {scene.locationName}</span>
                 </div>
+
+                <OrnamentalDivider rune="ᚲ" className="mb-6" />
 
                 <div className="space-y-4">
                   {scene.paragraphs.map((p, idx) => (
@@ -502,20 +542,21 @@ export function ReaderView({
                   ))}
                 </div>
 
-                {/* Быстрая сводка состояния у костра */}
-                <div className="mt-7 grid gap-3 sm:grid-cols-3">
+                {/* Резные каменные плашки состояния у костра */}
+                <div className="mt-8 grid gap-3 sm:grid-cols-3">
                   <button
                     type="button"
                     onClick={() => {
                       audioEngine.playSfx('click');
                       onOpenState();
                     }}
-                    className="border border-white/10 bg-white/[0.025] p-3.5 text-left transition hover:border-[#c47a44]/50"
+                    className="group stone-btn p-4 text-left"
                   >
-                    <div className="text-[10px] tracking-[0.18em] text-[#837b6f] uppercase">
-                      Плоть
+                    <StoneButtonCorners />
+                    <div className="text-[10px] tracking-[0.18em] text-[#8d8476] uppercase">
+                      ᛉ Плоть
                     </div>
-                    <div className="mt-1 text-[15px] font-medium" style={{ color: bodyInfo.color }}>
+                    <div className="mt-1 font-display text-xl font-medium" style={{ color: bodyInfo.color }}>
                       {bodyInfo.label}
                     </div>
                   </button>
@@ -526,12 +567,13 @@ export function ReaderView({
                       audioEngine.playSfx('click');
                       onOpenState();
                     }}
-                    className="border border-white/10 bg-white/[0.025] p-3.5 text-left transition hover:border-[#c47a44]/50"
+                    className="group stone-btn p-4 text-left"
                   >
-                    <div className="text-[10px] tracking-[0.18em] text-[#837b6f] uppercase">
-                      Пепел
+                    <StoneButtonCorners />
+                    <div className="text-[10px] tracking-[0.18em] text-[#8d8476] uppercase">
+                      ᛟ Пепел
                     </div>
-                    <div className="mt-1 tabular-nums text-[15px] text-[#9eb2c2]">
+                    <div className="mt-1 font-display text-xl tabular-nums text-[#a6bccd]">
                       {mindInfo.label} · {scene.ashMind}%
                     </div>
                   </button>
@@ -542,19 +584,20 @@ export function ReaderView({
                       audioEngine.playSfx('click');
                       onOpenCodex();
                     }}
-                    className="border border-white/10 bg-white/[0.025] p-3.5 text-left transition hover:border-[#c47a44]/50"
+                    className="group stone-btn p-4 text-left"
                   >
-                    <div className="text-[10px] tracking-[0.18em] text-[#837b6f] uppercase">
-                      Кодекс и руны
+                    <StoneButtonCorners />
+                    <div className="text-[10px] tracking-[0.18em] text-[#8d8476] uppercase">
+                      ᛞ Кодекс и руны
                     </div>
-                    <div className="mt-1 text-[15px] text-[#d6a373]">
-                      {scene.codexUnlocked.length} зап. · {unlockedRunes.length} рун
+                    <div className="mt-1 font-display text-xl text-[#dfa976]">
+                      {unlockedCodexCount} зап. · {unlockedRunes.length} рун
                     </div>
                   </button>
                 </div>
               </div>
 
-              <div className="space-y-2.5">
+              <div className="space-y-3">
                 {scene.choices.map((c) => {
                   const num = c.lockedReason ? undefined : ++unlockedCounter;
                   return (
