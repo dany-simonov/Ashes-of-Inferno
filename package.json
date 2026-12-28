@@ -1,14 +1,17 @@
 {
   "name": "ashes-of-inferno",
   "private": true,
-  "version": "2.0.0",
+  "version": "0.4.0",
   "type": "module",
   "scripts": {
     "compile:story": "node scripts/compile-ink.mjs",
     "dev": "npm run compile:story && vite",
     "build": "npm run compile:story && tsc -b && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:engine": "npm run compile:story && node --test tests/engine.test.mjs",
+    "test:e2e": "node tests/e2e.mjs",
+    "test": "npm run test:engine && npm run build && npm run test:e2e"
   },
   "dependencies": {
     "inkjs": "^2.3.2",
@@ -22,6 +25,7 @@
     "@types/react": "^19.1.5",
     "@types/react-dom": "^19.1.5",
     "@vitejs/plugin-react": "^4.5.0",
+    "playwright-core": "^1.66.1",
     "tailwindcss": "^4.1.7",
     "typescript": "^5.8.3",
     "vite": "^6.3.5"
