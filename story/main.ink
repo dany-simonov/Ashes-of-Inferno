@@ -22,5 +22,10 @@ INCLUDE chapters/ch04/01b_burnt_shrine.ink
 INCLUDE chapters/ch04/02_envoys_at_the_table.ink
 INCLUDE chapters/ch04/03_hekata_mirror.ink
 INCLUDE chapters/ch04/04_shattered_truce.ink
+INCLUDE chapters/ch05/01_empty_boat.ink
+INCLUDE chapters/ch05/02_mid_river.ink
+INCLUDE chapters/ch05/03_bank_of_nav.ink
+INCLUDE chapters/ch05/03b_ash_lanterns.ink
+INCLUDE chapters/ch05/04_hall_of_names.ink
 
 -> ch01_opening

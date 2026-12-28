@@ -92,6 +92,15 @@ VAR ch4_tavern_fate = ""     // "standing" | "fallen"
 VAR ch4_camp_done = false
 VAR ch4_asked_korvus = false
 
+// Вещи и флаги Главы V («Переправа»)
+VAR ch5_toll_paid = ""       // "coin" | "blood" | "memory"
+VAR ch5_break_seen = false
+VAR ch5_echo_choice = ""     // "spoke" | "listened" | "passed"
+VAR ch5_camp_done = false
+VAR ch5_camp_inspected = false
+VAR ch5_archive_choice = ""  // "read_own" | "burn_wire" | "witness_all" | "seal_mask"
+VAR ch5_final_stance = ""    // "confront" | "keep_secret" | "call_ariel"
+
 // Служебные счётчики и старые совместимости
 VAR took_plate = false
 VAR demo_rest_done = false
