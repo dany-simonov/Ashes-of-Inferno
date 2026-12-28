@@ -71,12 +71,17 @@ test('manifest: every place, portrait, music, and stone texture exists on disk',
   }
 });
 
-test('chapter 1: all referenced bg, portrait, and music tags exist in manifest', () => {
+test('chapters 1 & 2: all referenced bg, portrait, and music tags exist in manifest', () => {
   const files = [
     'story/chapters/ch01/01_awakening.ink',
     'story/chapters/ch01/02_dead_quarter.ink',
     'story/chapters/ch01/03_aqueduct.ink',
     'story/chapters/ch01/04_black_wall.ink',
+    'story/chapters/ch02/01_gates_of_kriptos.ink',
+    'story/chapters/ch02/02_mercenaries_and_ariel.ink',
+    'story/chapters/ch02/02b_blind_chronicler.ink',
+    'story/chapters/ch02/03_street_war.ink',
+    'story/chapters/ch02/04_rusty_nail.ink',
   ];
   for (const f of files) {
     const content = fs.readFileSync(path.join(rootDir, f), 'utf8');
@@ -193,7 +198,9 @@ test('chapter 1: hostile/minimal playthrough never drops body below 1 and unlock
   assert.equal(s.variablesState.ch1_korvus_pact, 'refused');
 
   // Replay resets everything cleanly
-  s.ChooseChoiceIndex(0);
+  const replay = s.currentChoices.find((c) => c.text.includes('Переиграть Главу I'));
+  assert.ok(replay, 'Chapter 1 summary must offer replay');
+  s.ChooseChoiceIndex(replay.index);
   stepStory(s);
   assert.equal(s.variablesState.body, 4);
   assert.equal(s.variablesState.ash_mind, 80);
@@ -201,6 +208,64 @@ test('chapter 1: hostile/minimal playthrough never drops body below 1 and unlock
   assert.equal(s.variablesState.rune_witness, 0);
   assert.equal(s.variablesState.debt_korvus, 0);
   assert.equal(s.variablesState.has_plate, false);
+});
+
+test('chapter 1 -> chapter 2: full playthrough across both chapters carries flags and finishes cleanly', () => {
+  const s = new Story(compiled);
+  let steps = 0;
+  let reachedCh2End = false;
+
+  while (steps < 200) {
+    steps++;
+    const cur = stepStory(s);
+    if (cur.lines.some((l) => l.includes('Глава II («Город без неба») пройдена'))) {
+      reachedCh2End = true;
+      break;
+    }
+    assert.ok(cur.choices.length > 0, `Dead end at step ${steps}: ${cur.lines[0]}`);
+
+    const find = (sub) => cur.choices.find((c) => c.text.includes(sub) && !c.tags.locked);
+    const pick =
+      find('Перевернуть тело') ||
+      find('Перехватить руку') ||
+      find('Прижать левую ладонь') ||
+      find('Попытаться приподнять балку') ||
+      find('Отодвинуть кирпич') ||
+      find('Двигаться дальше') ||
+      find('Закрыть глаза') ||
+      find('Высечь искру') ||
+      find('Взять клинки Корвуса') ||
+      find('Сделать шаг к стене') ||
+      find('Вслушаться в туман') ||
+      find('Спуститься в Криптос') ||
+      find('Бранн с акведука ещё дышит') ||
+      find('Привалить сверху старый ящик') ||
+      find('Броситься вперёд с клинками') ||
+      find('Согласиться прямо') ||
+      find('Вложить в его сухую ладонь') ||
+      find('Шагнуть вперёд и прикрыть Ариэль') ||
+      find('Прислушаться к разговору') ||
+      find('Подсесть к углу') ||
+      find('Потребовать правду о двойнике') ||
+      cur.choices.find((c) => !c.tags.locked);
+
+    assert.ok(pick, `No unlocked choice at step ${steps}`);
+    s.ChooseChoiceIndex(pick.index);
+  }
+
+  assert.equal(reachedCh2End, true, 'Must reach Chapter 2 summary');
+  assert.equal(s.variablesState.ch2_gate_result, 'respected');
+  assert.equal(s.variablesState.ch2_apprentice_fate, 'hid');
+  assert.equal(s.variablesState.ch2_ambush_action, 'knife');
+  assert.equal(s.variablesState.ch2_zakaria_action, 'shield');
+  assert.equal(s.variablesState.ch2_korvus_deal, 'demanded');
+  assert.equal(s.variablesState.has_wastes_token, true);
+  assert.equal(s.variablesState.ch2_heard_hekata, true);
+  assert.equal(s.variablesState.ch2_heard_famir, true);
+  assert.ok(s.variablesState.rep_pyro >= 2);
+  assert.ok(s.variablesState.trust_ariel >= 4);
+  assert.ok(s.variablesState.rep_kriptos >= 5);
+  assert.ok(s.variablesState.body >= 1 && s.variablesState.body <= 4);
 });
 
 test('story: save/load JSON roundtrip preserves mid-chapter flags and choices', () => {

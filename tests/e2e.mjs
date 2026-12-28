@@ -92,15 +92,15 @@ async function run() {
     await page.goto(url, { waitUntil: 'domcontentloaded' });
     await page.locator('h1', { hasText: 'Пепел' }).waitFor({ state: 'visible', timeout: 10000 });
     await page.waitForTimeout(450);
-    await assertText(page, 'v0.5');
+    await assertText(page, 'v0.6');
     await assertText(page, 'Глава I · Пробуждение в пепле');
     assert.equal(await page.getByRole('button', { name: /Продолжить/ }).count(), 0);
     await page.getByRole('button', { name: /Кодекс/ }).click();
     await page.waitForTimeout(220);
-    await assertText(page, 'Открыто записей: 0 / 7');
+    await assertText(page, 'Открыто записей: 0 / 15');
     await page.keyboard.press('Escape');
     await page.waitForTimeout(180);
-    console.log('PASS 1: Main menu v0.4 & empty Codex (0 / 7)');
+    console.log('PASS 1: Main menu v0.5 & empty Codex (0 / 15)');
 
     // 2. Запуск Главы I (0 рун, чистые Нити сил)
     await page.getByRole('button', { name: /Начать чтение/ }).click();
@@ -203,6 +203,65 @@ async function run() {
     await assertText(page, 'Глава I («Серая черта») пройдена');
     await page.screenshot({ path: path.join(shotsDir, 'ch01_05_ending.png') });
     console.log('PASS 6: Full browser playthrough reaches Chapter 1 ending cleanly');
+
+    // 7. Продолжаем прямо в Главу II («Город без неба») и проходим до конца!
+    await page.getByRole('button', { name: /Спуститься в Криптос/ }).click();
+    await page.waitForTimeout(350);
+    await assertText(page, 'Город без неба');
+    await page.screenshot({ path: path.join(shotsDir, 'ch02_01_spread.png') });
+
+    let guard2 = 0;
+    let capturedAriel = false;
+    let capturedZakaria = false;
+    let capturedTavern = false;
+    while (guard2 < 80) {
+      guard2++;
+      const text = await page.locator('body').innerText();
+      if (text.includes('Глава II («Город без неба») пройдена')) break;
+
+      if (!capturedAriel && text.includes('Ариэль') && text.includes('РАЗГОВОР')) {
+        capturedAriel = true;
+        await page.screenshot({ path: path.join(shotsDir, 'ch02_02_ariel.png') });
+      }
+      if (!capturedZakaria && text.includes('Закария') && text.includes('ПЕРЕЛОМНЫЙ ВЫБОР')) {
+        capturedZakaria = true;
+        await page.screenshot({ path: path.join(shotsDir, 'ch02_03_zakaria.png') });
+      }
+      if (!capturedTavern && text.includes('Тихая стоянка') && text.includes('Ржавый Гвоздь')) {
+        capturedTavern = true;
+        await page.screenshot({ path: path.join(shotsDir, 'ch02_04_tavern.png') });
+      }
+
+      const clickIf = async (re) => {
+        const l = page.getByRole('button', { name: re });
+        if ((await l.count()) > 0 && !(await l.first().isDisabled())) {
+          await l.first().click();
+          return true;
+        }
+        return false;
+      };
+
+      const clicked =
+        (await clickIf(/Бранн с акведука/)) ||
+        (await clickIf(/Привалить сверху старый ящик/)) ||
+        (await clickIf(/Броситься вперёд с клинками/)) ||
+        (await clickIf(/Согласиться прямо/)) ||
+        (await clickIf(/Вложить в его сухую ладонь/)) ||
+        (await clickIf(/Шагнуть вперёд и прикрыть Ариэль/)) ||
+        (await clickIf(/Прислушаться к разговору/)) ||
+        (await clickIf(/Подсесть к углу/)) ||
+        (await clickIf(/Потребовать правду о двойнике/));
+
+      if (!clicked) {
+        const firstUnlocked = page.locator('main button:not([disabled])').last();
+        await firstUnlocked.click();
+      }
+      await page.waitForTimeout(160);
+    }
+
+    await assertText(page, 'Глава II («Город без неба») пройдена');
+    await page.screenshot({ path: path.join(shotsDir, 'ch02_05_ending.png') });
+    console.log('PASS 7: Full browser playthrough reaches Chapter 2 ending cleanly');
 
     assert.deepEqual(consoleErrors, [], `Console errors: ${consoleErrors.join('; ')}`);
     assert.deepEqual(pageErrors, [], `Page errors: ${pageErrors.join('; ')}`);

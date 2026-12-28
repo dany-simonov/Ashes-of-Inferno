@@ -57,6 +57,21 @@ VAR ch1_camp2_done = false
 VAR ch1_camp2_fire = false
 VAR ch1_fog_entry = ""       // "mark" | "blind"
 
+// Вещи и флаги Главы II («Город без неба»)
+VAR has_wastes_token = false
+VAR has_ayato_dagger = false
+VAR ch2_gate_result = ""     // "respected" | "bribed_lie" | "tense" | "blunt"
+VAR ch2_apprentice_fate = "" // "hid" | "betrayed" | "ignored"
+VAR ch2_ambush_action = ""   // "knife" | "brawl" | "witness" | "watch"
+VAR ch2_ariel_stance = ""    // "honest" | "guarded"
+VAR ch2_zakaria_action = ""  // "shield" | "bargain" | "smoke"
+VAR ch2_tavern_rest = false
+VAR ch2_tavern_listen = false
+VAR ch2_korvus_deal = ""     // "accepted" | "demanded" | "refused"
+VAR ch2_met_zakaria = false
+VAR ch2_heard_hekata = false
+VAR ch2_heard_famir = false
+
 // Служебные счётчики и старые совместимости
 VAR took_plate = false
 VAR demo_rest_done = false

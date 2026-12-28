@@ -7,5 +7,10 @@ INCLUDE chapters/ch01/01_awakening.ink
 INCLUDE chapters/ch01/02_dead_quarter.ink
 INCLUDE chapters/ch01/03_aqueduct.ink
 INCLUDE chapters/ch01/04_black_wall.ink
+INCLUDE chapters/ch02/01_gates_of_kriptos.ink
+INCLUDE chapters/ch02/02_mercenaries_and_ariel.ink
+INCLUDE chapters/ch02/02b_blind_chronicler.ink
+INCLUDE chapters/ch02/03_street_war.ink
+INCLUDE chapters/ch02/04_rusty_nail.ink
 
 -> ch01_opening
