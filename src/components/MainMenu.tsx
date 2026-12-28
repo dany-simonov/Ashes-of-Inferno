@@ -1,4 +1,4 @@
-import { BookOpen, Bookmark, Compass, Feather, Settings, Volume2, VolumeX } from 'lucide-react';
+import { BookOpen, Bookmark, Compass, Feather, Maximize2, Minimize2, Settings, Volume2, VolumeX } from 'lucide-react';
 import type { SaveSlot } from '../types/game';
 import { formatSaveDate } from '../engine/saveStore';
 import { audioEngine } from '../engine/audioEngine';
@@ -12,7 +12,9 @@ import {
 interface MainMenuProps {
   latestSave: SaveSlot | null;
   muted: boolean;
+  isFullscreen: boolean;
   onToggleMute: () => void;
+  onToggleFullscreen: () => void;
   onNewGame: () => void;
   onContinue: () => void;
   onOpenSaves: () => void;
@@ -114,7 +116,9 @@ function MenuButton({ label, hint, rune, primary, disabled, icon, onClick }: Men
 export function MainMenu({
   latestSave,
   muted,
+  isFullscreen,
   onToggleMute,
+  onToggleFullscreen,
   onNewGame,
   onContinue,
   onOpenSaves,
@@ -134,18 +138,37 @@ export function MainMenu({
           <span>Интерактивная книга</span>
         </div>
 
-        <button
-          type="button"
-          onClick={() => {
-            audioEngine.playSfx('click');
-            onToggleMute();
-          }}
-          className="stone-btn-ghost flex items-center gap-2 px-3.5 py-2 text-[11px] tracking-[0.14em] text-[#c2b8a8] uppercase hover:text-[#f3ece0]"
-          title={muted ? 'Включить музыку' : 'Выключить музыку'}
-        >
-          {muted ? <VolumeX className="h-3.5 w-3.5 text-[#8a8275]" /> : <Volume2 className="h-3.5 w-3.5 text-[#c47a44]" />}
-          <span>{muted ? 'Тишина' : 'Звук'}</span>
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              audioEngine.playSfx('click');
+              onToggleFullscreen();
+            }}
+            className="stone-btn-ghost flex items-center gap-2 px-3.5 py-2 text-[11px] tracking-[0.14em] text-[#c2b8a8] uppercase hover:text-[#f3ece0]"
+            title={isFullscreen ? 'Выйти из полноэкранного режима (F)' : 'Открыть во весь экран (F)'}
+          >
+            {isFullscreen ? (
+              <Minimize2 className="h-3.5 w-3.5 text-[#c47a44]" />
+            ) : (
+              <Maximize2 className="h-3.5 w-3.5 text-[#9b9386]" />
+            )}
+            <span className="hidden sm:inline">{isFullscreen ? 'Окно' : 'Весь экран'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              audioEngine.playSfx('click');
+              onToggleMute();
+            }}
+            className="stone-btn-ghost flex items-center gap-2 px-3.5 py-2 text-[11px] tracking-[0.14em] text-[#c2b8a8] uppercase hover:text-[#f3ece0]"
+            title={muted ? 'Включить музыку' : 'Выключить музыку'}
+          >
+            {muted ? <VolumeX className="h-3.5 w-3.5 text-[#8a8275]" /> : <Volume2 className="h-3.5 w-3.5 text-[#c47a44]" />}
+            <span>{muted ? 'Тишина' : 'Звук'}</span>
+          </button>
+        </div>
       </div>
 
       {/* Центральный блок — Заголовок и меню */}
@@ -231,6 +254,8 @@ export function MainMenu({
           <span>Пробел / Enter — дальше</span>
           <span className="hidden text-[#4c4740] sm:inline">◆</span>
           <span className="hidden sm:inline">1–4 — выбор</span>
+          <span className="hidden text-[#4c4740] sm:inline">◆</span>
+          <span className="hidden sm:inline">F — полный экран</span>
           <span className="hidden text-[#4c4740] sm:inline">◆</span>
           <span className="hidden sm:inline">Esc — меню</span>
         </div>

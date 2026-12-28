@@ -45,6 +45,7 @@ export function App() {
   const [manifest, setManifest] = useState<AssetManifest>(FALLBACK_MANIFEST);
   const [settings, setSettings] = useState<GameSettings>(() => loadSettings());
   const [muted, setMuted] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const [mode, setMode] = useState<ScreenMode>('menu');
   const [saves, setSaves] = useState<Record<string, SaveSlot>>(() => loadAllSaves());
   const [scene, setScene] = useState<StorySceneState | null>(null);
@@ -72,6 +73,27 @@ export function App() {
     saveSettings(settings);
     audioEngine.setVolumes(muted ? 0 : settings.musicVolume, settings.sfxVolume);
   }, [settings, muted]);
+
+  useEffect(() => {
+    const syncFullscreen = () => {
+      setIsFullscreen(Boolean(document.fullscreenElement));
+    };
+    syncFullscreen();
+    document.addEventListener('fullscreenchange', syncFullscreen);
+    return () => document.removeEventListener('fullscreenchange', syncFullscreen);
+  }, []);
+
+  const handleToggleFullscreen = useCallback(async () => {
+    try {
+      if (!document.fullscreenElement) {
+        await document.documentElement.requestFullscreen();
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch {
+      // Браузер может запретить программный вход в полный экран без прямого клика
+    }
+  }, []);
 
   const activeMusicSrc = useMemo(() => {
     if (mode === 'menu') return manifest.music.ash_theme;
@@ -227,6 +249,15 @@ export function App() {
   // Горячие клавиши под ноутбук
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'f' || e.key === 'F' || e.key === 'а' || e.key === 'А') {
+        const target = e.target as HTMLElement | null;
+        if (!target?.closest('input, textarea, select')) {
+          e.preventDefault();
+          void handleToggleFullscreen();
+        }
+        return;
+      }
+
       if (e.key === 'Escape') {
         if (settingsOpen) setSettingsOpen(false);
         else if (savesOpen) setSavesOpen(false);
@@ -293,6 +324,7 @@ export function App() {
     codexOpen,
     stateOpen,
     handleChoose,
+    handleToggleFullscreen,
   ]);
 
   const latestSave = getLatestSave(saves);
@@ -328,7 +360,9 @@ export function App() {
         <MainMenu
           latestSave={latestSave}
           muted={muted}
+          isFullscreen={isFullscreen}
           onToggleMute={() => setMuted((m) => !m)}
+          onToggleFullscreen={() => void handleToggleFullscreen()}
           onNewGame={handleNewGame}
           onContinue={handleContinue}
           onOpenChapters={() => setChaptersOpen(true)}
@@ -343,6 +377,7 @@ export function App() {
             manifest={manifest}
             settings={settings}
             muted={muted}
+            isFullscreen={isFullscreen}
             sceneNonce={sceneNonce}
             onChoose={handleChoose}
             onReturnMenu={() => setMode('menu')}
@@ -351,6 +386,7 @@ export function App() {
             onOpenState={() => setStateOpen(true)}
             onOpenSettings={() => setSettingsOpen(true)}
             onToggleMute={() => setMuted((m) => !m)}
+            onToggleFullscreen={() => void handleToggleFullscreen()}
           />
         )
       )}

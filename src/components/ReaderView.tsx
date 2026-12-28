@@ -5,6 +5,8 @@ import {
   BookOpen,
   Flame,
   Home,
+  Maximize2,
+  Minimize2,
   Settings,
   Shield,
   Volume2,
@@ -31,6 +33,7 @@ interface ReaderViewProps {
   manifest: AssetManifest;
   settings: GameSettings;
   muted: boolean;
+  isFullscreen: boolean;
   sceneNonce: number;
   onChoose: (index: number) => void;
   onReturnMenu: () => void;
@@ -39,6 +42,7 @@ interface ReaderViewProps {
   onOpenState: () => void;
   onOpenSettings: () => void;
   onToggleMute: () => void;
+  onToggleFullscreen: () => void;
 }
 
 export function ReaderView({
@@ -46,6 +50,7 @@ export function ReaderView({
   manifest,
   settings,
   muted,
+  isFullscreen,
   sceneNonce,
   onChoose,
   onReturnMenu,
@@ -54,6 +59,7 @@ export function ReaderView({
   onOpenState,
   onOpenSettings,
   onToggleMute,
+  onToggleFullscreen,
 }: ReaderViewProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -197,6 +203,22 @@ export function ReaderView({
             title={muted ? 'Включить музыку' : 'Тишина'}
           >
             {muted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5 text-[#c47a44]" />}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              audioEngine.playSfx('click');
+              onToggleFullscreen();
+            }}
+            className="stone-btn-ghost p-2 text-[#9b9386] hover:text-[#f2ebe0]"
+            title={isFullscreen ? 'Выйти из полноэкранного режима (F)' : 'Во весь экран (F)'}
+          >
+            {isFullscreen ? (
+              <Minimize2 className="h-3.5 w-3.5 text-[#c47a44]" />
+            ) : (
+              <Maximize2 className="h-3.5 w-3.5" />
+            )}
           </button>
 
           <button
