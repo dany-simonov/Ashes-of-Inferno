@@ -3,4 +3,5 @@ dist
 .DS_Store
 *.log
 *.tsbuildinfo
+tests/screenshots/
 .vscode
