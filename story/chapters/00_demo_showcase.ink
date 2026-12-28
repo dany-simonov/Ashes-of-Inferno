@@ -8,6 +8,14 @@
 ~ chapter_title = "Образец системы"
 ~ location_name = "Серая черта"
 ~ level_num = 1
+~ body = 4
+~ ash_mind = 78
+~ took_plate = false
+~ demo_rest_done = false
+~ rune_witness = 0
+~ debt_korvus = 0
+~ rep_kriptos = 0
+~ codex_unlocked = ""
 # format: spread
 # bg: menu_hero
 # music: ash_theme
@@ -32,11 +40,13 @@
 + [Дальше] -> demo_dialogue
 
 === demo_dialogue ===
+~ debt_korvus = 1
 # format: dialogue
 # bg: ruins_mist
 # portrait: korvus
 # speaker: Корвус
 # speaker_role: Путник-стервятник
+# unlock_codex: faction_korvus
 
 — Не переворачивай. Тебе не понравится.
 
@@ -63,7 +73,9 @@
     ~ took_plate = true
     ~ debt_korvus = debt_korvus + 1
     ~ body = body - 1
+    ~ clamp_body()
     ~ ash_mind = ash_mind - 8
+    ~ clamp_mind()
     ~ rune_witness = 1
     # unlock_codex: rune_witness_lore
     # toast: Открыто клеймо: Свидетель
@@ -93,7 +105,7 @@
 + [Дальше] -> demo_camp
 
 === demo_camp ===
-~ location_name = "«Ржавый Гвоздь» · Тихая стоянка"
+~ location_name = "Таверна «Ржавый Гвоздь»"
 ~ level_num = 2
 # format: camp
 # bg: tavern_int
@@ -105,7 +117,9 @@
 + { not demo_rest_done } [Перевязать запястье и передохнуть у огня]
     ~ demo_rest_done = true
     ~ body = 4
+    ~ clamp_body()
     ~ ash_mind = ash_mind + 10
+    ~ clamp_mind()
     # toast: Плоть восстановлена · Пепел укрепился
     -> demo_camp
 + [Пройти образец ещё раз] -> demo_spread
