@@ -7,6 +7,7 @@ import {
 } from '../data/lore';
 import type { StorySceneState } from '../types/game';
 import { audioEngine } from '../engine/audioEngine';
+import { OrnamentalDivider } from './Ornaments';
 
 interface StateDrawerProps {
   open: boolean;
@@ -23,11 +24,11 @@ export function StateDrawer({ open, scene, onClose }: StateDrawerProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-black/65 backdrop-blur-sm animate-fade-slow"
+      className="fixed inset-0 z-50 flex justify-end bg-black/75 backdrop-blur-sm animate-fade-panel"
       onClick={onClose}
     >
       <aside
-        className="flex h-full w-full max-w-[460px] flex-col border-l border-white/10 bg-[#0b0d10]/97 shadow-[-25px_0_80px_rgba(0,0,0,0.85)]"
+        className="stone-panel-solid flex h-full w-full max-w-[460px] flex-col border-l border-[#c47a44]/25 shadow-[-25px_0_80px_rgba(0,0,0,0.92)]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-white/8 px-6 py-5">
@@ -48,7 +49,7 @@ export function StateDrawer({ open, scene, onClose }: StateDrawerProps) {
               audioEngine.playSfx('click');
               onClose();
             }}
-            className="p-1.5 text-[#8c8578] transition hover:text-[#f0e9dc]"
+            className="stone-btn-ghost p-1.5 text-[#a9a092] hover:text-[#f0e9dc]"
             aria-label="Закрыть состояние"
           >
             <X className="h-5 w-5" />
@@ -62,7 +63,7 @@ export function StateDrawer({ open, scene, onClose }: StateDrawerProps) {
               Плоть и рассудок
             </h3>
 
-            <div className="border border-white/10 bg-white/[0.02] p-4">
+            <div className="stone-inset p-4">
               <div className="flex items-baseline justify-between">
                 <span className="text-[13px] tracking-[0.06em] text-[#e7e0d3] uppercase">
                   Плоть
@@ -88,7 +89,7 @@ export function StateDrawer({ open, scene, onClose }: StateDrawerProps) {
               </p>
             </div>
 
-            <div className="border border-white/10 bg-white/[0.02] p-4">
+            <div className="stone-inset p-4">
               <div className="flex items-baseline justify-between">
                 <span className="text-[13px] tracking-[0.06em] text-[#e7e0d3] uppercase">
                   Пепел (стойкость)
@@ -127,18 +128,18 @@ export function StateDrawer({ open, scene, onClose }: StateDrawerProps) {
                   <div
                     key={rune.id}
                     className={[
-                      'flex gap-3.5 border p-3 transition',
+                      'flex gap-3.5 p-3 transition',
                       active
-                        ? 'border-[#c47a44]/40 bg-[#c47a44]/[0.06]'
-                        : 'border-white/5 bg-black/20 opacity-50',
+                        ? 'stone-option-active border'
+                        : 'stone-choice-locked opacity-55',
                     ].join(' ')}
                   >
                     <div
                       className={[
                         'flex h-10 w-10 shrink-0 items-center justify-center border text-xl',
                         active
-                          ? 'border-[#c47a44]/60 bg-[#c47a44]/15 text-[#e4a672]'
-                          : 'border-white/10 text-[#575148]',
+                          ? 'border-[#c47a44]/65 bg-[#1b1410] text-[#eaac76] rune-glow shadow-[inset_0_0_12px_rgba(196,122,68,0.22)]'
+                          : 'border-white/10 text-[#575148] rune-carved',
                       ].join(' ')}
                     >
                       {rune.symbol}
@@ -170,39 +171,57 @@ export function StateDrawer({ open, scene, onClose }: StateDrawerProps) {
           </section>
 
           {/* Нити сил */}
+          <OrnamentalDivider rune="ᛉ" />
           <section className="space-y-3">
             <h3 className="text-[11px] tracking-[0.22em] text-[#8b8477] uppercase">
               Нити сил
             </h3>
-            <div className="space-y-2.5">
-              {FACTION_DEFINITIONS.map((fac) => {
-                const value = scene.factions[fac.id] ?? 0;
+            {(() => {
+              const revealed = FACTION_DEFINITIONS.filter(
+                (fac) =>
+                  (scene.factions[fac.id] ?? 0) !== 0 ||
+                  (fac.id === 'korvus' && scene.codexUnlocked.includes('faction_korvus')) ||
+                  (fac.id === 'kriptos' && scene.codexUnlocked.includes('place_kriptos'))
+              );
+              if (revealed.length === 0) {
                 return (
-                  <div key={fac.id} className="border border-white/8 bg-white/[0.02] px-4 py-3">
-                    <div className="flex items-baseline justify-between gap-2">
-                      <span className="text-[13px] text-[#e7e0d3]">{fac.name}</span>
-                      <span
-                        className={[
-                          'text-[12px] tabular-nums font-medium',
-                          fac.isDebt
-                            ? value > 0
-                              ? 'text-[#c47a44]'
-                              : 'text-[#8c8578]'
-                            : value > 0
-                              ? 'text-[#9ab09d]'
-                              : value < 0
-                                ? 'text-[#b55e5e]'
-                                : 'text-[#8c8578]',
-                        ].join(' ')}
-                      >
-                        {fac.isDebt ? `Долг: ${value}` : value > 0 ? `+${value}` : `${value}`}
-                      </span>
-                    </div>
-                    <p className="mt-1 text-[11px] text-[#7f786d]">{fac.description}</p>
+                  <div className="stone-inset px-4 py-4 font-serif text-[12.5px] italic text-[#8a8275]">
+                    Нити ещё не сплетены. Пока за тобой никто не назвался — встречи и решения проявят чужие интересы.
                   </div>
                 );
-              })}
-            </div>
+              }
+              return (
+                <div className="space-y-2.5">
+                  {revealed.map((fac) => {
+                    const value = scene.factions[fac.id] ?? 0;
+                    return (
+                      <div key={fac.id} className="stone-inset px-4 py-3">
+                        <div className="flex items-baseline justify-between gap-2">
+                          <span className="text-[13px] text-[#e7e0d3]">{fac.name}</span>
+                          <span
+                            className={[
+                              'text-[12px] tabular-nums font-medium',
+                              fac.isDebt
+                                ? value > 0
+                                  ? 'text-[#c47a44]'
+                                  : 'text-[#8c8578]'
+                                : value > 0
+                                  ? 'text-[#9ab09d]'
+                                  : value < 0
+                                    ? 'text-[#b55e5e]'
+                                    : 'text-[#8c8578]',
+                            ].join(' ')}
+                          >
+                            {fac.isDebt ? `Долг: ${value}` : value > 0 ? `+${value}` : `${value}`}
+                          </span>
+                        </div>
+                        <p className="mt-1 text-[11px] text-[#7f786d]">{fac.description}</p>
+                      </div>
+                    );
+                  })}
+                </div>
+              );
+            })()}
           </section>
         </div>
       </aside>

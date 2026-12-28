@@ -3,6 +3,7 @@ import { BookOpen, Lock, X } from 'lucide-react';
 import { CODEX_ENTRIES } from '../data/lore';
 import type { CodexEntry } from '../types/game';
 import { audioEngine } from '../engine/audioEngine';
+import { OrnamentalDivider } from './Ornaments';
 
 interface CodexDrawerProps {
   open: boolean;
@@ -29,11 +30,11 @@ export function CodexDrawer({ open, unlockedIds, onClose }: CodexDrawerProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-black/65 backdrop-blur-sm animate-fade-slow"
+      className="fixed inset-0 z-50 flex justify-end bg-black/75 backdrop-blur-sm animate-fade-panel"
       onClick={onClose}
     >
       <aside
-        className="flex h-full w-full max-w-[460px] flex-col border-l border-white/10 bg-[#0b0d10]/97 shadow-[-25px_0_80px_rgba(0,0,0,0.85)]"
+        className="stone-panel-solid flex h-full w-full max-w-[460px] flex-col border-l border-[#c47a44]/25 shadow-[-25px_0_80px_rgba(0,0,0,0.92)]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-white/8 px-6 py-5">
@@ -54,7 +55,7 @@ export function CodexDrawer({ open, unlockedIds, onClose }: CodexDrawerProps) {
               audioEngine.playSfx('click');
               onClose();
             }}
-            className="p-1.5 text-[#8c8578] transition hover:text-[#f0e9dc]"
+            className="stone-btn-ghost p-1.5 text-[#a9a092] hover:text-[#f0e9dc]"
             aria-label="Закрыть кодекс"
           >
             <X className="h-5 w-5" />
@@ -71,16 +72,18 @@ export function CodexDrawer({ open, unlockedIds, onClose }: CodexDrawerProps) {
                 setCat(c.id);
               }}
               className={[
-                'border px-3 py-1 text-[11px] tracking-[0.12em] uppercase transition',
+                'px-3 py-1 text-[11px] tracking-[0.12em] uppercase transition',
                 cat === c.id
-                  ? 'border-[#c47a44]/65 bg-[#c47a44]/15 text-[#f2ebe0]'
-                  : 'border-white/8 text-[#857e72] hover:border-white/20 hover:text-[#cfc7b9]',
+                  ? 'stone-btn-primary text-[#f5ede0]'
+                  : 'stone-btn-ghost text-[#9a9285] hover:text-[#dfd7c9]',
               ].join(' ')}
             >
               {c.label}
             </button>
           ))}
         </div>
+
+        <OrnamentalDivider rune="ᛞ" className="px-6 pt-3" />
 
         <div className="custom-scroll flex-1 space-y-4 overflow-y-auto px-6 py-5">
           {filtered.map((entry) => {
@@ -89,10 +92,10 @@ export function CodexDrawer({ open, unlockedIds, onClose }: CodexDrawerProps) {
               <article
                 key={entry.id}
                 className={[
-                  'border p-4 transition',
+                  'p-4 transition',
                   isUnlocked
-                    ? 'border-white/10 bg-white/[0.025]'
-                    : 'border-white/5 bg-black/25 opacity-60',
+                    ? 'stone-inset border-[#c47a44]/20'
+                    : 'stone-choice-locked opacity-65',
                 ].join(' ')}
               >
                 <div className="flex items-start justify-between gap-3">
