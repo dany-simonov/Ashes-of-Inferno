@@ -5,7 +5,7 @@
 === ch06_q2_enter ===
 ~ location_name = "Вход к Третьей Двери"
 # format: spread
-# bg: lower_crossing
+# bg: hall_of_names
 # music: ash_theme
 # chapter: Зеркальная хранительница
 # subtitle: Схождение всех линий
@@ -17,7 +17,7 @@
 
 === ch06_hekata_final_arrival ===
 # format: dialogue
-# bg: lower_crossing
+# bg: hall_of_names
 # portrait: hekata
 # speaker: Геката
 # speaker_role: Последняя хранительница Зеркала
@@ -42,7 +42,7 @@
 
 === ch06_allies_arrive ===
 # format: dialogue
-# bg: lower_crossing
+# bg: hall_of_names
 # portrait: maska
 # speaker: Маска
 # speaker_role: Странница Пустошей
@@ -71,7 +71,7 @@
 === ch06_final_camp ===
 ~ location_name = "За колонной у Третьей Двери"
 # format: camp
-# bg: lower_crossing
+# bg: hall_of_names
 # music: ash_theme
 
 Спор между Гекатой и Корвусом оборвался на минуту — каждый понимал, что сейчас слова уже почти ничего не весят. Холодный ветер из-под плиты тянул ровно и глубоко, шевеля края плащей и тысячи медных нитей над нашими головами.
@@ -89,11 +89,23 @@
 + { not ch6_camp_ariel } [Подойти на минуту к Ариэль, пока остальные молчат у воды]
     ~ ch6_camp_ariel = true
     -> ch06_ariel_last_words
++ { not ch6_camp_maska } [Коротко поговорить с Маской]
+    ~ ch6_camp_maska = true
+    -> ch06_camp_maska_talk
++ { not ch6_camp_zakaria } [Посмотреть в глаза сломленному Закарии]
+    ~ ch6_camp_zakaria = true
+    -> ch06_camp_zakaria_talk
++ { not ch6_camp_famir and (ch3_famir_outcome == "hidden" or ch3_famir_outcome == "ember_wall" or ch3_famir_outcome == "drank") } [Поговорить с Фамиром перед последним шагом]
+    ~ ch6_camp_famir = true
+    -> ch06_camp_famir_talk
++ { not ch6_camp_keepers } [Помолчать секунду, глядя на Гекату и Корвуса]
+    ~ ch6_camp_keepers = true
+    -> ch06_camp_keepers_talk
 + [Выйти на прямой камень перед Третьей Дверью] -> ch06_q3_enter
 
 === ch06_ariel_last_words ===
 # format: dialogue
-# bg: lower_crossing
+# bg: hall_of_names
 # portrait: ariel
 # speaker: Ариэль
 # speaker_role: Спутница до самого дна

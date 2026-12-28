@@ -19,16 +19,20 @@ INCLUDE chapters/ch03/03_maska_trial.ink
 INCLUDE chapters/ch03/04_violet_smoke_famir.ink
 INCLUDE chapters/ch04/01_burning_return.ink
 INCLUDE chapters/ch04/01b_burnt_shrine.ink
+INCLUDE chapters/ch04/02b_kitchen_and_helda.ink
 INCLUDE chapters/ch04/02_envoys_at_the_table.ink
 INCLUDE chapters/ch04/03_hekata_mirror.ink
+INCLUDE chapters/ch04/03b_burning_street_escape.ink
 INCLUDE chapters/ch04/04_shattered_truce.ink
 INCLUDE chapters/ch05/01_empty_boat.ink
 INCLUDE chapters/ch05/02_mid_river.ink
+INCLUDE chapters/ch05/02b_submerged_bell.ink
 INCLUDE chapters/ch05/03_bank_of_nav.ink
 INCLUDE chapters/ch05/03b_ash_lanterns.ink
 INCLUDE chapters/ch05/04_hall_of_names.ink
 INCLUDE chapters/ch06/01_lit_lanterns.ink
 INCLUDE chapters/ch06/02_hekata_descends.ink
+INCLUDE chapters/ch06/02b_allies_and_zakaria.ink
 INCLUDE chapters/ch06/03_third_door.ink
 INCLUDE chapters/ch06/04_five_epilogues.ink
 

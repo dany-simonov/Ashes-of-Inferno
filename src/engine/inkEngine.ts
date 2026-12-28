@@ -60,6 +60,19 @@ export class InkEngine {
     this.lastMusic = 'ash_theme';
   }
 
+  public jumpToKnot(
+    knotName: string,
+    preset?: Record<string, string | number | boolean>
+  ): StorySceneState {
+    if (preset) {
+      for (const [key, val] of Object.entries(preset)) {
+        this.story.variablesState[key] = val;
+      }
+    }
+    this.story.ChoosePathString(knotName);
+    return this.advance();
+  }
+
   public choose(choiceIndex: number): StorySceneState {
     const choice = this.story.currentChoices.find((c) => c.index === choiceIndex);
     if (!choice) {

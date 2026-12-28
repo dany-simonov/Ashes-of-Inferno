@@ -88,19 +88,26 @@ async function run() {
       }
     });
 
-    // 1. Главное меню (v0.4, пустой Кодекс, без кнопки Продолжить)
+    // 1. Главное меню (v1.1, пустой Кодекс, выбор главы, без кнопки Продолжить)
     await page.goto(url, { waitUntil: 'domcontentloaded' });
     await page.locator('h1', { hasText: 'Пепел' }).waitFor({ state: 'visible', timeout: 10000 });
     await page.waitForTimeout(450);
-    await assertText(page, 'v1.0');
+    await assertText(page, 'v1.1');
     await assertText(page, 'Глава I · Пробуждение в пепле');
     assert.equal(await page.getByRole('button', { name: /Продолжить/ }).count(), 0);
+    await page.getByRole('button', { name: /Выбор главы/ }).click();
+    await page.waitForTimeout(260);
+    await assertText(page, 'Прыжок к началу любой из шести глав');
+    await assertText(page, 'Цена Корвуса');
+    await page.screenshot({ path: path.join(shotsDir, 'v11_01_chapters_modal.png') });
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(180);
     await page.getByRole('button', { name: /Кодекс/ }).click();
     await page.waitForTimeout(220);
     await assertText(page, 'Открыто записей: 0 / 33');
     await page.keyboard.press('Escape');
     await page.waitForTimeout(180);
-    console.log('PASS 1: Main menu v1.0 & empty Codex (0 / 33)');
+    console.log('PASS 1: Main menu v1.1, Chapters modal, & empty Codex (0 / 33)');
 
     // 2. Запуск Главы I (0 рун, чистые Нити сил)
     await page.getByRole('button', { name: /Начать чтение/ }).click();
@@ -326,13 +333,18 @@ async function run() {
     await page.screenshot({ path: path.join(shotsDir, 'ch04_01_spread.png') });
 
     let guard4 = 0;
+    let capturedTruceTable = false;
     let capturedHekata = false;
     let capturedRiver = false;
-    while (guard4 < 90) {
+    while (guard4 < 115) {
       guard4++;
       const text = await page.locator('body').innerText();
       if (text.includes('Глава IV («Кровь на столе перемирия») пройдена')) break;
 
+      if (!capturedTruceTable && text.includes('СТОЛ ПЕРЕМИРИЯ')) {
+        capturedTruceTable = true;
+        await page.screenshot({ path: path.join(shotsDir, 'v11_02_truce_table.png') });
+      }
       if (!capturedHekata && text.includes('Геката') && text.includes('РАЗГОВОР')) {
         capturedHekata = true;
         await page.screenshot({ path: path.join(shotsDir, 'ch04_02_hekata.png') });
@@ -354,8 +366,10 @@ async function run() {
       const clicked =
         (await clickIf(/Напомнить о Бранне/)) ||
         (await clickIf(/Присесть рядом, выслушать/)) ||
+        (await clickIf(/Пообещать Хельде удержать порог/)) ||
         (await clickIf(/Бросить на стол перехваченное письмо/)) ||
         (await clickIf(/Заглянуть прямо в её фонарь/)) ||
+        (await clickIf(/Упереть ладонь с Печатью Угля/)) ||
         (await clickIf(/Взять медную монету с выступа/)) ||
         (await clickIf(/Спуститься к чёрной воде/));
 
@@ -378,8 +392,9 @@ async function run() {
 
     let guard5 = 0;
     let capturedRupture = false;
+    let capturedHall = false;
     let capturedKorvus = false;
-    while (guard5 < 95) {
+    while (guard5 < 115) {
       guard5++;
       const text = await page.locator('body').innerText();
       if (text.includes('Глава V («Переправа») пройдена')) break;
@@ -387,6 +402,10 @@ async function run() {
       if (!capturedRupture && text.includes('Солнечная комната')) {
         capturedRupture = true;
         await page.screenshot({ path: path.join(shotsDir, 'ch05_02_reverse.png') });
+      }
+      if (!capturedHall && text.includes('ЗАЛ ОТРЕЗАННЫХ ИМЁН')) {
+        capturedHall = true;
+        await page.screenshot({ path: path.join(shotsDir, 'v11_03_hall_of_names.png') });
       }
       if (!capturedKorvus && text.includes('Три фонаря на его поясе горели')) {
         capturedKorvus = true;
@@ -405,6 +424,7 @@ async function run() {
       const clicked =
         (await clickIf(/Опустить в углубление медную монету/)) ||
         (await clickIf(/Опустить над водой предплечье/)) ||
+        (await clickIf(/Коснуться края треснувшего колокола/)) ||
         (await clickIf(/Присесть рядом без оружия/)) ||
         (await clickIf(/Осмотреть все метки на коже/)) ||
         (await clickIf(/Войти в Зал отрезанных имён/)) ||
@@ -430,14 +450,14 @@ async function run() {
     let guard6 = 0;
     let capturedDoor = false;
     let capturedTrue = false;
-    while (guard6 < 60) {
+    while (guard6 < 80) {
       guard6++;
       const text = await page.locator('body').innerText();
       if (text.includes('Вы завершили «Пепел Инферно»')) break;
 
       if (!capturedDoor && text.includes('ТРЕТЬЯ ДВЕРЬ') && text.includes('Глухая плита')) {
         capturedDoor = true;
-        await page.screenshot({ path: path.join(shotsDir, 'ch06_01_door.png') });
+        await page.screenshot({ path: path.join(shotsDir, 'v11_04_third_door.png') });
       }
       if (!capturedTrue && text.includes('ИСТИННАЯ КОНЦОВКА')) {
         capturedTrue = true;

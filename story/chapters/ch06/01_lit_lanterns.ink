@@ -9,9 +9,13 @@
 ~ ch6_korvus_stance = ""
 ~ ch6_camp_rest = false
 ~ ch6_camp_ariel = false
+~ ch6_camp_maska = false
+~ ch6_camp_zakaria = false
+~ ch6_camp_famir = false
+~ ch6_camp_keepers = false
 ~ ch6_ending = ""
 # format: spread
-# bg: lower_crossing
+# bg: hall_of_names
 # music: ash_theme
 # chapter: Цена Корвуса
 # subtitle: Глава VI · Финал
@@ -22,7 +26,7 @@
 
 === ch06_korvus_reckoning ===
 # format: dialogue
-# bg: lower_crossing
+# bg: hall_of_names
 # portrait: korvus
 # speaker: Корвус
 # speaker_role: Первый хранитель
@@ -54,7 +58,7 @@
 
 === ch06_korvus_choice ===
 # format: choice
-# bg: lower_crossing
+# bg: hall_of_names
 # portrait: korvus
 # speaker: Корвус
 # speaker_role: Первый хранитель
@@ -84,7 +88,7 @@
 
 === ch06_korvus_soft ===
 # format: dialogue
-# bg: lower_crossing
+# bg: hall_of_names
 # portrait: korvus
 # speaker: Корвус
 # speaker_role: Первый хранитель
@@ -105,7 +109,7 @@
 
 === ch06_korvus_pact ===
 # format: dialogue
-# bg: lower_crossing
+# bg: hall_of_names
 # portrait: korvus
 # speaker: Корвус
 # speaker_role: Первый хранитель
@@ -122,7 +126,7 @@
 
 === ch06_korvus_deceive ===
 # format: narrative
-# bg: lower_crossing
+# bg: hall_of_names
 
 Я позволил Третьей Маске лечь на лицо гладко, без единой морщины.
 
@@ -138,7 +142,7 @@
 
 === ch06_korvus_defy ===
 # format: narrative
-# bg: lower_crossing
+# bg: hall_of_names
 
 Я выдернул узкий красный клинок, оставленный Ариэль на берегу, и опустил его поперёк прохода.
 

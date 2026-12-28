@@ -71,7 +71,7 @@ test('manifest: every place, portrait, music, and stone texture exists on disk',
   }
 });
 
-test('chapters 1-3: all referenced bg, portrait, and music tags exist in manifest', () => {
+test('all chapters (1-6): all referenced bg, portrait, and music tags exist in manifest', () => {
   const files = [
     'story/chapters/ch01/01_awakening.ink',
     'story/chapters/ch01/02_dead_quarter.ink',
@@ -89,16 +89,20 @@ test('chapters 1-3: all referenced bg, portrait, and music tags exist in manifes
     'story/chapters/ch03/04_violet_smoke_famir.ink',
     'story/chapters/ch04/01_burning_return.ink',
     'story/chapters/ch04/01b_burnt_shrine.ink',
+    'story/chapters/ch04/02b_kitchen_and_helda.ink',
     'story/chapters/ch04/02_envoys_at_the_table.ink',
     'story/chapters/ch04/03_hekata_mirror.ink',
+    'story/chapters/ch04/03b_burning_street_escape.ink',
     'story/chapters/ch04/04_shattered_truce.ink',
     'story/chapters/ch05/01_empty_boat.ink',
     'story/chapters/ch05/02_mid_river.ink',
+    'story/chapters/ch05/02b_submerged_bell.ink',
     'story/chapters/ch05/03_bank_of_nav.ink',
     'story/chapters/ch05/03b_ash_lanterns.ink',
     'story/chapters/ch05/04_hall_of_names.ink',
     'story/chapters/ch06/01_lit_lanterns.ink',
     'story/chapters/ch06/02_hekata_descends.ink',
+    'story/chapters/ch06/02b_allies_and_zakaria.ink',
     'story/chapters/ch06/03_third_door.ink',
     'story/chapters/ch06/04_five_epilogues.ink',
   ];
@@ -612,4 +616,23 @@ test('story: boundary clamp functions work at extreme values', () => {
   s.variablesState.ash_mind = 250;
   s.EvaluateFunction('clamp_mind');
   assert.equal(s.variablesState.ash_mind, 100);
+});
+
+test('chapters: ChoosePathString jumps cleanly into all 6 chapter openings', () => {
+  const openings = [
+    ['ch01_opening', 'Серая черта'],
+    ['ch02_opening', 'Город без неба'],
+    ['ch03_opening', 'Пустоши и Маска'],
+    ['ch04_opening', 'Кровь на столе перемирия'],
+    ['ch05_opening', 'Переправа'],
+    ['ch06_opening', 'Цена Корвуса'],
+  ];
+  for (const [knot, expectedTitle] of openings) {
+    const s = new Story(compiled);
+    s.ChoosePathString(knot);
+    const node = stepStory(s);
+    assert.ok(node.lines.join(' ').length > 20, `Empty opening text for ${knot}`);
+    assert.equal(node.tags.chapter, expectedTitle, `Wrong chapter tag for ${knot}`);
+    assert.ok(s.currentChoices.length >= 1, `No exit choice for ${knot}`);
+  }
 });

@@ -1,4 +1,4 @@
-import { BookOpen, Bookmark, Feather, Settings, Volume2, VolumeX } from 'lucide-react';
+import { BookOpen, Bookmark, Compass, Feather, Settings, Volume2, VolumeX } from 'lucide-react';
 import type { SaveSlot } from '../types/game';
 import { formatSaveDate } from '../engine/saveStore';
 import { audioEngine } from '../engine/audioEngine';
@@ -16,6 +16,7 @@ interface MainMenuProps {
   onNewGame: () => void;
   onContinue: () => void;
   onOpenSaves: () => void;
+  onOpenChapters: () => void;
   onOpenCodex: () => void;
   onOpenSettings: () => void;
 }
@@ -42,7 +43,7 @@ function MenuButton({ label, hint, rune, primary, disabled, icon, onClick }: Men
         onClick();
       }}
       className={[
-        'group relative flex w-full max-w-[360px] items-center justify-between gap-4 px-5 py-3.5 text-left',
+        'group relative flex w-full max-w-[360px] items-center justify-between gap-4 px-5 py-2.5 text-left',
         disabled
           ? 'cursor-not-allowed stone-choice-locked text-[#59534b]'
           : primary
@@ -117,11 +118,12 @@ export function MainMenu({
   onNewGame,
   onContinue,
   onOpenSaves,
+  onOpenChapters,
   onOpenCodex,
   onOpenSettings,
 }: MainMenuProps) {
   return (
-    <div className="relative z-20 flex h-full w-full flex-col justify-between px-10 py-10 md:px-16 md:py-12 lg:px-24">
+    <div className="relative z-20 flex h-full w-full flex-col justify-between px-10 py-6 md:px-16 md:py-8 lg:px-24 lg:py-10">
       <VerticalRuneRail side="right" />
 
       {/* Верхняя тихая полоса */}
@@ -166,9 +168,9 @@ export function MainMenu({
         </p>
 
         {/* Резной разделитель с вензелями и руной */}
-        <OrnamentalDivider rune="ᛟ" align="left" className="my-7 max-w-[360px]" />
+        <OrnamentalDivider rune="ᛟ" align="left" className="my-5 max-w-[360px]" />
 
-        <nav className="flex flex-col gap-3" aria-label="Главное меню">
+        <nav className="flex flex-col gap-2" aria-label="Главное меню">
           {latestSave && (
             <MenuButton
               label="Продолжить"
@@ -187,6 +189,14 @@ export function MainMenu({
             primary={!latestSave}
             icon={<Feather className="h-4 w-4" />}
             onClick={onNewGame}
+          />
+
+          <MenuButton
+            label="Выбор главы"
+            rune="ᛇ"
+            hint="Главы I–VI · Переход к любому акту"
+            icon={<Compass className="h-4 w-4" />}
+            onClick={onOpenChapters}
           />
 
           <MenuButton
@@ -224,7 +234,7 @@ export function MainMenu({
           <span className="hidden text-[#4c4740] sm:inline">◆</span>
           <span className="hidden sm:inline">Esc — меню</span>
         </div>
-        <span className="uppercase tracking-[0.22em] text-[#7b7164]">ᛉ v1.0 · Ink Engine</span>
+        <span className="uppercase tracking-[0.22em] text-[#7b7164]">ᛉ v1.1 · Ink Engine</span>
       </div>
     </div>
   );

@@ -261,7 +261,7 @@ input[type="range"].ember-slider::-moz-range-thumb {
   background-color: #191b1f;
   background-image:
     linear-gradient(180deg, rgba(255, 245, 232, 0.08) 0%, rgba(255, 255, 255, 0.0) 38%, rgba(0, 0, 0, 0.48) 100%),
-    url("/assets/textures/basalt.jpg");
+    url("./assets/textures/basalt.jpg");
   background-size: 100% 100%, 260px 260px;
   background-position: center, center;
   background-repeat: no-repeat, repeat;
@@ -314,7 +314,7 @@ input[type="range"].ember-slider::-moz-range-thumb {
   background-color: #241913;
   background-image:
     linear-gradient(180deg, rgba(226, 148, 84, 0.26) 0%, rgba(120, 68, 34, 0.16) 44%, rgba(10, 7, 6, 0.65) 100%),
-    url("/assets/textures/basalt.jpg");
+    url("./assets/textures/basalt.jpg");
   background-size: 100% 100%, 240px 240px;
   background-repeat: no-repeat, repeat;
   background-blend-mode: overlay, normal;
@@ -353,7 +353,7 @@ input[type="range"].ember-slider::-moz-range-thumb {
   background-color: #211212;
   background-image:
     linear-gradient(180deg, rgba(178, 66, 66, 0.24) 0%, rgba(70, 22, 22, 0.24) 55%, rgba(8, 5, 5, 0.72) 100%),
-    url("/assets/textures/basalt.jpg");
+    url("./assets/textures/basalt.jpg");
   background-size: 100% 100%, 220px 220px;
   background-repeat: no-repeat, repeat;
   background-blend-mode: overlay, normal;
@@ -380,7 +380,7 @@ input[type="range"].ember-slider::-moz-range-thumb {
   background-color: #16181c;
   background-image:
     linear-gradient(180deg, rgba(255, 246, 232, 0.06) 0%, rgba(0, 0, 0, 0.42) 100%),
-    url("/assets/textures/basalt.jpg");
+    url("./assets/textures/basalt.jpg");
   background-size: 100% 100%, 180px 180px;
   background-repeat: no-repeat, repeat;
   border: 1px solid rgba(196, 184, 166, 0.22);
@@ -406,7 +406,7 @@ input[type="range"].ember-slider::-moz-range-thumb {
   background-color: #15171b;
   background-image:
     linear-gradient(180deg, rgba(255, 246, 232, 0.04) 0%, rgba(0, 0, 0, 0.5) 100%),
-    url("/assets/textures/basalt.jpg");
+    url("./assets/textures/basalt.jpg");
   background-size: 100% 100%, 200px 200px;
   background-repeat: no-repeat, repeat;
   border: 1px solid rgba(190, 178, 160, 0.16);
@@ -426,7 +426,7 @@ input[type="range"].ember-slider::-moz-range-thumb {
   background-color: #241913;
   background-image:
     linear-gradient(180deg, rgba(212, 134, 70, 0.22) 0%, rgba(16, 12, 10, 0.6) 100%),
-    url("/assets/textures/basalt.jpg");
+    url("./assets/textures/basalt.jpg");
   background-blend-mode: overlay, normal;
   border-color: rgba(212, 134, 70, 0.75);
   box-shadow:
@@ -453,7 +453,7 @@ input[type="range"].ember-slider::-moz-range-thumb {
   background-color: #181716;
   background-image:
     linear-gradient(180deg, rgba(212, 134, 70, 0.16) 0%, rgba(0, 0, 0, 0.3) 100%),
-    url("/assets/textures/basalt.jpg");
+    url("./assets/textures/basalt.jpg");
   background-size: 100% 100%, 180px 180px;
   background-repeat: no-repeat, repeat;
   border-color: rgba(204, 136, 78, 0.45);
@@ -466,7 +466,7 @@ input[type="range"].ember-slider::-moz-range-thumb {
   background-color: #1a1c21;
   background-image:
     linear-gradient(180deg, rgba(255, 245, 232, 0.08) 0%, rgba(255, 255, 255, 0) 40%, rgba(0, 0, 0, 0.56) 100%),
-    url("/assets/textures/basalt.jpg");
+    url("./assets/textures/basalt.jpg");
   background-size: 100% 100%, 280px 280px;
   background-repeat: no-repeat, repeat;
   border: 1px solid rgba(196, 184, 166, 0.26);
@@ -502,7 +502,7 @@ input[type="range"].ember-slider::-moz-range-thumb {
   background-color: #101215;
   background-image:
     linear-gradient(135deg, rgba(110, 122, 134, 0.08) 0%, rgba(0, 0, 0, 0.65) 100%),
-    url("/assets/textures/slate_tablet.jpg");
+    url("./assets/textures/slate_tablet.jpg");
   background-size: 100% 100%, 260px 260px;
   background-repeat: no-repeat, repeat;
   border: 1px solid rgba(155, 148, 136, 0.12);
@@ -517,7 +517,7 @@ input[type="range"].ember-slider::-moz-range-thumb {
   background-color: #0e1013;
   background-image:
     linear-gradient(180deg, rgba(22, 24, 29, 0.86) 0%, rgba(11, 12, 15, 0.92) 100%),
-    url("/assets/textures/slate_tablet.jpg");
+    url("./assets/textures/slate_tablet.jpg");
   background-size: 100% 100%, 360px 360px;
   background-repeat: no-repeat, repeat;
   background-blend-mode: hard-light, normal;
@@ -535,7 +535,7 @@ input[type="range"].ember-slider::-moz-range-thumb {
   background-color: #0f1115;
   background-image:
     linear-gradient(180deg, rgba(20, 22, 27, 0.88) 0%, rgba(11, 12, 16, 0.94) 100%),
-    url("/assets/textures/slate_tablet.jpg");
+    url("./assets/textures/slate_tablet.jpg");
   background-size: 100% 100%, 340px 340px;
   background-repeat: no-repeat, repeat;
   border: 1px solid rgba(196, 182, 162, 0.24);
@@ -551,7 +551,7 @@ input[type="range"].ember-slider::-moz-range-thumb {
   background-color: #0b0c0f;
   background-image:
     linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(20, 22, 27, 0.42) 100%),
-    url("/assets/textures/slate_tablet.jpg");
+    url("./assets/textures/slate_tablet.jpg");
   background-size: 100% 100%, 280px 280px;
   background-repeat: no-repeat, repeat;
   border: 1px solid rgba(190, 178, 160, 0.14);

@@ -24,18 +24,20 @@ import { MainMenu } from './components/MainMenu';
 import { ReaderView } from './components/ReaderView';
 import { SettingsModal } from './components/SettingsModal';
 import { SavesModal } from './components/SavesModal';
+import { ChaptersModal } from './components/ChaptersModal';
+import type { ChapterDefinition } from './data/chapters';
 import { CodexDrawer } from './components/CodexDrawer';
 import { StateDrawer } from './components/StateDrawer';
 
 const FALLBACK_MANIFEST: AssetManifest = {
   places: {
-    menu_hero: '/assets/places/menu_hero.jpg',
-    ruins_mist: '/assets/places/ruins_mist.jpg',
+    menu_hero: './assets/places/menu_hero.jpg',
+    ruins_mist: './assets/places/ruins_mist.jpg',
   },
   portraits: {},
   music: {
-    ash_theme: '/assets/music/ash_theme.mp3',
-    kriptos_theme: '/assets/music/kriptos_theme.mp3',
+    ash_theme: './assets/music/ash_theme.mp3',
+    kriptos_theme: './assets/music/kriptos_theme.mp3',
   },
 };
 
@@ -50,6 +52,7 @@ export function App() {
 
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [savesOpen, setSavesOpen] = useState(false);
+  const [chaptersOpen, setChaptersOpen] = useState(false);
   const [codexOpen, setCodexOpen] = useState(false);
   const [stateOpen, setStateOpen] = useState(false);
 
@@ -59,7 +62,7 @@ export function App() {
   }
 
   useEffect(() => {
-    fetch('/assets/manifest.json')
+    fetch('./assets/manifest.json')
       .then((res) => (res.ok ? res.json() : FALLBACK_MANIFEST))
       .then((data: AssetManifest) => setManifest(data))
       .catch(() => setManifest(FALLBACK_MANIFEST));
@@ -121,6 +124,22 @@ export function App() {
     setMode('playing');
     writeAutoSave(firstScene);
   }, [writeAutoSave]);
+
+  const handleJumpChapter = useCallback(
+    (chapter: ChapterDefinition) => {
+      const engine = engineRef.current;
+      if (!engine) return;
+      audioEngine.unlock();
+      engine.reset(compiledStoryJson as Record<string, unknown>);
+      const nextScene = engine.jumpToKnot(chapter.knot, chapter.preset);
+      setScene(nextScene);
+      setSceneNonce((n) => n + 1);
+      setChaptersOpen(false);
+      setMode('playing');
+      writeAutoSave(nextScene);
+    },
+    [writeAutoSave]
+  );
 
   const handleLoadSlot = useCallback((slot: SaveSlot) => {
     const engine = engineRef.current;
@@ -211,13 +230,14 @@ export function App() {
       if (e.key === 'Escape') {
         if (settingsOpen) setSettingsOpen(false);
         else if (savesOpen) setSavesOpen(false);
+        else if (chaptersOpen) setChaptersOpen(false);
         else if (codexOpen) setCodexOpen(false);
         else if (stateOpen) setStateOpen(false);
         else if (mode === 'playing') setMode('menu');
         return;
       }
 
-      if (settingsOpen || savesOpen || codexOpen || stateOpen || mode !== 'playing' || !scene) {
+      if (settingsOpen || savesOpen || chaptersOpen || codexOpen || stateOpen || mode !== 'playing' || !scene) {
         return;
       }
 
@@ -269,6 +289,7 @@ export function App() {
     scene,
     settingsOpen,
     savesOpen,
+    chaptersOpen,
     codexOpen,
     stateOpen,
     handleChoose,
@@ -310,6 +331,7 @@ export function App() {
           onToggleMute={() => setMuted((m) => !m)}
           onNewGame={handleNewGame}
           onContinue={handleContinue}
+          onOpenChapters={() => setChaptersOpen(true)}
           onOpenSaves={() => setSavesOpen(true)}
           onOpenCodex={() => setCodexOpen(true)}
           onOpenSettings={() => setSettingsOpen(true)}
@@ -350,6 +372,13 @@ export function App() {
         onLoadSlot={handleLoadSlot}
         onDeleteSlot={handleDeleteSlot}
         onClose={() => setSavesOpen(false)}
+      />
+
+      <ChaptersModal
+        open={chaptersOpen}
+        manifest={manifest}
+        onSelectChapter={handleJumpChapter}
+        onClose={() => setChaptersOpen(false)}
       />
 
       <CodexDrawer

@@ -89,11 +89,14 @@ VAR ch4_exposed_betrayal = false
 VAR ch4_table_action = ""    // "letter" | "mask" | "vial" | "wait"
 VAR ch4_hekata_action = ""   // "listen" | "burn_pool" | "witness_mirror" | "stand" | "retreat"
 VAR ch4_tavern_fate = ""     // "standing" | "fallen"
+VAR ch4_helda_stance = ""    // "sworn" | "lore" | "bread"
+VAR ch4_shaft_action = ""    // "steam" | "blade" | "chute"
 VAR ch4_camp_done = false
 VAR ch4_asked_korvus = false
 
 // Вещи и флаги Главы V («Переправа»)
 VAR ch5_toll_paid = ""       // "coin" | "blood" | "memory"
+VAR ch5_bell_action = ""     // "satchel" | "bell" | "skip"
 VAR ch5_break_seen = false
 VAR ch5_echo_choice = ""     // "spoke" | "listened" | "passed"
 VAR ch5_camp_done = false
@@ -105,6 +108,10 @@ VAR ch5_final_stance = ""    // "confront" | "keep_secret" | "call_ariel"
 VAR ch6_korvus_stance = ""   // "compassion" | "pact" | "defy" | "deceive"
 VAR ch6_camp_rest = false
 VAR ch6_camp_ariel = false
+VAR ch6_camp_maska = false
+VAR ch6_camp_zakaria = false
+VAR ch6_camp_famir = false
+VAR ch6_camp_keepers = false
 VAR ch6_ending = ""          // "ash_seal" | "throne" | "ember" | "vulture" | "true_name"
 
 // Служебные счётчики и старые совместимости
