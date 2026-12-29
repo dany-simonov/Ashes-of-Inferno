@@ -93,12 +93,12 @@ async function run() {
     await page.locator('h1', { hasText: 'Story' }).waitFor({ state: 'visible', timeout: 10000 });
     await page.waitForTimeout(450);
     assert.equal(await page.getByRole('button', { name: /Первый спуск/ }).isDisabled(), true);
-    assert.equal(await page.getByRole('button', { name: /Новая книга/ }).isDisabled(), true);
+    assert.equal(await page.getByRole('button', { name: /Седьмая Октава/ }).isDisabled(), false);
     await page.screenshot({ path: path.join(shotsDir, 'v16_01_library.png') });
     await page.getByRole('button', { name: /Настройки меню/ }).click();
     await page.waitForTimeout(220);
     await assertText(page, 'Пылинки в свете');
-    await assertText(page, 'v1.6');
+    await assertText(page, 'v2.0');
     await page.keyboard.press('Escape');
     await page.waitForTimeout(180);
     await page.getByRole('button', { name: /Пепел Инферно/ }).click();
