@@ -61,6 +61,32 @@ VAR ch1_audit_result = ""
 VAR ch1_gate_route = ""
 VAR ch1_camp_done = false
 
+// Глава II «Тяжёлый Воск»
+VAR rep_forgers = 0
+VAR rep_deaf = 0
+VAR rep_longin = 0
+VAR has_forged_pass = false
+VAR has_varnava_key = false
+VAR has_varnava_cipher = false
+VAR has_patrol_note = false
+VAR has_agafia_parcel = false
+VAR ch2_hub_first = ""
+VAR ch2_visited_deaf = false
+VAR ch2_visited_forgers = false
+VAR ch2_visited_longin = false
+VAR ch2_bell_bite_done = false
+VAR ch2_bell_bite_outcome = ""
+VAR ch2_taint_bite_done = false
+VAR ch2_taint_bite_outcome = ""
+VAR ch2_arch_bite_done = false
+VAR ch2_arch_bite_outcome = ""
+VAR ch2_varnava_found = false
+VAR ch2_varnava_fate = ""
+VAR ch2_longin_stance = ""
+VAR ch2_forger_deal = ""
+VAR ch2_tier3_route = ""
+VAR ch2_camp_done = false
+
 === function clamp_harmony() ===
 { harmony < 0:
     ~ harmony = 0
