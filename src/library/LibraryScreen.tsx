@@ -16,7 +16,7 @@ import { audioEngine } from '../engine/audioEngine';
 interface LibraryScreenProps {
   manifest: AssetManifest;
   settings: GameSettings;
-  hasAshesSave: boolean;
+  savedBookIds: Record<string, boolean>;
   muted: boolean;
   isFullscreen: boolean;
   settingsOpen: boolean;
@@ -31,7 +31,7 @@ interface LibraryScreenProps {
 export function LibraryScreen({
   manifest,
   settings,
-  hasAshesSave,
+  savedBookIds,
   muted,
   isFullscreen,
   settingsOpen,
@@ -144,7 +144,7 @@ export function LibraryScreen({
                 ? manifest.places[book.coverBgKey] ??
                   (book.id === 'ashes-of-inferno' ? manifest.places.menu_hero : undefined)
                 : undefined;
-              const showSaved = book.id === 'ashes-of-inferno' && hasAshesSave;
+              const showSaved = Boolean(savedBookIds[book.id]);
 
               return (
                 <button
