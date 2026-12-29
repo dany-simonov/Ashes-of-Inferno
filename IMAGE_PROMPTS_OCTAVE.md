@@ -5,17 +5,29 @@
 
 ---
 
-## Уже сгенерированы и встроены (4 шт.)
+## Уже сгенерированы и встроены (16 шт. — 100% Главы I + вход в Главу II)
 - ✅ `public/assets/places/cover_octave.jpg` (обложка на полке Story Vault)
 - ✅ `public/assets/places/octave_hero.jpg` (главный двор собора / меню и разворот Главы I)
 - ✅ `public/assets/places/octave_scriptorium.jpg` (скриптория Нижнего Притвора)
 - ✅ `public/assets/places/octave_wax_yard.jpg` (Восковой двор Братства Огарков)
+- ✅ `public/assets/places/octave_bell_tower.jpg` (Старая колокольня)
+- ✅ `public/assets/places/octave_tainted_crypt.jpg` (Забытый подклет Братства Осквернённых)
+- ✅ `public/assets/places/octave_gate_stair.jpg` (Решётка Второго Уступа)
+- ✅ `public/assets/portraits/octave_nafanael.jpg` (Вестник Нафанаил)
+- ✅ `public/assets/portraits/octave_akim.jpg` (Брат Аким)
+- ✅ `public/assets/portraits/octave_gedeon.jpg` (Отец Гедеон)
+- ✅ `public/assets/portraits/octave_agafia.jpg` (Мать Агафья)
+- ✅ `public/assets/portraits/octave_foma.jpg` (Фома Клин)
+- ✅ `public/assets/portraits/octave_isaiah.jpg` (Исаия Сорванный)
+- ✅ `public/assets/portraits/octave_daniel.jpg` (Отец Даниил)
+- ✅ `public/assets/portraits/octave_timofey.jpg` (Тимофей-каменщик)
+- ✅ `public/assets/places/octave_ward_gate.jpg` (Квартал Начала — вход в Главу II)
 
 ---
 
-## Осталось догенерировать для Главы I (11 шт.)
+## Ожидает сброса квоты (17 шт.: 7 из Главы II + 10 из Главы III)
 
-*(Квота встроенного генератора `gemini-nano-banana-3` на `HTTP 429` сбрасывается примерно через **~1 ч 57 мин** → около **19:30 МСК 29.12.2026**. Можно сгенерировать в Gemini web по промптам ниже или дождаться сброса.)*
+*(Квота встроенного генератора `gemini-nano-banana-3` на `HTTP 429` сбрасывается через **3 ч 41 мин** → около **00:30 МСК 30.12.2026**. Все готовые промпты ниже — можно генерировать после сброса или вручную в Gemini web.)*
 
 ### 1. `public/assets/places/octave_bell_tower.jpg` (16:9 — Старая колокольня)
 ```
@@ -96,7 +108,7 @@ Subject: Head-and-shoulders portrait of a wiry old stonemason in his seventies w
 
 ---
 
-## Глава II «Тяжёлый Воск» — Осталось догенерировать (8 шт.)
+## Глава II «Тяжёлый Воск» — Осталось догенерировать (7 шт.)
 
 ### 12. `public/assets/places/octave_ward_gate.jpg` (16:9 — Квартал Начала)
 ```
@@ -152,6 +164,80 @@ Subject: Head-and-shoulders portrait of a wiry dry-skinned master calligrapher i
 Generate a single 3:4 matte analog editorial portrait photograph for the dark sacred literary book "Седьмая Октава".
 Style: 35mm film portrait, cold dim underground light beside copper pipes, damp slate and worn wool tones, subtle film grain. NO CGI gloss, NO text, NO frames.
 Subject: Head-and-shoulders portrait of a weary lean middle-aged keeper of locks in a damp dark travel cloak. A fresh faint bruise fading under his right eye, stubble, exhausted stubborn eyes carrying quiet resolve. Holding up near his chest a heavy worn twin brass key with no markings.
+```
+
+---
+
+## Глава III «Три Архиепископа» — Осталось догенерировать (10 шт.)
+
+### 20. `public/assets/places/octave_college_gallery.jpg` (16:9 — Мостовая Галерея Трёх Дворов)
+```
+Generate a single 16:9 atmospheric architectural photograph for the dark sacred literary book "Седьмая Октава".
+Style: 35mm matte analog editorial photograph, soaring scrubbed white limestone gallery bridge, pale blue-grey overcast light through high glass skylights, cold slate shadows, subtle film grain. NO clouds, NO harps, NO halos, NO CGI gloss, NO text, NO letters, NO watermarks, NO frames.
+Scene: A long covered stone gallery high inside a vertical cathedral-city, scrubbed pale limestone floor tiles reflecting cold muted daylight from overhead lanterns in iron cages. Three distinct arched doorways open along the gallery: left with a bare cast-iron lintel, center framed in worn warm cedar wood, right closed by double translucent frosted glass doors framed in lead. One silent wooden drop-box for papers stands by a stone pillar. Austere, echoing, calm darker lower edge for reading text, zero people.
+```
+
+### 21. `public/assets/places/octave_scribe_refectory.jpg` (16:9 — Трапезная верхних писцов)
+```
+Generate a single 16:9 atmospheric interior photograph for the dark sacred literary book "Седьмая Октава".
+Style: 35mm matte analog editorial photograph, low darkened cedar ceiling, muted warm steam light balanced against cold overcast window light, subtle film grain. NO CGI gloss, NO text, NO letters, NO watermarks, NO frames.
+Scene: A modest quiet clerks' dining room tucked between stone offices. Two long worn wooden benches and bare scrubbed tables hold two tarnished copper kettles, plain clay mugs of herbal sage infusion, and a shallow basket of dry salt flatbreads. Through a narrow window shows the dark iron truss of a distant mirror tower. Calm lived-in simplicity, zero people, darker lower third for text legibility.
+```
+
+### 22. `public/assets/places/octave_nikodim_hall.jpg` (16:9 — Приёмная Крыла Буквы)
+```
+Generate a single 16:9 atmospheric interior photograph for the dark sacred literary book "Седьмая Октава".
+Style: 35mm matte analog editorial photograph, austere pale whitewashed stone chamber, stark symmetrical geometry, cold slate window slits, subtle film grain. NO flowers, NO carpets, NO glowing sunbeams, NO CGI gloss, NO text, NO letters, NO watermarks, NO frames.
+Scene: A tall empty whitewashed audience chamber stripped of all ornament. Far down the stone floor on a low dais stands a single dark oak desk bearing only three items: a heavy lead-bound liturgical volume, a tarnished bronze plumb bob, and a tightly capped dark inkwell. Three narrow vertical windows drop even flat cold grey light. Bureaucratic severity, zero people, darker bottom foreground.
+```
+
+### 23. `public/assets/places/octave_savva_hall.jpg` (16:9 — Приёмная Крыла Приходов)
+```
+Generate a single 16:9 atmospheric interior photograph for the dark sacred literary book "Седьмая Октава".
+Style: 35mm matte analog editorial photograph, warm muted cedar wood mixed with pale grey stone, soft overcast courtyard daylight, subtle film grain. NO CGI gloss, NO text, NO letters, NO watermarks, NO frames.
+Scene: An understated pastoral office with a worn wide cedar table holding a clay pitcher, two simple mugs, a small dish of dried figs, and a stack of crumpled parish petitions sealed with dull grey wax. On the stone wall hangs an unframed faded paper district map marked faintly with tiny pencil dots (no legible text). Quiet calculating warmth, zero people, calm darker lower edge.
+```
+
+### 24. `public/assets/places/octave_kassiy_hall.jpg` (16:9 — Приёмная Крыла Зеркал)
+```
+Generate a single 16:9 atmospheric interior photograph for the dark sacred literary book "Седьмая Октава".
+Style: 35mm matte analog editorial photograph, industrial ecclesiastical workshop, tarnished brass, linseed oil sheen, cold mercury glass, dusty slate stone, subtle film grain. NO sci-fi neon, NO glowing magic, NO CGI gloss, NO text, NO letters, NO watermarks, NO frames.
+Scene: A drafting hall inside a cathedral engineering office. Long scarred wooden tables hold brass calipers, lead counterweight cylinders, strips of cloudy silvered mirror glass, and a small wooden architectural model of a stone mirror tower. Overhead hangs a slow dull copper tension ring on iron cables. Grounded, tired engineering realism, zero people, calm darker lower third.
+```
+
+### 25. `public/assets/places/octave_raphael_hall.jpg` (16:9 — Малая Судная Галерея)
+```
+Generate a single 16:9 atmospheric interior photograph for the dark sacred literary book "Седьмая Октава".
+Style: 35mm matte analog editorial photograph, tall narrow stone shaft-like hall, black polished slate table, pale cold slit light, deep charcoal shadows, subtle film grain. NO glowing halos, NO CGI gloss, NO text, NO letters, NO watermarks, NO frames.
+Scene: A narrow soaring limestone tribunal gallery with tall unglazed stone slits pouring pale flat grey light onto one long smooth black slate table at the center. Three plain backless wooden stools stand slightly aside in muted shadow. One heavy lead-clasped ledger rests closed at the head of the table. Absolute hush and bureaucratic weight, zero people, calm dark lower third.
+```
+
+### 26. `public/assets/portraits/octave_nikodim.jpg` (3:4 — Архиепископ Никодим)
+```
+Generate a single 3:4 matte analog editorial portrait photograph for the dark sacred literary book "Седьмая Октава".
+Style: 35mm film portrait, stark cold side window light, pale whitewashed stone background, muted lead grey and black wool tones, subtle film grain. NO CGI gloss, NO text, NO frames.
+Subject: Head-and-shoulders portrait of a lean, austere senior archbishop in his late sixties with a neatly trimmed grey beard, thin compressed lips, and motionless pale grey eyes. Dressed in severe matte dark charcoal clerical wool with a small dull lead clasp at the throat. Unbending legalist authority, zero warmth.
+```
+
+### 27. `public/assets/portraits/octave_savva.jpg` (3:4 — Архиепископ Савва)
+```
+Generate a single 3:4 matte analog editorial portrait photograph for the dark sacred literary book "Седьмая Октава".
+Style: 35mm film portrait, soft diffused overcast light against muted cedar wood and pale stone, restrained dark burgundy-brown wool tones, subtle film grain. NO CGI gloss, NO text, NO frames.
+Subject: Head-and-shoulders portrait of a broad-shouldered, composed elderly archbishop in his mid-sixties with a warm full grey beard and calm attentive dark eyes holding quiet political calculation behind kindness. Wears heavy matte dark wool vestments with a modest muted dull-plum trim.
+```
+
+### 28. `public/assets/portraits/octave_kassiy.jpg` (3:4 — Архиепископ Кассий)
+```
+Generate a single 3:4 matte analog editorial portrait photograph for the dark sacred literary book "Седьмая Октава".
+Style: 35mm film portrait, cool workshop skylight light mixed with faint dull brass reflection, slate stone background, subtle film grain. NO CGI gloss, NO text, NO frames.
+Subject: Head-and-shoulders portrait of a dry, weathered engineer-archbishop in his late fifties wearing thin tarnished metal spectacles pushed slightly down his nose. Faint old soot/burn specks near his temple, dark grey clerical robe with a small singed mark near the shoulder, holding an oiled brass divider subtly near chest height. Practical exhausted intelligence.
+```
+
+### 29. `public/assets/portraits/octave_raphael.jpg` (3:4 — Архангел Пера Рафаил)
+```
+Generate a single 3:4 matte analog editorial portrait photograph for the dark sacred literary book "Седьмая Октава".
+Style: 35mm film portrait, austere flat cold overcast light in a narrow limestone shaft, desaturated ash parchment and dark slate tones, subtle film grain. NO glowing halos, NO golden armor, NO bright white CGI wings, NO text, NO frames.
+Subject: Head-and-shoulders to mid-torso portrait of a strikingly tall, still, unhurried bureaucrat-archangel with sharp pale features, calm emotionless eyes like smooth grey river stones, and ash-dark swept hair. Heavy matte ash-grey layered wool and stiff parchment-like vestments bordered with fine dull lead edging. Behind his shoulders loom the tightly folded, heavy matte dark-slate wings resembling wet roof tiles — monumental, dry, terrifyingly ordinary, zero glow.
 ```
 
 ---
