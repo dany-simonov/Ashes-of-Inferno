@@ -186,6 +186,31 @@
       "src": "./assets/portraits/octave_timofey.jpg",
       "name": "Тимофей-каменщик",
       "role": "Старец Общины Глухих"
+    },
+    "octave_longin": {
+      "src": "./assets/portraits/octave_longin.jpg",
+      "name": "Епископ Лонгин",
+      "role": "Епископ Ограды Второго Уступа"
+    },
+    "octave_zakhar_forger": {
+      "src": "./assets/portraits/octave_zakhar_forger.jpg",
+      "name": "Мастер Захарий",
+      "role": "Старший Подписчик"
+    },
+    "octave_varnava": {
+      "src": "./assets/portraits/octave_varnava.jpg",
+      "name": "Варнава-ключник",
+      "role": "Хранитель сменных замков"
+    },
+    "octave_nikodim": {
+      "src": "./assets/portraits/octave_nikodim.jpg",
+      "name": "Архиепископ Никодим",
+      "role": "Глава Крыла Буквы"
+    },
+    "octave_savva": {
+      "src": "./assets/portraits/octave_savva.jpg",
+      "name": "Архиепископ Савва",
+      "role": "Глава Крыла Приходов"
     }
   },
   "music": {
