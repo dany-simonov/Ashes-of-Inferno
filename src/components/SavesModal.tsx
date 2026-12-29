@@ -91,8 +91,9 @@ export function SavesModal({
                         <img
                           src={thumb}
                           alt=""
-                          className="h-full w-full object-cover opacity-80 saturate-[0.78]"
+                          className="octave-thumb-art h-full w-full object-cover opacity-80 saturate-[0.78]"
                         />
+                        <div className="octave-thumb-veil pointer-events-none absolute inset-0" />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
                         <span className="absolute bottom-1.5 left-2 text-[9px] tracking-[0.18em] text-[#dfd5c2] uppercase">
                           Ур. {slot.levelNum}

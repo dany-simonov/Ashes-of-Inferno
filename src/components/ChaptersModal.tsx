@@ -87,8 +87,9 @@ export function ChaptersModal({
                   <img
                     src={thumb}
                     alt=""
-                    className="h-full w-full object-cover opacity-75 saturate-[0.8] transition duration-500 group-hover:scale-105 group-hover:opacity-90"
+                    className="octave-thumb-art h-full w-full object-cover opacity-75 saturate-[0.8] transition duration-500 group-hover:scale-105 group-hover:opacity-90"
                   />
+                  <div className="octave-thumb-veil pointer-events-none absolute inset-0" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0d0e11] via-[#0d0e11]/35 to-transparent" />
                   <div className="absolute left-3.5 top-3 flex items-center gap-2">
                     <span className="border border-[#c47a44]/55 bg-black/65 px-2 py-0.5 text-[10px] tracking-[0.18em] text-[#e4a36a] uppercase">

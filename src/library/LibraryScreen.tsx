@@ -173,11 +173,15 @@ export function LibraryScreen({
                           alt=""
                           className={[
                             'h-full w-full object-cover transition duration-700',
+                            book.id === 'seventh-octave' ? 'octave-cover-art' : '',
                             isReady
                               ? 'opacity-92 group-hover:scale-[1.03] group-hover:opacity-100'
                               : 'opacity-45 grayscale-[0.55]',
                           ].join(' ')}
                         />
+                        {book.id === 'seventh-octave' && (
+                          <div className="octave-cover-veil pointer-events-none absolute inset-0" />
+                        )}
                         <div className="absolute inset-0 bg-gradient-to-t from-[#0d1015]/85 via-[#0d1015]/15 to-transparent" />
                       </>
                     ) : (
