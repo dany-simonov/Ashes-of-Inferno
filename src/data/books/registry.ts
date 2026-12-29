@@ -216,7 +216,7 @@ export const OCTAVE_BOOK: BookConfig = {
       'Здесь свет взвешивают на свинцовых гирьках, утешают до тишины и наказывают за лишнюю паузу в голосе.',
     menuTitleLines: ['Седьмая', 'Октава'],
     newGameHint: 'Глава I · Первая Поправка',
-    chaptersHint: 'Глава I · Уступ I',
+    chaptersHint: 'Главы I–II · Уступы I–II',
     codexHint: 'Чины, уставы, силы и апокрифы',
     codexSubtitle: 'Сокрыто в архиве',
     codexLockedText:

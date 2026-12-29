@@ -45,9 +45,9 @@ export const LIBRARY_BOOKS: BookDefinition[] = [
   {
     id: 'seventh-octave',
     title: 'Седьмая Октава',
-    genre: 'Сакральный нуар · Глава I',
+    genre: 'Сакральный нуар · Гл. I–II',
     status: 'ready',
-    statusLabel: 'Глава I',
+    statusLabel: 'Главы I–II',
     romanIndex: 'III',
     meta: 'Несколько концовок',
     readTime: '~3–4 ч',
