@@ -87,6 +87,16 @@ VAR ch2_forger_deal = ""
 VAR ch2_tier3_route = ""
 VAR ch2_camp_done = false
 
+// Расширение Глав I–II (быт, литургия, трапезная, двор весов, трубы, досмотр)
+VAR visited_ch1_liturgy = false
+VAR visited_ch1_refectory = false
+VAR visited_ch2_market = false
+VAR visited_ch2_tubes = false
+VAR visited_ch2_checkpoint = false
+VAR ch1_savel_spoke = false
+VAR ch2_korniliy_spoke = false
+VAR ch2_dorofey_passed = false
+
 === function clamp_harmony() ===
 { harmony < 0:
     ~ harmony = 0
