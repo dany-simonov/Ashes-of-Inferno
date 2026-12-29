@@ -14,6 +14,13 @@ const chapterFiles = [
   'story/books/seventh-octave/chapters/ch01/04_bell_tower.ink',
   'story/books/seventh-octave/chapters/ch01/05_tainted_crypt.ink',
   'story/books/seventh-octave/chapters/ch01/06_reckoning_and_stair.ink',
+  'story/books/seventh-octave/chapters/ch02/01_ward_arrival.ink',
+  'story/books/seventh-octave/chapters/ch02/02_vow_bites.ink',
+  'story/books/seventh-octave/chapters/ch02/03_deaf_undercroft.ink',
+  'story/books/seventh-octave/chapters/ch02/04_forgers_loft.ink',
+  'story/books/seventh-octave/chapters/ch02/05_longin_hall.ink',
+  'story/books/seventh-octave/chapters/ch02/05b_apocrypha_niche.ink',
+  'story/books/seventh-octave/chapters/ch02/06_tier2_gate_and_summary.ink',
 ];
 
 const manifest = JSON.parse(
@@ -141,7 +148,7 @@ for (const m of loreSource.matchAll(/varName:\s*'([^']+)'/g)) {
   }
 }
 
-console.log('=== SEVENTH OCTAVE GRAPH AUDIT (CH I) ===');
+console.log('=== SEVENTH OCTAVE GRAPH AUDIT (CH I–II) ===');
 console.log(`Files scanned: ${chapterFiles.length}`);
 console.log(`Total knots: ${knots.size} (${choiceKnots} with multi-choice, ${totalOptions} total options)`);
 console.log(`Prose volume: ${totalWords} words / ${totalChars} chars`);

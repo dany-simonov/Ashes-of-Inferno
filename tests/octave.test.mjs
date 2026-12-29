@@ -170,3 +170,86 @@ test('seventh octave: save/load JSON roundtrip preserves harmony, rank, taint, a
   assert.equal(r.variablesState.debt_tainted, 1);
   assert.equal(r.variablesState.revealed_erased_name, true);
 });
+
+test('seventh octave: full Ch I -> Ch II playthrough triggers BOTH vow bites, tainted watermark synergy, and Varnava key exit', () => {
+  const s = new Story(compiled);
+  let steps = 0;
+  let reachedCh2Summary = false;
+
+  while (steps < 160) {
+    steps++;
+    const cur = stepStory(s);
+    if (cur.lines.some((l) => l.includes('Глава II («Тяжёлый Воск») пройдена'))) {
+      reachedCh2Summary = true;
+      break;
+    }
+    const find = (sub) => cur.choices.find((c) => c.text.includes(sub));
+    const pick =
+      find('Спросить прямо, откуда он знает') ||
+      find('Отправиться в Скрипторию') ||
+      find('Выложить лист прямо') ||
+      find('Спуститься в Восковой двор') ||
+      find('Поговорить без давления') ||
+      find('Подняться на Старую колокольню') ||
+      find('Принять Отсрочку Звона') ||
+      find('Спуститься в забытый подклет') ||
+      find('Взять и Примочку, и чёрную соль') ||
+      find('Завершить обход') ||
+      find('Обтереть пальцы чёрной солью') ||
+      find('Назвать правду целиком') ||
+      find('Пройти официально') ||
+      find('Продолжить путь в Главу II') ||
+      find('Исполнить Обет Звонарям') ||
+      find('Принять тёмный обмен') ||
+      find('Спуститься в Подклет Глухих') ||
+      find('Взять сдвоенный ключ Варнавы') ||
+      find('Подняться на Чердак Подписчиков') ||
+      find('Показать Чёрную примочку Осквернённых') ||
+      find('Войти на Заставу Епископа Ограды') ||
+      find('Незаметно подложить пустой лист') ||
+      find('Перейти к тихому пересчёту перед Решёткой') ||
+      find('отпереть служебную дверь за алтарём сдвоенным ключом') ||
+      cur.choices[0];
+
+    assert.ok(pick, `Dead end at step ${steps}`);
+    s.ChooseChoiceIndex(pick.index);
+  }
+
+  assert.equal(reachedCh2Summary, true);
+  assert.equal(s.variablesState.ch2_bell_bite_outcome, 'paid');
+  assert.equal(s.variablesState.ch2_taint_bite_outcome, 'paid');
+  assert.equal(s.variablesState.has_varnava_cipher, true);
+  assert.equal(s.variablesState.ch2_forger_deal, 'taint_synergy');
+  assert.equal(s.variablesState.has_varnava_key, true);
+  assert.equal(s.variablesState.ch2_varnava_fate, 'hidden_deaf');
+  assert.equal(s.variablesState.ch2_tier3_route, 'varnava_key');
+  assert.equal(s.variablesState.level_num, 3);
+  assert.ok(s.variablesState.rank >= 3);
+});
+
+test('seventh octave: Ch II jumps cleanly via ChoosePathString and wax-route exits cleanly', () => {
+  const s = new Story(compiled);
+  s.ChoosePathString('oct_ch02_opening');
+  const first = stepStory(s);
+  assert.equal(first.tags.chapter, 'Тяжёлый Воск');
+  let steps = 0;
+  let reached = false;
+  while (steps < 90) {
+    steps++;
+    const cur = stepStory(s);
+    if (cur.lines.some((l) => l.includes('Глава II («Тяжёлый Воск») пройдена'))) {
+      reached = true;
+      break;
+    }
+    const find = (sub) => cur.choices.find((c) => c.text.includes(sub));
+    const pick =
+      find('Подняться на Чердак Подписчиков') ||
+      find('Заплатить допуском') ||
+      find('Не задерживаться') ||
+      find('Подать поддельный пропуск Подписчиков') ||
+      cur.choices[0];
+    s.ChooseChoiceIndex(pick.index);
+  }
+  assert.equal(reached, true);
+  assert.equal(s.variablesState.ch2_tier3_route, 'forged');
+});
