@@ -440,11 +440,14 @@ export function ReaderView({
                   }`}
                 >
                   {portrait ? (
-                    <img
-                      src={portrait.src}
-                      alt={portrait.name}
-                      className="h-full w-full object-cover object-top saturate-[0.8] contrast-[1.06]"
-                    />
+                    <>
+                      <img
+                        src={portrait.src}
+                        alt={portrait.name}
+                        className="portrait-art h-full w-full object-cover object-top saturate-[0.8] contrast-[1.06]"
+                      />
+                      <div className="portrait-white-veil pointer-events-none absolute inset-0" />
+                    </>
                   ) : (
                     <div
                       className={`flex h-full w-full flex-col items-center justify-center gap-3 px-4 text-center ${
@@ -558,13 +561,16 @@ export function ReaderView({
                 <div className="mb-4 flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     {portrait && (
-                      <img
-                        src={portrait.src}
-                        alt={portrait.name}
-                        className={`h-11 w-11 border object-cover object-top ${
-                          isOctave ? 'border-[#c9b27a]/50' : 'border-[#c47a44]/50'
-                        }`}
-                      />
+                      <div className="relative h-11 w-11 shrink-0 overflow-hidden">
+                        <img
+                          src={portrait.src}
+                          alt={portrait.name}
+                          className={`portrait-art-sm h-full w-full border object-cover object-top ${
+                            isOctave ? 'border-[#c9b27a]/50' : 'border-[#c47a44]/50'
+                          }`}
+                        />
+                        <div className="portrait-white-veil pointer-events-none absolute inset-0" />
+                      </div>
                     )}
                     <div>
                       <div className={`text-[10px] tracking-[0.24em] ${accentText} uppercase`}>

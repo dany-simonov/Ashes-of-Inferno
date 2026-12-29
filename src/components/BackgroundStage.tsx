@@ -50,7 +50,8 @@ export function BackgroundStage({
         : 'brightness-[0.52] saturate-[0.72] contrast-[1.06]';
 
   const imgClass = [
-    'absolute inset-0 h-full w-full object-cover object-center transition-all duration-700',
+    'bg-stage-img absolute inset-0 h-full w-full object-cover object-center transition-all duration-700',
+    inspect ? 'bg-stage-img-inspect' : `bg-stage-img-${variant}`,
     motionEnabled ? 'animate-ken-burns' : '',
     blurClass,
     toneClass,
@@ -77,9 +78,16 @@ export function BackgroundStage({
         className={`${imgClass} animate-fade-slow opacity-100`}
       />
 
+      {/* Выбеленная дымка темы (активна только в .octave-theme) */}
+      <div
+        className={`bg-stage-white-veil pointer-events-none absolute inset-0 transition-opacity duration-500 ${
+          inspect ? 'opacity-45' : 'opacity-100'
+        }`}
+      />
+
       {/* Приглушение фона под комфортное чтение */}
       <div
-        className="absolute inset-0 transition-opacity duration-500"
+        className="bg-stage-scrim absolute inset-0 transition-opacity duration-500"
         style={{
           backgroundColor: `rgba(6, 7, 10, ${scrimAlpha})`,
         }}
