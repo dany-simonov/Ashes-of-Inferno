@@ -1,5 +1,6 @@
 import { ArrowLeft, BookOpen, Bookmark, Compass, Feather, Maximize2, Minimize2, Settings, Volume2, VolumeX } from 'lucide-react';
 import type { SaveSlot } from '../types/game';
+import { ASHES_BOOK, type BookConfig } from '../data/books/registry';
 import { formatSaveDate } from '../engine/saveStore';
 import { audioEngine } from '../engine/audioEngine';
 import {
@@ -10,6 +11,7 @@ import {
 } from './Ornaments';
 
 interface MainMenuProps {
+  book?: BookConfig;
   latestSave: SaveSlot | null;
   muted: boolean;
   isFullscreen: boolean;
@@ -115,6 +117,7 @@ function MenuButton({ label, hint, rune, primary, disabled, icon, onClick }: Men
 }
 
 export function MainMenu({
+  book = ASHES_BOOK,
   latestSave,
   muted,
   isFullscreen,
@@ -128,9 +131,12 @@ export function MainMenu({
   onOpenCodex,
   onOpenSettings,
 }: MainMenuProps) {
+  const tone = book.theme === 'octave' ? 'brass' : 'ember';
+  const accentText = book.theme === 'octave' ? 'text-[#c9b27a]' : 'text-[#c47a44]';
+  const [m0, m1, m2, m3, m4, m5] = book.labels.menuRunes;
   return (
     <div className="relative z-20 flex h-full w-full flex-col justify-between px-10 py-6 md:px-16 md:py-8 lg:px-24 lg:py-10">
-      <VerticalRuneRail side="right" />
+      <VerticalRuneRail side="right" glyphs={book.labels.railGlyphsRight} tone={tone} />
 
       {/* Верхняя тихая полоса */}
       <div className="flex items-center justify-between">
@@ -144,14 +150,14 @@ export function MainMenu({
             className="stone-btn-ghost flex items-center gap-2 px-3 py-1.5 text-[11px] tracking-[0.14em] text-[#c2b8a8] uppercase hover:text-[#f3ece0]"
             title="Вернуться на полку книг (Esc)"
           >
-            <ArrowLeft className="h-3.5 w-3.5 text-[#c47a44]" />
+            <ArrowLeft className={`h-3.5 w-3.5 ${accentText}`} />
             <span>Библиотека</span>
           </button>
 
           <div className="hidden items-center gap-3 text-[11px] tracking-[0.26em] text-[#a09585] uppercase sm:flex">
-            <span className="inline-block h-[1px] w-6 bg-[#c47a44]/50" />
-            <span className="text-[#c47a44]/85 rune-carved">ᛉ</span>
-            <span>Интерактивная книга</span>
+            <span className={`inline-block h-[1px] w-6 ${book.theme === 'octave' ? 'bg-[#c9b27a]/50' : 'bg-[#c47a44]/50'}`} />
+            <span className={`${accentText}/85`}>{m0}</span>
+            <span>{book.labels.menuEyebrow}</span>
           </div>
         </div>
 
@@ -166,7 +172,7 @@ export function MainMenu({
             title={isFullscreen ? 'Выйти из полноэкранного режима (F)' : 'Открыть во весь экран (F)'}
           >
             {isFullscreen ? (
-              <Minimize2 className="h-3.5 w-3.5 text-[#c47a44]" />
+              <Minimize2 className={`h-3.5 w-3.5 ${accentText}`} />
             ) : (
               <Maximize2 className="h-3.5 w-3.5 text-[#9b9386]" />
             )}
@@ -182,7 +188,7 @@ export function MainMenu({
             className="stone-btn-ghost flex items-center gap-2 px-3.5 py-2 text-[11px] tracking-[0.14em] text-[#c2b8a8] uppercase hover:text-[#f3ece0]"
             title={muted ? 'Включить музыку' : 'Выключить музыку'}
           >
-            {muted ? <VolumeX className="h-3.5 w-3.5 text-[#8a8275]" /> : <Volume2 className="h-3.5 w-3.5 text-[#c47a44]" />}
+            {muted ? <VolumeX className="h-3.5 w-3.5 text-[#8a8275]" /> : <Volume2 className={`h-3.5 w-3.5 ${accentText}`} />}
             <span>{muted ? 'Тишина' : 'Звук'}</span>
           </button>
         </div>
@@ -190,7 +196,7 @@ export function MainMenu({
 
       {/* Центральный блок — Заголовок и меню */}
       <div className="my-auto max-w-[540px] animate-fade-rise">
-        <RuneCrest className="mb-3" />
+        <RuneCrest glyphs={book.labels.crestGlyphs} tone={tone} className="mb-3" />
 
         <h1
           className="font-display text-5xl font-medium tracking-[0.08em] text-[#f2ebe0] uppercase sm:text-6xl lg:text-[78px] lg:leading-[0.96]"
@@ -198,23 +204,25 @@ export function MainMenu({
             textShadow: '0 2px 0 rgba(0,0,0,0.95), 0 10px 44px rgba(0, 0, 0, 0.9)',
           }}
         >
-          Пепел
-          <br />
-          Инферно
+          {book.labels.menuTitleLines.map((line, i) => (
+            <span key={i} className="block">
+              {line}
+            </span>
+          ))}
         </h1>
 
-        <p className="mt-5 max-w-[410px] font-serif text-[15px] italic leading-relaxed text-[#b2a898]">
-          Здесь сначала теряют имя, долги и привычку жалеть себя. Всё остальное остаётся внутри тумана.
+        <p className="mt-5 max-w-[420px] font-serif text-[15px] italic leading-relaxed text-[#b2a898]">
+          {book.labels.menuSubtitle}
         </p>
 
-        {/* Резной разделитель с вензелями и руной */}
-        <OrnamentalDivider rune="ᛟ" align="left" className="my-5 max-w-[360px]" />
+        {/* Резной разделитель с вензелями и знаком */}
+        <OrnamentalDivider rune={book.labels.spreadRune} tone={tone} align="left" className="my-5 max-w-[360px]" />
 
         <nav className="flex flex-col gap-2" aria-label="Главное меню">
           {latestSave && (
             <MenuButton
               label="Продолжить"
-              rune="ᛉ"
+              rune={m0}
               hint={`${latestSave.chapterTitle} · ${formatSaveDate(latestSave.timestamp)}`}
               primary
               icon={<BookOpen className="h-4 w-4" />}
@@ -224,8 +232,8 @@ export function MainMenu({
 
           <MenuButton
             label={latestSave ? 'Новая книга' : 'Начать чтение'}
-            rune="ᚲ"
-            hint="Глава I · Пробуждение в пепле"
+            rune={m1}
+            hint={book.labels.newGameHint}
             primary={!latestSave}
             icon={<Feather className="h-4 w-4" />}
             onClick={onNewGame}
@@ -233,15 +241,15 @@ export function MainMenu({
 
           <MenuButton
             label="Выбор главы"
-            rune="ᛇ"
-            hint="Главы I–VI · Переход к любому акту"
+            rune={m2}
+            hint={book.labels.chaptersHint}
             icon={<Compass className="h-4 w-4" />}
             onClick={onOpenChapters}
           />
 
           <MenuButton
             label="Сохранения"
-            rune="ᛃ"
+            rune={m3}
             hint="Автосохранение и 3 слота"
             icon={<Bookmark className="h-4 w-4" />}
             onClick={onOpenSaves}
@@ -249,15 +257,15 @@ export function MainMenu({
 
           <MenuButton
             label="Кодекс"
-            rune="ᛞ"
-            hint="Устройство мира, руны и силы"
+            rune={m4}
+            hint={book.labels.codexHint}
             icon={<BookOpen className="h-4 w-4" />}
             onClick={onOpenCodex}
           />
 
           <MenuButton
             label="Настройки"
-            rune="ᚦ"
+            rune={m5}
             hint="Шрифт, контраст, звук и атмосфера"
             icon={<Settings className="h-4 w-4" />}
             onClick={onOpenSettings}
@@ -276,7 +284,7 @@ export function MainMenu({
           <span className="hidden text-[#4c4740] sm:inline">◆</span>
           <span className="hidden sm:inline">Esc — меню</span>
         </div>
-        <span className="uppercase tracking-[0.22em] text-[#7b7164]">ᛉ Story Vault</span>
+        <span className="uppercase tracking-[0.22em] text-[#7b7164]">{m0} Story Vault</span>
       </div>
     </div>
   );

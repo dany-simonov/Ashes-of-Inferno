@@ -1,5 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import compiledStoryJson from './story/compiled.json';
+import {
+  ASHES_BOOK,
+  OCTAVE_BOOK,
+  PLAYABLE_BOOKS,
+  type BookConfig,
+} from './data/books/registry';
 import type {
   AssetManifest,
   GameSettings,
@@ -41,6 +46,8 @@ const FALLBACK_MANIFEST: AssetManifest = {
     library_theme: './assets/music/library_theme_v2.mp3',
     ash_theme: './assets/music/ash_theme.mp3',
     kriptos_theme: './assets/music/kriptos_theme.mp3',
+    octave_organ: './assets/music/octave_organ.mp3',
+    octave_chant: './assets/music/octave_chant.mp3',
   },
 };
 
@@ -51,7 +58,11 @@ export function App() {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [inspectBg, setInspectBg] = useState(false);
   const [mode, setMode] = useState<ScreenMode>('library');
-  const [saves, setSaves] = useState<Record<string, SaveSlot>>(() => loadAllSaves());
+  const [activeBookId, setActiveBookId] = useState<string>(ASHES_BOOK.id);
+  const [bookLoading, setBookLoading] = useState(false);
+  const [saves, setSaves] = useState<Record<string, SaveSlot>>(() =>
+    loadAllSaves(ASHES_BOOK.saveNamespace)
+  );
   const [scene, setScene] = useState<StorySceneState | null>(null);
   const [sceneNonce, setSceneNonce] = useState(0);
 
@@ -62,10 +73,25 @@ export function App() {
   const [codexOpen, setCodexOpen] = useState(false);
   const [stateOpen, setStateOpen] = useState(false);
 
+  const activeBook: BookConfig = PLAYABLE_BOOKS[activeBookId] ?? ASHES_BOOK;
   const engineRef = useRef<InkEngine | null>(null);
-  if (!engineRef.current) {
-    engineRef.current = new InkEngine(compiledStoryJson as Record<string, unknown>);
-  }
+  const storyCacheRef = useRef<Record<string, Record<string, unknown>>>({});
+
+  const ensureBookStory = useCallback(async (book: BookConfig) => {
+    if (!storyCacheRef.current[book.id]) {
+      storyCacheRef.current[book.id] = await book.loadCompiledStory();
+    }
+    return storyCacheRef.current[book.id];
+  }, []);
+
+  const hasSaveByBook = useMemo(
+    () => ({
+      [ASHES_BOOK.id]: Boolean(getLatestSave(loadAllSaves(ASHES_BOOK.saveNamespace))),
+      [OCTAVE_BOOK.id]: Boolean(getLatestSave(loadAllSaves(OCTAVE_BOOK.saveNamespace))),
+    }),
+    // Re-evaluate when returning to library or changing saves
+    [saves, mode]
+  );
 
   useEffect(() => {
     fetch('./assets/manifest.json')
@@ -102,21 +128,23 @@ export function App() {
 
   const activeMusicSrc = useMemo(() => {
     if (mode === 'library') return manifest.music.library_theme ?? manifest.music.ash_theme;
-    if (mode === 'menu') return manifest.music.ash_theme;
-    const key = scene?.musicKey ?? 'ash_theme';
-    return manifest.music[key] ?? manifest.music.ash_theme;
-  }, [mode, scene?.musicKey, manifest.music]);
+    if (mode === 'menu') {
+      return manifest.music[activeBook.menuMusicKey] ?? manifest.music.ash_theme;
+    }
+    const key = scene?.musicKey ?? activeBook.menuMusicKey;
+    return manifest.music[key] ?? manifest.music[activeBook.menuMusicKey] ?? manifest.music.ash_theme;
+  }, [mode, scene?.musicKey, manifest.music, activeBook.menuMusicKey]);
 
   const activeBgSrc = useMemo(() => {
     if (mode === 'library') {
       return manifest.places.library_hero ?? manifest.places.menu_hero ?? manifest.places.ruins_mist;
     }
     if (mode === 'menu') {
-      return manifest.places.menu_hero ?? manifest.places.ruins_mist;
+      return manifest.places[activeBook.menuHeroKey] ?? manifest.places.menu_hero ?? manifest.places.ruins_mist;
     }
-    const key = scene?.bgKey ?? 'ruins_mist';
-    return manifest.places[key] ?? manifest.places.ruins_mist;
-  }, [mode, scene?.bgKey, manifest.places]);
+    const key = scene?.bgKey ?? activeBook.fallbackBgKey;
+    return manifest.places[key] ?? manifest.places[activeBook.fallbackBgKey] ?? manifest.places.ruins_mist;
+  }, [mode, scene?.bgKey, manifest.places, activeBook.menuHeroKey, activeBook.fallbackBgKey]);
 
   useEffect(() => {
     if (activeMusicSrc) {
@@ -124,87 +152,147 @@ export function App() {
     }
   }, [activeMusicSrc]);
 
-  const writeAutoSave = useCallback((nextScene: StorySceneState) => {
-    const engine = engineRef.current;
-    if (!engine) return;
-    const snippet = (nextScene.paragraphs[0] ?? '').slice(0, 140);
-    const updated = persistSave({
-      id: AUTO_SAVE_ID,
-      label: 'Автосохранение',
-      isAuto: true,
-      timestamp: Date.now(),
-      chapterTitle: nextScene.chapterTitle,
-      locationName: nextScene.locationName,
-      levelNum: nextScene.levelNum,
-      snippet,
-      bgKey: nextScene.bgKey,
-      inkState: engine.getStateJson(),
-      sceneSnapshot: nextScene,
-    });
-    setSaves(updated);
-  }, []);
+  const writeAutoSave = useCallback(
+    (nextScene: StorySceneState) => {
+      const engine = engineRef.current;
+      if (!engine) return;
+      const snippet = (nextScene.paragraphs[0] ?? '').slice(0, 140);
+      const updated = persistSave(
+        {
+          id: AUTO_SAVE_ID,
+          label: 'Автосохранение',
+          isAuto: true,
+          timestamp: Date.now(),
+          chapterTitle: nextScene.chapterTitle,
+          locationName: nextScene.locationName,
+          levelNum: nextScene.levelNum,
+          snippet,
+          bgKey: nextScene.bgKey,
+          inkState: engine.getStateJson(),
+          sceneSnapshot: nextScene,
+        },
+        activeBook.saveNamespace
+      );
+      setSaves(updated);
+    },
+    [activeBook.saveNamespace]
+  );
 
   useEffect(() => {
     if (mode !== 'playing') setInspectBg(false);
   }, [mode]);
 
-  const handleNewGame = useCallback(() => {
-    const engine = engineRef.current;
-    if (!engine) return;
-    audioEngine.unlock();
-    engine.reset(compiledStoryJson as Record<string, unknown>);
-    const firstScene = engine.advance();
-    setScene(firstScene);
-    setSceneNonce((n) => n + 1);
-    setMode('playing');
-    writeAutoSave(firstScene);
-  }, [writeAutoSave]);
-
-  const handleJumpChapter = useCallback(
-    (chapter: ChapterDefinition) => {
-      const engine = engineRef.current;
-      if (!engine) return;
-      audioEngine.unlock();
-      engine.reset(compiledStoryJson as Record<string, unknown>);
-      const nextScene = engine.jumpToKnot(chapter.knot, chapter.preset);
-      setScene(nextScene);
-      setSceneNonce((n) => n + 1);
+  const handleOpenBook = useCallback(
+    async (bookId: string) => {
+      const book = PLAYABLE_BOOKS[bookId];
+      if (!book) return;
+      setLibrarySettingsOpen(false);
+      setSettingsOpen(false);
+      setSavesOpen(false);
       setChaptersOpen(false);
-      setMode('playing');
-      writeAutoSave(nextScene);
+      setCodexOpen(false);
+      setStateOpen(false);
+      setActiveBookId(book.id);
+      setSaves(loadAllSaves(book.saveNamespace));
+      setScene(null);
+      setBookLoading(true);
+      setMode('menu');
+      try {
+        const compiled = await ensureBookStory(book);
+        if (!engineRef.current) {
+          engineRef.current = new InkEngine(compiled, book.engineSchema);
+        } else {
+          engineRef.current.reset(compiled, book.engineSchema);
+        }
+      } finally {
+        setBookLoading(false);
+      }
     },
-    [writeAutoSave]
+    [ensureBookStory]
   );
 
-  const handleLoadSlot = useCallback((slot: SaveSlot) => {
-    const engine = engineRef.current;
-    if (!engine) return;
+  const handleNewGame = useCallback(async () => {
     audioEngine.unlock();
+    setBookLoading(true);
     try {
-      engine.reset(compiledStoryJson as Record<string, unknown>);
-      engine.loadStateJson(slot.inkState, {
-        bgKey: slot.bgKey,
-        musicKey: slot.sceneSnapshot?.musicKey,
-      });
-      const restored = slot.sceneSnapshot
-        ? { ...slot.sceneSnapshot, bgKey: slot.bgKey, toast: undefined }
-        : { ...engine.advance(), bgKey: slot.bgKey };
-      engine.syncMedia(restored.bgKey, restored.musicKey);
-      setScene(restored);
+      const compiled = await ensureBookStory(activeBook);
+      if (!engineRef.current) {
+        engineRef.current = new InkEngine(compiled, activeBook.engineSchema);
+      } else {
+        engineRef.current.reset(compiled, activeBook.engineSchema);
+      }
+      const firstScene = engineRef.current.advance();
+      setScene(firstScene);
       setSceneNonce((n) => n + 1);
-      setSavesOpen(false);
       setMode('playing');
-    } catch {
-      handleNewGame();
+      writeAutoSave(firstScene);
+    } finally {
+      setBookLoading(false);
     }
-  }, [handleNewGame]);
+  }, [activeBook, ensureBookStory, writeAutoSave]);
+
+  const handleJumpChapter = useCallback(
+    async (chapter: ChapterDefinition) => {
+      audioEngine.unlock();
+      setBookLoading(true);
+      try {
+        const compiled = await ensureBookStory(activeBook);
+        if (!engineRef.current) {
+          engineRef.current = new InkEngine(compiled, activeBook.engineSchema);
+        } else {
+          engineRef.current.reset(compiled, activeBook.engineSchema);
+        }
+        const nextScene = engineRef.current.jumpToKnot(chapter.knot, chapter.preset);
+        setScene(nextScene);
+        setSceneNonce((n) => n + 1);
+        setChaptersOpen(false);
+        setMode('playing');
+        writeAutoSave(nextScene);
+      } finally {
+        setBookLoading(false);
+      }
+    },
+    [activeBook, ensureBookStory, writeAutoSave]
+  );
+
+  const handleLoadSlot = useCallback(
+    async (slot: SaveSlot) => {
+      audioEngine.unlock();
+      setBookLoading(true);
+      try {
+        const compiled = await ensureBookStory(activeBook);
+        if (!engineRef.current) {
+          engineRef.current = new InkEngine(compiled, activeBook.engineSchema);
+        } else {
+          engineRef.current.reset(compiled, activeBook.engineSchema);
+        }
+        engineRef.current.loadStateJson(slot.inkState, {
+          bgKey: slot.bgKey,
+          musicKey: slot.sceneSnapshot?.musicKey,
+        });
+        const restored = slot.sceneSnapshot
+          ? { ...slot.sceneSnapshot, bgKey: slot.bgKey, toast: undefined }
+          : { ...engineRef.current.advance(), bgKey: slot.bgKey };
+        engineRef.current.syncMedia(restored.bgKey, restored.musicKey);
+        setScene(restored);
+        setSceneNonce((n) => n + 1);
+        setSavesOpen(false);
+        setMode('playing');
+      } catch {
+        await handleNewGame();
+      } finally {
+        setBookLoading(false);
+      }
+    },
+    [activeBook, ensureBookStory, handleNewGame]
+  );
 
   const handleContinue = useCallback(() => {
     const latest = getLatestSave(saves);
     if (latest) {
-      handleLoadSlot(latest);
+      void handleLoadSlot(latest);
     } else {
-      handleNewGame();
+      void handleNewGame();
     }
   }, [saves, handleLoadSlot, handleNewGame]);
 
@@ -233,31 +321,37 @@ export function App() {
       const engine = engineRef.current;
       if (!engine || !scene) return;
       const snippet = (scene.paragraphs[0] ?? '').slice(0, 140);
-      const updated = persistSave({
-        id: slotId,
-        label,
-        timestamp: Date.now(),
-        chapterTitle: scene.chapterTitle,
-        locationName: scene.locationName,
-        levelNum: scene.levelNum,
-        snippet,
-        bgKey: scene.bgKey,
-        inkState: engine.getStateJson(),
-        sceneSnapshot: scene,
-      });
+      const updated = persistSave(
+        {
+          id: slotId,
+          label,
+          timestamp: Date.now(),
+          chapterTitle: scene.chapterTitle,
+          locationName: scene.locationName,
+          levelNum: scene.levelNum,
+          snippet,
+          bgKey: scene.bgKey,
+          inkState: engine.getStateJson(),
+          sceneSnapshot: scene,
+        },
+        activeBook.saveNamespace
+      );
       setSaves(updated);
     },
-    [scene]
+    [scene, activeBook.saveNamespace]
   );
 
-  const handleDeleteSlot = useCallback((slotId: string) => {
-    setSaves(deleteSave(slotId));
-  }, []);
+  const handleDeleteSlot = useCallback(
+    (slotId: string) => {
+      setSaves(deleteSave(slotId, activeBook.saveNamespace));
+    },
+    [activeBook.saveNamespace]
+  );
 
   const handleClearSaves = useCallback(() => {
-    clearAllSaves();
+    clearAllSaves(activeBook.saveNamespace);
     setSaves({});
-  }, []);
+  }, [activeBook.saveNamespace]);
 
   // Горячие клавиши под ноутбук
   useEffect(() => {
@@ -401,7 +495,7 @@ export function App() {
 
   return (
     <div
-      className={`relative h-full w-full overflow-hidden bg-[#07080a] ${mode === 'library' ? 'vault-theme' : 'inferno-theme'}`}
+      className={`relative h-full w-full overflow-hidden bg-[#07080a] ${mode === 'library' ? 'vault-theme' : activeBook.themeClass}`}
       onPointerDown={() => audioEngine.unlock()}
     >
       <BackgroundStage
@@ -415,15 +509,21 @@ export function App() {
       <AshParticles
         enabled={settings.particlesEnabled && !(mode === 'playing' && inspectBg)}
         density={mode === 'playing' ? 'low' : 'normal'}
-        variant={mode === 'library' ? 'dust' : 'ash'}
+        variant={mode === 'library' ? 'dust' : activeBook.particleVariant}
       />
       <div className="grain-overlay" aria-hidden="true" />
+
+      {bookLoading && (
+        <div className="pointer-events-none fixed bottom-6 right-8 z-40 text-[11px] tracking-[0.2em] text-[#c9b27a] uppercase">
+          Открываем книгу…
+        </div>
+      )}
 
       {mode === 'library' ? (
         <LibraryScreen
           manifest={manifest}
           settings={settings}
-          hasAshesSave={Boolean(latestSave)}
+          savedBookIds={hasSaveByBook}
           muted={muted}
           isFullscreen={isFullscreen}
           settingsOpen={librarySettingsOpen}
@@ -433,21 +533,21 @@ export function App() {
           onToggleMute={() => setMuted((m) => !m)}
           onToggleFullscreen={() => void handleToggleFullscreen()}
           onSelectBook={(book) => {
-            if (book.id === 'ashes-of-inferno') {
-              setLibrarySettingsOpen(false);
-              setMode('menu');
+            if (PLAYABLE_BOOKS[book.id]) {
+              void handleOpenBook(book.id);
             }
           }}
         />
       ) : mode === 'menu' ? (
         <MainMenu
+          book={activeBook}
           latestSave={latestSave}
           muted={muted}
           isFullscreen={isFullscreen}
           onToggleMute={() => setMuted((m) => !m)}
           onToggleFullscreen={() => void handleToggleFullscreen()}
           onBackToLibrary={() => setMode('library')}
-          onNewGame={handleNewGame}
+          onNewGame={() => void handleNewGame()}
           onContinue={handleContinue}
           onOpenChapters={() => setChaptersOpen(true)}
           onOpenSaves={() => setSavesOpen(true)}
@@ -457,6 +557,7 @@ export function App() {
       ) : (
         scene && (
           <ReaderView
+            book={activeBook}
             scene={scene}
             manifest={manifest}
             settings={settings}
@@ -479,6 +580,7 @@ export function App() {
 
       <SettingsModal
         open={settingsOpen}
+        book={activeBook}
         settings={settings}
         onChange={setSettings}
         onClearSaves={handleClearSaves}
@@ -491,26 +593,29 @@ export function App() {
         saves={saves}
         manifest={manifest}
         onSaveToSlot={handleSaveToSlot}
-        onLoadSlot={handleLoadSlot}
+        onLoadSlot={(slot) => void handleLoadSlot(slot)}
         onDeleteSlot={handleDeleteSlot}
         onClose={() => setSavesOpen(false)}
       />
 
       <ChaptersModal
         open={chaptersOpen}
+        book={activeBook}
         manifest={manifest}
-        onSelectChapter={handleJumpChapter}
+        onSelectChapter={(ch) => void handleJumpChapter(ch)}
         onClose={() => setChaptersOpen(false)}
       />
 
       <CodexDrawer
         open={codexOpen}
+        book={activeBook}
         unlockedIds={unlockedCodex}
         onClose={() => setCodexOpen(false)}
       />
 
       <StateDrawer
         open={stateOpen}
+        book={activeBook}
         scene={scene}
         onClose={() => setStateOpen(false)}
       />
