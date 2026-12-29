@@ -1,32 +1,41 @@
 import { useState } from 'react';
 import { BookOpen, Lock, X } from 'lucide-react';
-import { CODEX_ENTRIES } from '../data/lore';
+import { ASHES_BOOK, type BookConfig } from '../data/books/registry';
 import type { CodexEntry } from '../types/game';
 import { audioEngine } from '../engine/audioEngine';
 import { OrnamentalDivider } from './Ornaments';
 
 interface CodexDrawerProps {
   open: boolean;
+  book?: BookConfig;
   unlockedIds: string[];
   onClose: () => void;
 }
 
-const CATEGORIES: { id: 'all' | CodexEntry['category']; label: string }[] = [
-  { id: 'all', label: 'Всё' },
-  { id: 'world', label: 'Мир' },
-  { id: 'faction', label: 'Силы' },
-  { id: 'place', label: 'Места' },
-  { id: 'rune', label: 'Руны' },
-];
-
-export function CodexDrawer({ open, unlockedIds, onClose }: CodexDrawerProps) {
+export function CodexDrawer({
+  open,
+  book = ASHES_BOOK,
+  unlockedIds,
+  onClose,
+}: CodexDrawerProps) {
   const [cat, setCat] = useState<'all' | CodexEntry['category']>('all');
 
   if (!open) return null;
 
+  const entries = book.lore.codex;
+  const tone = book.theme === 'octave' ? 'brass' : 'ember';
+  const accentText = book.theme === 'octave' ? 'text-[#c9b27a]' : 'text-[#c47a44]';
+  const categories: { id: 'all' | CodexEntry['category']; label: string }[] = [
+    { id: 'all', label: book.labels.categoryLabels.all },
+    { id: 'world', label: book.labels.categoryLabels.world },
+    { id: 'faction', label: book.labels.categoryLabels.faction },
+    { id: 'place', label: book.labels.categoryLabels.place },
+    { id: 'rune', label: book.labels.categoryLabels.rune },
+  ];
+
   const unlockedSet = new Set(unlockedIds);
-  const filtered = CODEX_ENTRIES.filter((entry) => cat === 'all' || entry.category === cat);
-  const unlockedCount = CODEX_ENTRIES.filter((e) => unlockedSet.has(e.id)).length;
+  const filtered = entries.filter((entry) => cat === 'all' || entry.category === cat);
+  const unlockedCount = entries.filter((e) => unlockedSet.has(e.id)).length;
 
   return (
     <div
@@ -40,13 +49,13 @@ export function CodexDrawer({ open, unlockedIds, onClose }: CodexDrawerProps) {
         <div className="flex items-center justify-between border-b border-white/8 px-6 py-5">
           <div>
             <div className="flex items-center gap-2.5">
-              <BookOpen className="h-4 w-4 text-[#c47a44]" />
+              <BookOpen className={`h-4 w-4 ${accentText}`} />
               <h2 className="font-display text-2xl tracking-[0.08em] text-[#f0e9dc] uppercase">
                 Кодекс
               </h2>
             </div>
             <p className="mt-0.5 text-[11px] tracking-[0.14em] text-[#80796e] uppercase">
-              Открыто записей: {unlockedCount} / {CODEX_ENTRIES.length}
+              Открыто записей: {unlockedCount} / {entries.length}
             </p>
           </div>
           <button
@@ -63,7 +72,7 @@ export function CodexDrawer({ open, unlockedIds, onClose }: CodexDrawerProps) {
         </div>
 
         <div className="flex flex-wrap gap-1.5 border-b border-white/8 px-6 py-3">
-          {CATEGORIES.map((c) => (
+          {categories.map((c) => (
             <button
               key={c.id}
               type="button"
@@ -83,7 +92,7 @@ export function CodexDrawer({ open, unlockedIds, onClose }: CodexDrawerProps) {
           ))}
         </div>
 
-        <OrnamentalDivider rune="ᛞ" className="px-6 pt-3" />
+        <OrnamentalDivider rune={book.labels.dividerRunes.codex} tone={tone} className="px-6 pt-3" />
 
         <div className="custom-scroll flex-1 space-y-4 overflow-y-auto px-6 py-5">
           {filtered.map((entry) => {
@@ -103,17 +112,15 @@ export function CodexDrawer({ open, unlockedIds, onClose }: CodexDrawerProps) {
                     <h3 className="font-display text-xl tracking-[0.04em] text-[#eee7da]">
                       {isUnlocked ? entry.title : 'Неизвестная запись'}
                     </h3>
-                    <div className="text-[10px] tracking-[0.18em] text-[#c47a44]/85 uppercase">
-                      {isUnlocked ? entry.subtitle : 'Откроется в пути'}
+                    <div className={`text-[10px] tracking-[0.18em] ${accentText}/85 uppercase`}>
+                      {isUnlocked ? entry.subtitle : book.labels.codexSubtitle}
                     </div>
                   </div>
                   {!isUnlocked && <Lock className="mt-1 h-3.5 w-3.5 shrink-0 text-[#5d574f]" />}
                 </div>
 
                 <p className="mt-3 font-serif text-[14px] leading-relaxed text-[#bdb5a7]">
-                  {isUnlocked
-                    ? entry.body
-                    : 'Страница стёрта пеплом. Эта заметка проявится после встречи или выбора в глубине уровней.'}
+                  {isUnlocked ? entry.body : book.labels.codexLockedText}
                 </p>
               </article>
             );

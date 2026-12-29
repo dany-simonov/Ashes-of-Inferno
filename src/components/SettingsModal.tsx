@@ -7,12 +7,14 @@ import type {
   WidthSetting,
 } from '../types/game';
 import { DEFAULT_SETTINGS } from '../engine/settingsStore';
+import { ASHES_BOOK, type BookConfig } from '../data/books/registry';
 import { APP_VERSION } from '../data/version';
 import { audioEngine } from '../engine/audioEngine';
 import { CornerFlourishes, StoneButtonCorners } from './Ornaments';
 
 interface SettingsModalProps {
   open: boolean;
+  book?: BookConfig;
   settings: GameSettings;
   onChange: (next: GameSettings) => void;
   onClearSaves: () => void;
@@ -23,6 +25,7 @@ type SettingsTab = 'reading' | 'audio' | 'atmosphere';
 
 export function SettingsModal({
   open,
+  book = ASHES_BOOK,
   settings,
   onChange,
   onClearSaves,
@@ -32,6 +35,8 @@ export function SettingsModal({
   const [confirmReset, setConfirmReset] = useState(false);
 
   if (!open) return null;
+  const tone = book.theme === 'octave' ? 'brass' : 'ember';
+  const accentText = book.theme === 'octave' ? 'text-[#c9b27a]' : 'text-[#c47a44]';
 
   const update = <K extends keyof GameSettings>(key: K, value: GameSettings[K]) => {
     onChange({ ...settings, [key]: value });
@@ -46,11 +51,11 @@ export function SettingsModal({
         className="stone-panel-solid relative flex max-h-[88vh] w-full max-w-[720px] flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <CornerFlourishes size="md" />
+        <CornerFlourishes size="md" tone={tone} />
         {/* Заголовок */}
         <div className="flex items-center justify-between border-b border-white/10 px-9 py-5">
           <div className="flex items-center gap-3">
-            <Sliders className="h-4 w-4 text-[#c47a44]" />
+            <Sliders className={`h-4 w-4 ${accentText}`} />
             <h2 className="font-display text-2xl tracking-[0.08em] text-[#f0e9dc] uppercase">
               Настройки
             </h2>
@@ -106,7 +111,7 @@ export function SettingsModal({
               <div className="stone-inset p-5">
                 <div className="mb-2 flex items-center justify-between text-[10px] tracking-[0.22em] text-[#837b6e] uppercase">
                   <span>Предпросмотр страницы</span>
-                  <span className="text-[#c47a44]/75 rune-carved">ᛉ ᛟ</span>
+                  <span className={`${accentText}/75`}>{book.labels.dividerRunes.state} {book.labels.dividerRunes.narrative}</span>
                 </div>
                 <p
                   className="transition-all duration-150"
@@ -122,7 +127,7 @@ export function SettingsModal({
                           : '#e7e0d3',
                   }}
                 >
-                  Ногами вперёд сюда не приходят, путник. Здесь сначала теряют всё, что тяжело тащить: имя, долги и привычку жалеть себя.
+                  {book.labels.settingsSampleText}
                 </p>
               </div>
 
@@ -312,8 +317,8 @@ export function SettingsModal({
                 [
                   {
                     key: 'particlesEnabled',
-                    title: 'Частицы пепла',
-                    desc: 'Медленно поднимающиеся искры и серая зола над иллюстрацией.',
+                    title: book.labels.particlesLabel,
+                    desc: book.labels.particlesDesc,
                   },
                   {
                     key: 'bgMotionEnabled',
@@ -371,7 +376,7 @@ export function SettingsModal({
                   <div>
                     <div className="text-[13px] text-[#d9d0c1]">Сбросить все сохранения</div>
                     <div className="mt-0.5 text-[11px] text-[#7e776c]">
-                      Удалит автосохранение и все три ручных слота из браузера.
+                      {book.labels.clearSavesDesc}
                     </div>
                   </div>
                   {!confirmReset ? (

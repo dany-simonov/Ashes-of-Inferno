@@ -1,11 +1,13 @@
 import { Compass, X } from 'lucide-react';
 import type { AssetManifest } from '../types/game';
-import { CHAPTER_DEFINITIONS, type ChapterDefinition } from '../data/chapters';
+import type { ChapterDefinition } from '../data/chapters';
+import { ASHES_BOOK, type BookConfig } from '../data/books/registry';
 import { audioEngine } from '../engine/audioEngine';
 import { CornerFlourishes, StoneButtonCorners } from './Ornaments';
 
 interface ChaptersModalProps {
   open: boolean;
+  book?: BookConfig;
   manifest: AssetManifest | null;
   onSelectChapter: (chapter: ChapterDefinition) => void;
   onClose: () => void;
@@ -13,11 +15,14 @@ interface ChaptersModalProps {
 
 export function ChaptersModal({
   open,
+  book = ASHES_BOOK,
   manifest,
   onSelectChapter,
   onClose,
 }: ChaptersModalProps) {
   if (!open) return null;
+  const tone = book.theme === 'octave' ? 'brass' : 'ember';
+  const accentText = book.theme === 'octave' ? 'text-[#c9b27a]' : 'text-[#c47a44]';
 
   return (
     <div
@@ -28,17 +33,19 @@ export function ChaptersModal({
         className="stone-panel-solid relative flex max-h-[88vh] w-full max-w-[860px] flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <CornerFlourishes size="md" />
+        <CornerFlourishes size="md" tone={tone} />
 
         <div className="flex items-center justify-between border-b border-white/10 px-9 py-5">
           <div className="flex items-center gap-3">
-            <Compass className="h-4 w-4 text-[#c47a44]" />
+            <Compass className={`h-4 w-4 ${accentText}`} />
             <div>
               <h2 className="font-display text-2xl tracking-[0.08em] text-[#f0e9dc] uppercase">
                 Выбор главы
               </h2>
               <p className="mt-0.5 text-[11px] tracking-[0.04em] text-[#8f877b]">
-                Прыжок к началу любой из шести глав с готовым состоянием прошлых решений
+                {book.chapters.length > 2
+                  ? 'Прыжок к началу любой из шести глав с готовым состоянием прошлых решений'
+                  : 'Доступные главы «Седьмой Октавы»'}
               </p>
             </div>
           </div>
@@ -57,10 +64,10 @@ export function ChaptersModal({
         </div>
 
         <div className="custom-scroll grid flex-1 grid-cols-1 gap-3.5 overflow-y-auto px-7 py-6 sm:grid-cols-2">
-          {CHAPTER_DEFINITIONS.map((ch) => {
+          {book.chapters.map((ch) => {
             const thumb =
               manifest?.places[ch.bgKey] ??
-              manifest?.places.ruins_mist ??
+              manifest?.places[book.fallbackBgKey] ??
               './assets/places/ruins_mist.jpg';
 
             return (

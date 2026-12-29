@@ -1,26 +1,29 @@
 import { Shield, X } from 'lucide-react';
-import {
-  BODY_STAGES,
-  FACTION_DEFINITIONS,
-  RUNE_DEFINITIONS,
-  getMindStage,
-} from '../data/lore';
+import { ASHES_BOOK, type BookConfig } from '../data/books/registry';
 import type { StorySceneState } from '../types/game';
 import { audioEngine } from '../engine/audioEngine';
 import { OrnamentalDivider } from './Ornaments';
 
 interface StateDrawerProps {
   open: boolean;
+  book?: BookConfig;
   scene: StorySceneState | null;
   onClose: () => void;
 }
 
-export function StateDrawer({ open, scene, onClose }: StateDrawerProps) {
+export function StateDrawer({ open, book = ASHES_BOOK, scene, onClose }: StateDrawerProps) {
   if (!open || !scene) return null;
 
-  const bodyInfo = BODY_STAGES[scene.body] ?? BODY_STAGES[4];
-  const mindInfo = getMindStage(scene.ashMind);
-  const activeRunes = RUNE_DEFINITIONS.filter((r) => scene.runes[r.id]).length;
+  const isOctave = book.theme === 'octave';
+  const tone = isOctave ? 'brass' : 'ember';
+  const accentText = isOctave ? 'text-[#c9b27a]' : 'text-[#c47a44]';
+  const bodyStages = book.lore.bodyStages;
+  const runeDefs = book.lore.runes;
+  const factionDefs = book.lore.factions;
+  const bodyInfo = bodyStages[scene.body] ?? bodyStages[isOctave ? 1 : 4];
+  const mindInfo = book.lore.getMindStage(scene.ashMind);
+  const activeRunes = runeDefs.filter((r) => scene.runes[r.id]).length;
+  const taint = scene.extraStats?.taint ?? 0;
 
   return (
     <div
@@ -34,13 +37,13 @@ export function StateDrawer({ open, scene, onClose }: StateDrawerProps) {
         <div className="flex items-center justify-between border-b border-white/8 px-6 py-5">
           <div>
             <div className="flex items-center gap-2.5">
-              <Shield className="h-4 w-4 text-[#c47a44]" />
+              <Shield className={`h-4 w-4 ${accentText}`} />
               <h2 className="font-display text-2xl tracking-[0.08em] text-[#f0e9dc] uppercase">
                 Состояние
               </h2>
             </div>
             <p className="mt-0.5 text-[11px] tracking-[0.14em] text-[#80796e] uppercase">
-              Уровень {scene.levelNum} · {scene.locationName}
+              {book.labels.levelPrefix} {scene.levelNum} · {scene.locationName}
             </p>
           </div>
           <button
@@ -57,16 +60,16 @@ export function StateDrawer({ open, scene, onClose }: StateDrawerProps) {
         </div>
 
         <div className="custom-scroll flex-1 space-y-7 overflow-y-auto px-6 py-6">
-          {/* Плоть и Пепел */}
+          {/* Основная пара показателей */}
           <section className="space-y-4">
             <h3 className="text-[11px] tracking-[0.22em] text-[#8b8477] uppercase">
-              Плоть и рассудок
+              {isOctave ? 'Чин и согласие' : 'Плоть и рассудок'}
             </h3>
 
             <div className="stone-inset p-4">
               <div className="flex items-baseline justify-between">
                 <span className="text-[13px] tracking-[0.06em] text-[#e7e0d3] uppercase">
-                  Плоть
+                  {book.labels.statPrimaryLabel}
                 </span>
                 <span className="text-[13px] font-medium" style={{ color: bodyInfo.color }}>
                   {bodyInfo.label}
@@ -92,7 +95,7 @@ export function StateDrawer({ open, scene, onClose }: StateDrawerProps) {
             <div className="stone-inset p-4">
               <div className="flex items-baseline justify-between">
                 <span className="text-[13px] tracking-[0.06em] text-[#e7e0d3] uppercase">
-                  Пепел (стойкость)
+                  {book.labels.statSecondaryLabel}
                 </span>
                 <span className="tabular-nums text-[13px] text-[#9cb0c0]">
                   {mindInfo.label} · {scene.ashMind}%
@@ -100,7 +103,11 @@ export function StateDrawer({ open, scene, onClose }: StateDrawerProps) {
               </div>
               <div className="mt-2.5 h-1.5 w-full bg-white/[0.08]">
                 <div
-                  className="h-full bg-gradient-to-r from-[#566b7c] to-[#a7bccd] transition-all duration-500"
+                  className={
+                    isOctave
+                      ? 'h-full bg-gradient-to-r from-[#7e8f9e] via-[#c9b27a] to-[#e6ecf2] transition-all duration-500'
+                      : 'h-full bg-gradient-to-r from-[#566b7c] to-[#a7bccd] transition-all duration-500'
+                  }
                   style={{ width: `${scene.ashMind}%` }}
                 />
               </div>
@@ -108,21 +115,39 @@ export function StateDrawer({ open, scene, onClose }: StateDrawerProps) {
                 {mindInfo.hint}
               </p>
             </div>
+
+            {isOctave && (
+              <div className="stone-inset p-4">
+                <div className="flex items-baseline justify-between">
+                  <span className="text-[13px] tracking-[0.06em] text-[#e7e0d3] uppercase">
+                    Скверна на руках
+                  </span>
+                  <span className="tabular-nums text-[13px] text-[#b49494]">
+                    {taint}
+                  </span>
+                </div>
+                <p className="mt-1.5 font-serif text-[12px] italic text-[#8e98a6]">
+                  {taint > 0
+                    ? 'След осквернённого знания. Открывает скрытые строки, но заметен на досмотре.'
+                    : 'Руки пока чисты — виден только обычный след железистых чернил.'}
+                </p>
+              </div>
+            )}
           </section>
 
-          {/* Клейма */}
+          {/* Печати / Клейма */}
           <section className="space-y-3">
             <div className="flex items-center justify-between">
               <h3 className="text-[11px] tracking-[0.22em] text-[#8b8477] uppercase">
-                Клейма на коже
+                {book.labels.marksTitle}
               </h3>
-              <span className="text-[11px] tabular-nums text-[#c47a44]">
-                {activeRunes} / {RUNE_DEFINITIONS.length}
+              <span className={`text-[11px] tabular-nums ${accentText}`}>
+                {activeRunes} / {runeDefs.length}
               </span>
             </div>
 
             <div className="space-y-2">
-              {RUNE_DEFINITIONS.map((rune) => {
+              {runeDefs.map((rune) => {
                 const active = Boolean(scene.runes[rune.id]);
                 return (
                   <div
@@ -138,7 +163,9 @@ export function StateDrawer({ open, scene, onClose }: StateDrawerProps) {
                       className={[
                         'flex h-10 w-10 shrink-0 items-center justify-center border text-xl',
                         active
-                          ? 'border-[#c47a44]/65 bg-[#1b1410] text-[#eaac76] rune-glow shadow-[inset_0_0_12px_rgba(196,122,68,0.22)]'
+                          ? isOctave
+                            ? 'border-[#c9b27a]/65 bg-[#151a22] text-[#e3d0a0]'
+                            : 'border-[#c47a44]/65 bg-[#1b1410] text-[#eaac76] rune-glow shadow-[inset_0_0_12px_rgba(196,122,68,0.22)]'
                           : 'border-white/10 text-[#575148] rune-carved',
                       ].join(' ')}
                     >
@@ -160,7 +187,7 @@ export function StateDrawer({ open, scene, onClose }: StateDrawerProps) {
                         </div>
                       ) : (
                         <p className="mt-1 text-[11px] text-[#666057]">
-                          Ещё не выжжена на теле.
+                          {book.labels.marksEmptyText}
                         </p>
                       )}
                     </div>
@@ -170,23 +197,24 @@ export function StateDrawer({ open, scene, onClose }: StateDrawerProps) {
             </div>
           </section>
 
-          {/* Нити сил */}
-          <OrnamentalDivider rune="ᛉ" />
+          {/* Нити сил / Обеты */}
+          <OrnamentalDivider rune={book.labels.dividerRunes.state} tone={tone} />
           <section className="space-y-3">
             <h3 className="text-[11px] tracking-[0.22em] text-[#8b8477] uppercase">
-              Нити сил
+              {book.labels.factionsSectionLabel}
             </h3>
             {(() => {
-              const revealed = FACTION_DEFINITIONS.filter(
+              const revealed = factionDefs.filter(
                 (fac) =>
                   (scene.factions[fac.id] ?? 0) !== 0 ||
-                  (fac.id === 'korvus' && scene.codexUnlocked.includes('faction_korvus')) ||
-                  (fac.id === 'kriptos' && scene.codexUnlocked.includes('place_kriptos'))
+                  (!isOctave &&
+                    ((fac.id === 'korvus' && scene.codexUnlocked.includes('faction_korvus')) ||
+                      (fac.id === 'kriptos' && scene.codexUnlocked.includes('place_kriptos'))))
               );
               if (revealed.length === 0) {
                 return (
                   <div className="stone-inset px-4 py-4 font-serif text-[12.5px] italic text-[#8a8275]">
-                    Нити ещё не сплетены. Пока за тобой никто не назвался — встречи и решения проявят чужие интересы.
+                    {book.labels.factionsEmptyText}
                   </div>
                 );
               }
