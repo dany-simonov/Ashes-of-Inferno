@@ -8,19 +8,32 @@ const rootDir = path.resolve(__dirname, '..');
 
 const chapterFiles = [
   'story/books/seventh-octave/chapters/ch01/01_night_summons.ink',
+  'story/books/seventh-octave/chapters/ch01/01b_morning_liturgy.ink',
   'story/books/seventh-octave/chapters/ch01/02_scriptorium.ink',
+  'story/books/seventh-octave/chapters/ch01/02b_old_archive_stacks.ink',
   'story/books/seventh-octave/chapters/ch01/03_wax_yard.ink',
   'story/books/seventh-octave/chapters/ch01/03b_confessional_and_deaf.ink',
   'story/books/seventh-octave/chapters/ch01/04_bell_tower.ink',
+  'story/books/seventh-octave/chapters/ch01/04b_ossuary_and_rumors.ink',
   'story/books/seventh-octave/chapters/ch01/05_tainted_crypt.ink',
+  'story/books/seventh-octave/chapters/ch01/05b_tainted_workshop.ink',
   'story/books/seventh-octave/chapters/ch01/06_reckoning_and_stair.ink',
+  'story/books/seventh-octave/chapters/ch01/06b_stair_memory.ink',
   'story/books/seventh-octave/chapters/ch02/01_ward_arrival.ink',
+  'story/books/seventh-octave/chapters/ch02/01b_ward_market_and_scales.ink',
   'story/books/seventh-octave/chapters/ch02/02_vow_bites.ink',
+  'story/books/seventh-octave/chapters/ch02/02b_pilgrims_inn.ink',
   'story/books/seventh-octave/chapters/ch02/03_deaf_undercroft.ink',
+  'story/books/seventh-octave/chapters/ch02/03b_sound_tubes_memory.ink',
+  'story/books/seventh-octave/chapters/ch02/03c_varnava_confession.ink',
   'story/books/seventh-octave/chapters/ch02/04_forgers_loft.ink',
+  'story/books/seventh-octave/chapters/ch02/04b_archive_clerk_trap.ink',
+  'story/books/seventh-octave/chapters/ch02/04c_forgers_ledger.ink',
   'story/books/seventh-octave/chapters/ch02/05_longin_hall.ink',
   'story/books/seventh-octave/chapters/ch02/05b_apocrypha_niche.ink',
+  'story/books/seventh-octave/chapters/ch02/05c_longin_armory.ink',
   'story/books/seventh-octave/chapters/ch02/06_tier2_gate_and_summary.ink',
+  'story/books/seventh-octave/chapters/ch02/06b_tier2_bell_vigil.ink',
 ];
 
 const manifest = JSON.parse(

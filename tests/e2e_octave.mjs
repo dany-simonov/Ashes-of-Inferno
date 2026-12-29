@@ -130,7 +130,7 @@ async function run() {
     await page.locator('button', { hasText: 'Настройки' }).click();
     await page.waitForTimeout(250);
     const settingsBody = await page.innerText('body');
-    assert.ok(settingsBody.includes('v2.1'), 'Settings must show unified version v2.1');
+    assert.ok(settingsBody.includes('v2.1.1'), 'Settings must show unified version v2.1.1');
     assert.ok(settingsBody.includes('Не во гнев сказано'), 'Octave settings sample must render');
     await page.keyboard.press('Escape');
     await page.waitForTimeout(200);
