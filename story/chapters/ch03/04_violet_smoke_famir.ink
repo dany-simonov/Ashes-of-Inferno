@@ -5,7 +5,7 @@
 === ch03_q4_enter ===
 ~ location_name = "Свод фиолетового дыма"
 # format: spread
-# bg: lower_crossing
+# bg: famir_vault
 # music: kriptos_theme
 # chapter: Фиолетовый дым
 # subtitle: Под цитаделью Маски
@@ -16,7 +16,7 @@
 
 === ch03_famir_meet ===
 # format: dialogue
-# bg: lower_crossing
+# bg: famir_vault
 # portrait: famir
 # speaker: Фамир
 # speaker_role: Маг фиолетового дыма
@@ -40,7 +40,7 @@
 
 === ch03_ariel_enters_vault ===
 # format: dialogue
-# bg: lower_crossing
+# bg: famir_vault
 # portrait: ariel
 # speaker: Ариэль
 # speaker_role: Спутница с двойным дном
@@ -69,7 +69,7 @@
 
 === ch03_famir_choice ===
 # format: choice
-# bg: lower_crossing
+# bg: famir_vault
 # portrait: famir
 # speaker: Фамир
 # speaker_role: Маг фиолетового дыма
@@ -146,7 +146,7 @@
 
 === ch03_famir_hide ===
 # format: narrative
-# bg: lower_crossing
+# bg: famir_vault
 
 Я шагнул прямо между Ариэль и колонной, вставая спиной к Фамиру.
 
@@ -162,7 +162,7 @@
 
 === ch03_famir_ember_wall ===
 # format: narrative
-# bg: lower_crossing
+# bg: famir_vault
 
 Я не стал трогать ни Ариэль, ни склянку. Развернулся прямо к лестнице, откуда уже летела чёрная пыль от чужих сапог, и с размаху ударил правой ладонью с Печатью Угля прямо в густой фиолетовый туман у порога.
 
@@ -180,7 +180,7 @@
 
 === ch03_famir_ariel ===
 # format: dialogue
-# bg: lower_crossing
+# bg: famir_vault
 # portrait: ariel
 # speaker: Ариэль
 # speaker_role: Спутница с двойным дном
@@ -203,7 +203,7 @@
 
 === ch03_famir_capture ===
 # format: narrative
-# bg: lower_crossing
+# bg: famir_vault
 
 Я выхватил один из воронёных ножей Корвуса и в два коротких шага оказался прямо за спиной Фамира, прижав плоскую грань стали к его сонной артерии прежде, чем он успел поднять посох.
 

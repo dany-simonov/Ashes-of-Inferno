@@ -5,7 +5,7 @@
 === ch04_kitchen_enter ===
 ~ location_name = "Задняя кухня «Ржавого Гвоздя»"
 # format: narrative
-# bg: tavern_int
+# bg: helda_kitchen
 
 Узкая чёрная створка открылась без скрипа — кто-то заранее смазал петли свежим салом. Мы с Ариэль шагнули прямо в тесную кухню, где пахло горелой крупой, старым луком и влажным железом. Огромный медный котёл стоял на холодных кирпичах, накрытый сырой мешковиной; на широкой доске возле окна лежали два недорезанных каравая, посыпанных крупной серой солью.
 
@@ -22,7 +22,7 @@
 
 === ch04_kitchen_helda ===
 # format: dialogue
-# bg: tavern_int
+# bg: helda_kitchen
 # portrait: helda
 # speaker: Хельда
 # speaker_role: Хозяйка «Ржавого Гвоздя»
@@ -41,7 +41,7 @@
 
 === ch04_kitchen_choice ===
 # format: choice
-# bg: tavern_int
+# bg: helda_kitchen
 # portrait: helda
 # speaker: Хельда
 # speaker_role: Хозяйка «Ржавого Гвоздя»
@@ -69,7 +69,7 @@
 
 === ch04_kitchen_sworn ===
 # format: dialogue
-# bg: tavern_int
+# bg: helda_kitchen
 # portrait: helda
 # speaker: Хельда
 # speaker_role: Хозяйка «Ржавого Гвоздя»
@@ -86,7 +86,7 @@
 
 === ch04_kitchen_lore ===
 # format: dialogue
-# bg: tavern_int
+# bg: helda_kitchen
 # portrait: helda
 # speaker: Хельда
 # speaker_role: Хозяйка «Ржавого Гвоздя»
@@ -107,7 +107,7 @@
 
 === ch04_kitchen_bread ===
 # format: narrative
-# bg: tavern_int
+# bg: helda_kitchen
 
 Я без лишних слов разломил сухой каравай с крупной серой солью на три куска: один протянул старшей девочке под лавкой, второй передал Ариэль, третий сжевал сам. Хлеб оказался жёстким, почти пресным, но тяжёлое тепло быстро разошлось по пустому желудку и уняло мелкую дрожь в пальцах.
 

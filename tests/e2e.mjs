@@ -88,18 +88,17 @@ async function run() {
       }
     });
 
-    // 1. Общая полка Story Vault -> Настройки меню (версия v1.5) -> Главное меню «Пепла Инферно»
+    // 1. Общая полка Story Vault -> Настройки меню (версия v1.6) -> Главное меню «Пепла Инферно»
     await page.goto(url, { waitUntil: 'domcontentloaded' });
     await page.locator('h1', { hasText: 'Story' }).waitFor({ state: 'visible', timeout: 10000 });
     await page.waitForTimeout(450);
     assert.equal(await page.getByRole('button', { name: /Первый спуск/ }).isDisabled(), true);
     assert.equal(await page.getByRole('button', { name: /Новая книга/ }).isDisabled(), true);
-    await page.screenshot({ path: path.join(shotsDir, 'v15_01_library.png') });
+    await page.screenshot({ path: path.join(shotsDir, 'v16_01_library.png') });
     await page.getByRole('button', { name: /Настройки меню/ }).click();
     await page.waitForTimeout(220);
     await assertText(page, 'Пылинки в свете');
-    await assertText(page, 'v1.5');
-    await page.screenshot({ path: path.join(shotsDir, 'v15_02_library_settings.png') });
+    await assertText(page, 'v1.6');
     await page.keyboard.press('Escape');
     await page.waitForTimeout(180);
     await page.getByRole('button', { name: /Пепел Инферно/ }).click();
@@ -140,10 +139,16 @@ async function run() {
     console.log('PASS 2: Chapter 1 spread starts with 0 runes & hidden faction threads');
 
     // 3. Читаем до выбора у телеги -> берём предметы -> встречаем Корвуса
+    await page.getByRole('button', { name: /Скрыть текст/ }).click();
+    await page.waitForTimeout(550);
+    await assertText(page, 'Показать текст');
+    await page.screenshot({ path: path.join(shotsDir, 'v16_02_inspect_bg.png') });
+    await page.keyboard.press('h');
+    await page.waitForTimeout(450);
     await page.getByRole('button', { name: /Открыть глаза/ }).click();
-    await page.waitForTimeout(200);
+    await page.waitForTimeout(450);
     await assertText(page, 'Сначала вернулся вкус');
-    await page.screenshot({ path: path.join(shotsDir, 'ch01_02_wake.png') });
+    await page.screenshot({ path: path.join(shotsDir, 'v16_03_blurred_reading.png') });
 
     // Проверка защиты от двойного срабатывания Space
     const btn = page.getByRole('button', { name: /Дальше/ });

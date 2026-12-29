@@ -3,6 +3,8 @@ import {
   ArrowRight,
   Bookmark,
   BookOpen,
+  Eye,
+  EyeOff,
   Flame,
   Home,
   Maximize2,
@@ -34,6 +36,7 @@ interface ReaderViewProps {
   settings: GameSettings;
   muted: boolean;
   isFullscreen: boolean;
+  inspectBg: boolean;
   sceneNonce: number;
   onChoose: (index: number) => void;
   onReturnMenu: () => void;
@@ -43,6 +46,7 @@ interface ReaderViewProps {
   onOpenSettings: () => void;
   onToggleMute: () => void;
   onToggleFullscreen: () => void;
+  onToggleInspectBg: () => void;
 }
 
 export function ReaderView({
@@ -51,6 +55,7 @@ export function ReaderView({
   settings,
   muted,
   isFullscreen,
+  inspectBg,
   sceneNonce,
   onChoose,
   onReturnMenu,
@@ -60,6 +65,7 @@ export function ReaderView({
   onOpenSettings,
   onToggleMute,
   onToggleFullscreen,
+  onToggleInspectBg,
 }: ReaderViewProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -103,11 +109,21 @@ export function ReaderView({
 
   return (
     <div className={`relative z-20 flex h-full w-full flex-col ${contrastClass}`}>
-      <VerticalRuneRail side="left" />
-      <VerticalRuneRail side="right" />
+      <div
+        className={`transition-opacity duration-500 ${
+          inspectBg ? 'pointer-events-none opacity-0' : 'opacity-100'
+        }`}
+      >
+        <VerticalRuneRail side="left" />
+        <VerticalRuneRail side="right" />
+      </div>
 
       {/* Верхняя тихая панель чтения */}
-      <header className="flex h-14 shrink-0 items-center justify-between border-b border-white/[0.08] bg-[#0a0b0e]/78 px-5 backdrop-blur-md md:px-8">
+      <header
+        className={`flex h-14 shrink-0 items-center justify-between border-b border-white/[0.08] bg-[#0a0b0e]/78 px-5 backdrop-blur-md transition-all duration-500 md:px-8 ${
+          inspectBg ? 'pointer-events-none -translate-y-2 opacity-0' : 'opacity-100'
+        }`}
+      >
         <div className="flex min-w-0 items-center gap-4">
           <button
             type="button"
@@ -209,6 +225,19 @@ export function ReaderView({
             type="button"
             onClick={() => {
               audioEngine.playSfx('click');
+              onToggleInspectBg();
+            }}
+            className="stone-btn-ghost p-2 text-[#9b9386] hover:text-[#f2ebe0]"
+            title="Посмотреть фон без текста (H)"
+            aria-label="Скрыть текст"
+          >
+            <Eye className="h-3.5 w-3.5" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              audioEngine.playSfx('click');
               onToggleFullscreen();
             }}
             className="stone-btn-ghost p-2 text-[#9b9386] hover:text-[#f2ebe0]"
@@ -236,7 +265,7 @@ export function ReaderView({
       </header>
 
       {/* Всплывающее уведомление (новая руна / запись) */}
-      {scene.toast && (
+      {scene.toast && !inspectBg && (
         <div
           key={`toast-${sceneNonce}`}
           className="pointer-events-none fixed left-1/2 top-20 z-30 -translate-x-1/2 border border-[#c47a44]/55 bg-[#120f0c]/92 px-5 py-2.5 text-[12px] tracking-[0.14em] text-[#f0d9bc] uppercase shadow-[0_12px_40px_rgba(0,0,0,0.75)] backdrop-blur-md animate-fade-rise"
@@ -249,7 +278,9 @@ export function ReaderView({
       {/* Основное поле чтения — 5 форматов */}
       <main
         ref={scrollRef}
-        className="custom-scroll flex-1 overflow-y-auto px-6 py-10 md:px-10 md:py-12"
+        className={`custom-scroll flex-1 overflow-y-auto px-6 py-10 transition-opacity duration-500 md:px-10 md:py-12 ${
+          inspectBg ? 'pointer-events-none opacity-0' : 'opacity-100'
+        }`}
       >
         <div key={sceneNonce} className={`mx-auto w-full ${settings.textRevealEnabled ? 'animate-fade-rise' : ''}`}>
           {/* === ФОРМАТ 2: ИЛЛЮСТРИРОВАННЫЙ РАЗВОРОТ === */}
@@ -636,6 +667,32 @@ export function ReaderView({
           )}
         </div>
       </main>
+
+      {/* Ненавязчивый режим просмотра фона: клик по экрану или тихая кнопка возвращает текст */}
+      {inspectBg && (
+        <div
+          className="fixed inset-0 z-30 flex items-end justify-end p-5 md:p-7"
+          onClick={() => {
+            audioEngine.playSfx('click');
+            onToggleInspectBg();
+          }}
+        >
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              audioEngine.playSfx('click');
+              onToggleInspectBg();
+            }}
+            className="flex items-center gap-2 border border-white/20 bg-black/55 px-3.5 py-2 text-[11px] tracking-[0.14em] text-[#ede6da] uppercase backdrop-blur-md transition hover:border-[#d89658]/60 hover:bg-black/75"
+            title="Вернуть текст (H или Esc)"
+            aria-label="Показать текст"
+          >
+            <EyeOff className="h-3.5 w-3.5 text-[#dfa164]" />
+            <span>Показать текст · H</span>
+          </button>
+        </div>
+      )}
     </div>
   );
 }

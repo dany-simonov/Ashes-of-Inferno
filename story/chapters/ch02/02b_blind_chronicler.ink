@@ -24,7 +24,7 @@
 === ch02_chronicler_talk ===
 # format: dialogue
 # bg: lower_crossing
-# portrait: traveler
+# portrait: blind_chronicler
 # speaker: Слепой Счётчик
 # speaker_role: Хранитель нижних таблиц
 
@@ -47,7 +47,7 @@
 === ch02_chronicler_choice ===
 # format: choice
 # bg: lower_crossing
-# portrait: traveler
+# portrait: blind_chronicler
 # speaker: Слепой Счётчик
 # speaker_role: Хранитель нижних таблиц
 

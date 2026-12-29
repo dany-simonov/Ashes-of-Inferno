@@ -4,6 +4,8 @@ interface BackgroundStageProps {
   src: string;
   motionEnabled: boolean;
   blur?: boolean;
+  blurLevel?: 'none' | 'soft' | 'reading';
+  inspect?: boolean;
   dim?: number;
   variant?: 'menu' | 'reading' | 'spread';
 }
@@ -12,7 +14,9 @@ export function BackgroundStage({
   src,
   motionEnabled,
   blur = false,
-  dim = 0.55,
+  blurLevel,
+  inspect = false,
+  dim = 0.58,
   variant = 'reading',
 }: BackgroundStageProps) {
   const [activeSrc, setActiveSrc] = useState(src);
@@ -26,14 +30,35 @@ export function BackgroundStage({
     return () => window.clearTimeout(t);
   }, [src, activeSrc]);
 
+  const effectiveBlur = inspect
+    ? 'none'
+    : blurLevel ?? (blur ? 'reading' : variant === 'reading' ? 'reading' : variant === 'spread' ? 'soft' : 'none');
+
+  const blurClass =
+    effectiveBlur === 'reading'
+      ? 'scale-[1.04] blur-[3.2px]'
+      : effectiveBlur === 'soft'
+        ? 'scale-[1.02] blur-[1.2px]'
+        : '';
+
+  const toneClass = inspect
+    ? 'brightness-[0.96] saturate-[0.96] contrast-[1.03]'
+    : variant === 'menu'
+      ? 'brightness-[0.82] saturate-[0.82] contrast-[1.05]'
+      : variant === 'spread'
+        ? 'brightness-[0.66] saturate-[0.80] contrast-[1.06]'
+        : 'brightness-[0.52] saturate-[0.72] contrast-[1.06]';
+
   const imgClass = [
-    'absolute inset-0 h-full w-full object-cover object-center transition-all duration-1000',
+    'absolute inset-0 h-full w-full object-cover object-center transition-all duration-700',
     motionEnabled ? 'animate-ken-burns' : '',
-    blur ? 'scale-105 blur-[3px]' : '',
-    variant === 'menu' ? 'brightness-[0.88] saturate-[0.78] contrast-[1.06]' : 'brightness-[0.68] saturate-[0.65] contrast-[1.08]',
+    blurClass,
+    toneClass,
   ]
     .filter(Boolean)
     .join(' ');
+
+  const scrimAlpha = inspect ? 0.06 : variant === 'menu' ? 0 : dim;
 
   return (
     <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#07080a]" aria-hidden="true">
@@ -52,16 +77,22 @@ export function BackgroundStage({
         className={`${imgClass} animate-fade-slow opacity-100`}
       />
 
-      {/* Затемнение под читаемость */}
+      {/* Приглушение фона под комфортное чтение */}
       <div
-        className="absolute inset-0 transition-opacity duration-700"
+        className="absolute inset-0 transition-opacity duration-500"
         style={{
-          backgroundColor: variant === 'menu' ? 'transparent' : `rgba(7, 8, 10, ${dim})`,
+          backgroundColor: `rgba(6, 7, 10, ${scrimAlpha})`,
         }}
       />
 
-      {variant === 'menu' && <div className="menu-scrim absolute inset-0" />}
-      {variant !== 'menu' && <div className="vignette-overlay" />}
+      {variant === 'menu' && !inspect && <div className="menu-scrim absolute inset-0" />}
+      {variant !== 'menu' && (
+        <div
+          className={`vignette-overlay transition-opacity duration-500 ${
+            inspect ? 'opacity-20' : 'opacity-100'
+          }`}
+        />
+      )}
     </div>
   );
 }

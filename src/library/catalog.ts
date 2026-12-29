@@ -26,7 +26,7 @@ export const LIBRARY_BOOKS: BookDefinition[] = [
     readTime: '~2 ч',
     description:
       'Человек приходит в себя в сером пепле без имени и памяти. Вокруг — тишина, чужие следы и дорога, с которой не вернуться прежним.',
-    coverBgKey: 'menu_hero',
+    coverBgKey: 'cover_ashes',
     saveNamespace: 'ashes_of_inferno_saves_v04',
   },
   {

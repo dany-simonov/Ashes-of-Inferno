@@ -24,7 +24,7 @@
 
 === ch03_burning_street ===
 # format: narrative
-# bg: tavern_ext
+# bg: coal_yard
 
 Задний двор «Ржавого Гвоздя» выводил прямо к крутой узкой лестнице, засыпанной битой черепицей и мокрым зольным шлаком. Внизу ещё пытались удержать порядок: двое городских ополченцев в перекошенных шлемах перегородили проезд опрокинутой тележкой и кричали друг на друга, но при первом же свисте камня сверху оба отпрыгнули под навес.
 
@@ -38,7 +38,7 @@
 
 === ch03_darren_meet ===
 # format: dialogue
-# bg: tavern_ext
+# bg: coal_yard
 # portrait: pyro_elder
 # speaker: Даррен Угленосец
 # speaker_role: Старший Ордена Угля
@@ -74,7 +74,7 @@
 
 === ch03_coal_choice ===
 # format: choice
-# bg: tavern_ext
+# bg: coal_yard
 # portrait: pyro_elder
 # speaker: Даррен Угленосец
 # speaker_role: Старший Ордена Угля
@@ -122,7 +122,7 @@
 
 === ch03_coal_bless ===
 # format: narrative
-# bg: tavern_ext
+# bg: coal_yard
 
 Даррен усмехнулся в прокуренную бороду и подошёл вплотную. От него несло сухим берёзовым жаром, как от открытой заслонки русской печи.
 
@@ -138,7 +138,7 @@
 
 === ch03_coal_brand ===
 # format: narrative
-# bg: tavern_ext
+# bg: coal_yard
 
 — Если у тебя нет за собой чёрной молитвы — возьми горячий кусок из корзины и продержи три счёта, — ровно сказал Даррен. — Не выронишь — открою проход.
 
@@ -156,7 +156,7 @@
 
 === ch03_coal_token_talk ===
 # format: dialogue
-# bg: tavern_ext
+# bg: coal_yard
 # portrait: pyro_elder
 # speaker: Даррен Угленосец
 # speaker_role: Старший Ордена Угля

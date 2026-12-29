@@ -32,7 +32,7 @@
 === ch01_scout_find ===
 # format: dialogue
 # bg: rain_quarter
-# portrait: guardian
+# portrait: brann
 # speaker: Раненый разведчик
 # speaker_role: Незнакомец под балкой
 
@@ -55,7 +55,7 @@
 === ch01_scout_choice ===
 # format: choice
 # bg: rain_quarter
-# portrait: guardian
+# portrait: brann
 # speaker: Раненый разведчик
 # speaker_role: Незнакомец под балкой
 

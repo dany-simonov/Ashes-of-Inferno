@@ -1,6 +1,7 @@
 {
   "places": {
     "library_hero": "./assets/places/library_hero.jpg",
+    "cover_ashes": "./assets/places/cover_ashes.jpg",
     "cover_first_descent": "./assets/places/cover_first_descent.jpg",
     "cover_new_book": "./assets/places/cover_new_book.jpg",
     "menu_hero": "./assets/places/menu_hero.jpg",
@@ -21,7 +22,21 @@
     "truce_table": "./assets/places/truce_table.jpg",
     "river_crossing": "./assets/places/river_crossing.jpg",
     "hall_of_names": "./assets/places/hall_of_names.jpg",
-    "third_door": "./assets/places/third_door.jpg"
+    "third_door": "./assets/places/third_door.jpg",
+    "ending_ash_seal": "./assets/places/ending_ash_seal.jpg",
+    "ending_throne": "./assets/places/ending_throne.jpg",
+    "ending_ember": "./assets/places/ending_ember.jpg",
+    "ending_vulture": "./assets/places/ending_vulture.jpg",
+    "ending_true_name": "./assets/places/ending_true_name.jpg",
+    "helda_kitchen": "./assets/places/helda_kitchen.jpg",
+    "burning_shrine": "./assets/places/burning_shrine.jpg",
+    "chimney_shaft": "./assets/places/chimney_shaft.jpg",
+    "submerged_bell": "./assets/places/submerged_bell.jpg",
+    "nav_roots_bank": "./assets/places/nav_roots_bank.jpg",
+    "dead_lantern_pier": "./assets/places/dead_lantern_pier.jpg",
+    "coal_yard": "./assets/places/coal_yard.jpg",
+    "famir_vault": "./assets/places/famir_vault.jpg",
+    "bone_bridge": "./assets/places/bone_bridge.jpg"
   },
   "portraits": {
     "korvus": {
@@ -88,6 +103,31 @@
       "src": "./assets/portraits/pyro_elder.jpg",
       "name": "Даррен Угленосец",
       "role": "Старший Ордена Угля"
+    },
+    "brann": {
+      "src": "./assets/portraits/brann.jpg",
+      "name": "Бранн",
+      "role": "Раненый разведчик"
+    },
+    "mark_guard": {
+      "src": "./assets/portraits/mark_guard.jpg",
+      "name": "Марк",
+      "role": "Стражник заставы"
+    },
+    "blind_chronicler": {
+      "src": "./assets/portraits/blind_chronicler.jpg",
+      "name": "Слепой Счётчик",
+      "role": "Летописец Криптоса"
+    },
+    "nav_echo": {
+      "src": "./assets/portraits/nav_echo.jpg",
+      "name": "Тень у корней",
+      "role": "Отголосок Нави"
+    },
+    "courier": {
+      "src": "./assets/portraits/courier.jpg",
+      "name": "Брошенный возница",
+      "role": "Гонец Пустошей"
     }
   },
   "music": {

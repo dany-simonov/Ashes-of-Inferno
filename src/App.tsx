@@ -49,6 +49,7 @@ export function App() {
   const [settings, setSettings] = useState<GameSettings>(() => loadSettings());
   const [muted, setMuted] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [inspectBg, setInspectBg] = useState(false);
   const [mode, setMode] = useState<ScreenMode>('library');
   const [saves, setSaves] = useState<Record<string, SaveSlot>>(() => loadAllSaves());
   const [scene, setScene] = useState<StorySceneState | null>(null);
@@ -142,6 +143,10 @@ export function App() {
     });
     setSaves(updated);
   }, []);
+
+  useEffect(() => {
+    if (mode !== 'playing') setInspectBg(false);
+  }, [mode]);
 
   const handleNewGame = useCallback(() => {
     const engine = engineRef.current;
@@ -266,8 +271,27 @@ export function App() {
         return;
       }
 
+      if (e.key === 'h' || e.key === 'H' || e.key === 'р' || e.key === 'Р') {
+        const target = e.target as HTMLElement | null;
+        if (
+          mode === 'playing' &&
+          !librarySettingsOpen &&
+          !settingsOpen &&
+          !savesOpen &&
+          !chaptersOpen &&
+          !codexOpen &&
+          !stateOpen &&
+          !target?.closest('input, textarea, select')
+        ) {
+          e.preventDefault();
+          setInspectBg((v) => !v);
+        }
+        return;
+      }
+
       if (e.key === 'Escape') {
-        if (librarySettingsOpen) setLibrarySettingsOpen(false);
+        if (inspectBg) setInspectBg(false);
+        else if (librarySettingsOpen) setLibrarySettingsOpen(false);
         else if (settingsOpen) setSettingsOpen(false);
         else if (savesOpen) setSavesOpen(false);
         else if (chaptersOpen) setChaptersOpen(false);
@@ -279,6 +303,14 @@ export function App() {
       }
 
       if (librarySettingsOpen || settingsOpen || savesOpen || chaptersOpen || codexOpen || stateOpen || mode !== 'playing' || !scene) {
+        return;
+      }
+
+      if (inspectBg) {
+        if (e.code === 'Space' || e.key === 'Enter') {
+          e.preventDefault();
+          setInspectBg(false);
+        }
         return;
       }
 
@@ -328,6 +360,7 @@ export function App() {
   }, [
     mode,
     scene,
+    inspectBg,
     librarySettingsOpen,
     settingsOpen,
     savesOpen,
@@ -355,10 +388,16 @@ export function App() {
       : mode === 'menu'
         ? 0
         : scene?.format === 'spread'
-          ? 0.42
+          ? 0.44
           : scene?.format === 'camp'
-            ? 0.56
-            : 0.62;
+            ? 0.58
+            : 0.64;
+  const bgBlurLevel =
+    mode !== 'playing'
+      ? 'none'
+      : scene?.format === 'spread'
+        ? 'soft'
+        : 'reading';
 
   return (
     <div
@@ -369,10 +408,12 @@ export function App() {
         src={activeBgSrc}
         motionEnabled={settings.bgMotionEnabled}
         variant={bgVariant}
+        blurLevel={bgBlurLevel}
+        inspect={mode === 'playing' && inspectBg}
         dim={bgDim}
       />
       <AshParticles
-        enabled={settings.particlesEnabled}
+        enabled={settings.particlesEnabled && !(mode === 'playing' && inspectBg)}
         density={mode === 'playing' ? 'low' : 'normal'}
         variant={mode === 'library' ? 'dust' : 'ash'}
       />
@@ -421,6 +462,7 @@ export function App() {
             settings={settings}
             muted={muted}
             isFullscreen={isFullscreen}
+            inspectBg={inspectBg}
             sceneNonce={sceneNonce}
             onChoose={handleChoose}
             onReturnMenu={() => setMode('menu')}
@@ -430,6 +472,7 @@ export function App() {
             onOpenSettings={() => setSettingsOpen(true)}
             onToggleMute={() => setMuted((m) => !m)}
             onToggleFullscreen={() => void handleToggleFullscreen()}
+            onToggleInspectBg={() => setInspectBg((v) => !v)}
           />
         )
       )}

@@ -5,7 +5,7 @@
 === ch05_q3_enter ===
 ~ location_name = "Берег без эха (Навь)"
 # format: spread
-# bg: ash_horizon
+# bg: nav_roots_bank
 # music: ash_theme
 # chapter: Берег без эха
 # subtitle: Корни вместо неба
@@ -17,7 +17,7 @@
 
 === ch05_nav_walk ===
 # format: narrative
-# bg: ash_horizon
+# bg: nav_roots_bank
 
 Я шёл по длинной пологой гряде, усеянной мелкими осколками тёмной глины и выветренными костями. Над головой, на высоте пяти или шести домов, переплетались чудовищные серые корни — толстые, гладкие, без единого листа и без единой живой почки. Они уходили куда-то вверх, прямо в тугую чёрную муть, где, по идее, должны были стоять и Криптос, и дорога Пустошей, и тот первый двор со сломанной телегой.
 
@@ -31,8 +31,8 @@
 
 === ch05_shadow_echo ===
 # format: dialogue
-# bg: wastes_road
-# portrait: traveler
+# bg: nav_roots_bank
+# portrait: nav_echo
 # speaker: Тень у корней
 # speaker_role: Отголосок Нави
 
@@ -56,8 +56,8 @@
 
 === ch05_echo_choice ===
 # format: choice
-# bg: wastes_road
-# portrait: traveler
+# bg: nav_roots_bank
+# portrait: nav_echo
 # speaker: Тень у корней
 # speaker_role: Отголосок Нави
 
@@ -87,7 +87,7 @@
 
 === ch05_nav_listen ===
 # format: narrative
-# bg: wastes_road
+# bg: nav_roots_bank
 
 Я опустился на колени в мягкий безмолвный пепел, отложил клинок Ариэль в сторону и просто сел напротив тени.
 
@@ -103,7 +103,7 @@
 
 === ch05_nav_speak ===
 # format: narrative
-# bg: wastes_road
+# bg: nav_roots_bank
 
 Я не стал садиться рядом — подошёл прямо к шершавому белому корню, опустил голову и прижался лбом к холодной, как кость, поверхности.
 
@@ -117,7 +117,7 @@
 
 === ch05_nav_pass ===
 # format: narrative
-# bg: wastes_road
+# bg: nav_roots_bank
 
 Я сжал рукоять клинка покрепче, не опуская плеч, и быстро прошёл мимо сидящей тени прямо под свод сросшихся корней.
 
@@ -130,7 +130,7 @@
 === ch05_root_camp ===
 ~ location_name = "Ниша под белым корнем"
 # format: camp
-# bg: ash_horizon
+# bg: nav_roots_bank
 # music: ash_theme
 
 У самого входа в залу корни образовывали глубокую сухую нишу, укрытую от неподвижного тумана. Внутри было достаточно места, чтобы ненадолго сесть, осмотреть собственные руки и наконец понять, с чем именно я подошёл к концу пути по Трём Уровням.
@@ -150,7 +150,7 @@
 
 === ch05_inspect_marks ===
 # format: narrative
-# bg: ash_horizon
+# bg: nav_roots_bank
 
 Я задрал оба рукава и медленно провёл пальцами по коже.
 

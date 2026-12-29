@@ -53,7 +53,7 @@
 === ch04_checkpoint_meet ===
 # format: dialogue
 # bg: kriptos_city
-# portrait: guardian
+# portrait: mark_guard
 # speaker: Марк
 # speaker_role: Застава у «Ржавого Гвоздя»
 
@@ -70,7 +70,7 @@
 === ch04_checkpoint_choice ===
 # format: choice
 # bg: kriptos_city
-# portrait: guardian
+# portrait: mark_guard
 # speaker: Марк
 # speaker_role: Застава у «Ржавого Гвоздя»
 
@@ -100,7 +100,7 @@
 === ch04_cp_token ===
 # format: dialogue
 # bg: kriptos_city
-# portrait: guardian
+# portrait: mark_guard
 # speaker: Марк
 # speaker_role: Застава у «Ржавого Гвоздя»
 
