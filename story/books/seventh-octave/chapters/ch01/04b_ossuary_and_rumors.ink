@@ -7,7 +7,7 @@
 ~ location_name = "Нижняя трапезная писцов"
 # format: narrative
 # bg: octave_scriptorium
-# music: octave_organ
+# music: octave_polyphony
 
 Нижняя трапезная помещалась в сухом каменном подвале прямо под скрипторием. Длинные дубовые столы здесь не застилали скатертями — доски пропитались десятилетиями ячменной похлёбки, дешёвого льняного масла и кислого кваса. Вдоль стены тянулась узкая полка с оловянными мисками; каждая стояла строго донышком вверх, чтобы не собиралась известковая пыль, которую ветер тянул из верхних труб.
 
@@ -23,7 +23,7 @@
 === oct_ch1_refectory_listen ===
 # format: dialogue
 # bg: octave_scriptorium
-# music: octave_organ
+# music: octave_polyphony
 # speaker: Брат Елисей и Мирон
 # speaker_role: Старые переписчики Притвора
 
@@ -48,7 +48,7 @@
 ~ has_ink_sample = true
 # format: dialogue
 # bg: octave_scriptorium
-# music: octave_organ
+# music: octave_polyphony
 # speaker: Брат Елисей
 # speaker_role: Старый переписчик Притвора
 # unlock_codex: oct_faction_college,oct_char_ezrael_rumor
@@ -79,7 +79,7 @@
 ~ rep_college = rep_college + 1
 # format: narrative
 # bg: octave_scriptorium
-# music: octave_organ
+# music: octave_polyphony
 # unlock_codex: oct_faction_college
 
 — Просто ноги замёрзли, — ответил я ровно и опустил глаза в миску. — Утренняя перекличка долгая.
