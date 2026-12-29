@@ -102,6 +102,9 @@
 + [Спуститься в Подклет Глухих вдоль медных труб] -> oct_ch2_go_deaf
 + [Подняться на Чердак Подписчиков к мастеру Захарию] -> oct_ch2_go_forgers
 + [Войти на Заставу Епископа Ограды Лонгина] -> oct_ch2_go_longin
++ [Пройти на Двор Световых Весов — послушать ветеранов Ограды] -> oct_ch2_go_market
++ [Зайти погреться в постоялый ряд «Сухая Свеча» — послушать курьеров] -> oct_ch2_go_inn
++ [Заглянуть на Мост Пересчёта — проверить, кого пропускают наверх] -> oct_ch2_go_checkpoint
 
 === oct_ch2_hub_return ===
 ~ location_name = "Перекрёсток Начала"
@@ -117,5 +120,8 @@
 + {not ch2_visited_forgers} [Подняться на Чердак Подписчиков к мастеру Захарию] -> oct_ch2_go_forgers
 + {not ch2_visited_longin} [Войти на Заставу Епископа Ограды Лонгина] -> oct_ch2_go_longin
 + [Заглянуть в узкую железную дверь за колонной — скрытый придел обрезков] -> oct_ch2_go_apocrypha
++ {not visited_ch2_market} [Пройти на Двор Световых Весов к десятнику Корнилию] -> oct_ch2_go_market
++ {not visited_ch2_tubes} [Спуститься ниже в слышную арку медных труб (Община Глухих)] -> oct_ch2_go_tubes
++ {not visited_ch2_checkpoint} [Пройти по Мосту Пересчёта — рискнуть встретить внезапный досмотр] -> oct_ch2_go_checkpoint
 + {ch2_visited_deaf and ch2_visited_forgers and ch2_visited_longin} [Перейти к тихому пересчёту перед Решёткой Среднего Уступа] -> oct_ch2_camp
 + {not (ch2_visited_deaf and ch2_visited_forgers and ch2_visited_longin)} [Не задерживаться — идти к тихому пересчёту и Решётке Среднего Уступа] -> oct_ch2_camp
