@@ -6,8 +6,7 @@ export interface BookDefinition {
   genre: string;
   status: BookStatus;
   statusLabel: string;
-  indexLabel: string;
-  version?: string;
+  romanIndex: string;
   meta?: string;
   readTime?: string;
   description: string;
@@ -22,12 +21,11 @@ export const LIBRARY_BOOKS: BookDefinition[] = [
     genre: 'Тёмное фэнтези',
     status: 'ready',
     statusLabel: 'Доступна',
-    indexLabel: '01',
-    version: 'v1.1',
-    meta: '6 глав · 5 концовок',
+    romanIndex: 'I',
+    meta: 'Несколько концовок',
     readTime: '~2 ч',
     description:
-      'Пробуждение в пепле без имени, три подземных уровня, семь клейм и цена старых долгов перед Третьей Дверью.',
+      'Человек приходит в себя в сером пепле без имени и памяти. Вокруг — тишина, чужие следы и дорога, с которой не вернуться прежним.',
     coverBgKey: 'menu_hero',
     saveNamespace: 'ashes_of_inferno_saves_v04',
   },
@@ -37,11 +35,11 @@ export const LIBRARY_BOOKS: BookDefinition[] = [
     genre: 'Приквел · Скоро',
     status: 'upcoming',
     statusLabel: 'В замысле',
-    indexLabel: '02',
+    romanIndex: 'II',
     meta: 'Скоро',
     readTime: '~1 ч',
     description:
-      'За сто лет до опрокинутой телеги: как зажглись три фонаря, кто держал порог до нас и почему под городом застыл лёд.',
+      'События задолго до начала «Пепла Инферно». История о тех, кто первым спустился вниз — и заплатил за это.',
     coverBgKey: 'cover_first_descent',
   },
   {
@@ -50,7 +48,7 @@ export const LIBRARY_BOOKS: BookDefinition[] = [
     genre: 'Отдельная история',
     status: 'planned',
     statusLabel: 'Скоро',
-    indexLabel: '03',
+    romanIndex: 'III',
     meta: 'Недоступно',
     description:
       'Новый мир, другие правила, свежие персонажи и собственная система выборов. Место на полке ждёт первой главы.',

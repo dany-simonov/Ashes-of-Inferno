@@ -1,5 +1,6 @@
 import { Maximize2, Minimize2, Sparkles, Volume2, VolumeX, Wind, X } from 'lucide-react';
 import type { GameSettings } from '../types/game';
+import { APP_VERSION } from '../data/version';
 import { audioEngine } from '../engine/audioEngine';
 
 interface LibrarySettingsPopoverProps {
@@ -190,9 +191,10 @@ export function LibrarySettingsPopover({
             </button>
           </div>
 
-          <p className="pt-1 text-center text-[10.5px] leading-snug text-[#79889f]">
-            Шрифт, ширина колонки и контраст чтения настраиваются внутри каждой книги.
-          </p>
+          <div className="flex items-center justify-between border-t border-white/[0.08] pt-3 text-[10.5px] tracking-[0.12em] text-[#79889f]">
+            <span className="uppercase">Story Vault</span>
+            <span className="tabular-nums text-[#a8bdd9]">{APP_VERSION}</span>
+          </div>
         </div>
       </div>
     </div>

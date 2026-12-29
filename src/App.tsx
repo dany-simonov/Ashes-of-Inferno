@@ -362,7 +362,7 @@ export function App() {
 
   return (
     <div
-      className="relative h-full w-full overflow-hidden bg-[#07080a]"
+      className={`relative h-full w-full overflow-hidden bg-[#07080a] ${mode === 'library' ? 'vault-theme' : 'inferno-theme'}`}
       onPointerDown={() => audioEngine.unlock()}
     >
       <BackgroundStage

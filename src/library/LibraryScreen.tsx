@@ -47,12 +47,12 @@ export function LibraryScreen({
       {/* Сдержанное затемнение фона, без глянца и цветных пятен */}
       <div className="vault-scrim pointer-events-none fixed inset-0 -z-10" aria-hidden="true" />
 
-      {/* Верхняя полоса: слева минимальный логотип-монограмма, справа управление */}
+      {/* Верхняя полоса: чистая монограмма SV без рамки + управление */}
       <header className="flex items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div className="flex h-8 w-8 flex-col items-center justify-center border border-[#d6be96]/45 bg-[#0e1116]/75 leading-none text-[#e7d4b3]">
-            <span className="font-display text-[11px] font-semibold tracking-[0.06em]">S</span>
-            <span className="font-display text-[11px] font-semibold tracking-[0.06em] -mt-0.5 text-[#a9987c]">V</span>
+        <div className="flex items-center gap-3.5">
+          <div className="flex flex-col items-center leading-[0.82] text-[#e7d4b3] select-none">
+            <span className="font-display text-[17px] font-semibold tracking-[0.06em]">S</span>
+            <span className="font-display text-[17px] font-semibold tracking-[0.06em] text-[#b8a586]">V</span>
           </div>
           <span className="hidden text-[11px] tracking-[0.22em] text-[#a7b0bd] uppercase sm:inline">
             Библиотека историй
@@ -130,12 +130,13 @@ export function LibraryScreen({
               </h1>
             </div>
 
-            <p className="max-w-[380px] font-serif text-[14.5px] leading-relaxed text-[#bcc3ce] md:text-right">
-              Общая полка интерактивных книг. Выбирай историю, сохраняй свои решения и возвращайся к любым главам.
+            <p className="max-w-[500px] font-serif text-[14.5px] leading-relaxed text-[#bcc3ce] md:text-right">
+              Общая полка интерактивных книг. Выбирай историю,
+              <br className="hidden md:inline" /> сохраняй решения и возвращайся к любым главам.
             </p>
           </div>
 
-          {/* Редакционная полка книг — строгие прямые переплёты без ИИ-глянца */}
+          {/* Редакционная полка книг */}
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {LIBRARY_BOOKS.map((book) => {
               const isReady = book.status === 'ready';
@@ -182,22 +183,18 @@ export function LibraryScreen({
                     ) : (
                       <div className="flex h-full w-full items-center justify-center bg-[#0e1116]">
                         <span className="font-display text-4xl tracking-[0.2em] text-[#3a404b]">
-                          {book.indexLabel}
+                          {book.romanIndex}
                         </span>
                       </div>
                     )}
 
-                    {/* Номер издания и статус без пухлых пилюль */}
-                    <div className="absolute left-3.5 right-3.5 top-3 flex items-center justify-between text-[10px] tracking-[0.18em] uppercase">
-                      <span className="bg-black/55 px-2 py-0.5 text-[#d7dbe3] backdrop-blur-sm">
-                        № {book.indexLabel}
-                      </span>
-
+                    {/* Статус справа без тяжёлой плашки номера слева */}
+                    <div className="absolute right-3 top-3">
                       <span
                         className={[
-                          'inline-flex items-center gap-1.5 px-2 py-0.5 backdrop-blur-sm',
+                          'inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[10px] tracking-[0.18em] uppercase backdrop-blur-sm',
                           isReady
-                            ? 'bg-[#d6be96]/90 font-medium text-[#14110c]'
+                            ? 'bg-[#d6be96]/92 font-medium text-[#14110c]'
                             : 'bg-black/60 text-[#9aa3b0]',
                         ].join(' ')}
                       >
@@ -205,19 +202,22 @@ export function LibraryScreen({
                         {book.statusLabel}
                       </span>
                     </div>
-
-                    {book.version && (
-                      <span className="absolute bottom-2.5 right-3 text-[10px] tracking-[0.14em] text-[#e5ddd0]/85 uppercase">
-                        {book.version}
-                      </span>
-                    )}
                   </div>
 
                   {/* Текстовый блок издания */}
                   <div className="flex flex-1 flex-col justify-between gap-4 p-5">
                     <div>
-                      <div className="text-[10.5px] tracking-[0.16em] text-[#a39a8c] uppercase">
-                        {book.genre}
+                      <div className="flex items-center gap-2 text-[10.5px] tracking-[0.16em] text-[#a39a8c] uppercase">
+                        <span
+                          className={[
+                            'font-display text-[12px] font-semibold tracking-[0.12em]',
+                            isReady ? 'text-[#d6be96]' : 'text-[#6c7582]',
+                          ].join(' ')}
+                        >
+                          {book.romanIndex}
+                        </span>
+                        <span className="h-[1px] w-4 bg-current opacity-40" />
+                        <span>{book.genre}</span>
                       </div>
                       <h2
                         className={[
@@ -268,7 +268,7 @@ export function LibraryScreen({
       {/* Нижняя строка */}
       <footer className="flex items-end justify-between text-[10.5px] tracking-[0.14em] text-[#848d9b] uppercase">
         <span>F — полный экран</span>
-        <span>Story Vault · v1.4</span>
+        <span>Story Vault</span>
       </footer>
 
       <LibrarySettingsPopover

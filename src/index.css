@@ -574,12 +574,14 @@ input[type="range"].ember-slider::-moz-range-thumb {
 }
 
 /* ============================================================
-   Кастомные курсоры Story Vault (обычный / активный / закрытый)
+   Кастомные курсоры «Пепла Инферно» (пустошное железо и пепел)
+   Без круглой оранжевой точки — узкое кованое лезвие с зазубриной.
    ============================================================ */
-:root {
-  --cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M3 2L3 20.5L8.2 15.6L11.7 23L14.3 21.8L10.8 14.5L17.8 14.5Z' fill='%23101216' stroke='%23dfd5c4' stroke-width='1.45' stroke-linejoin='round'/%3E%3Cpath d='M5.5 6.8L13.1 13.1L8.9 13.1L5.5 16.3Z' fill='%2323262d' opacity='0.9'/%3E%3Ccircle cx='7.1' cy='10.6' r='1.35' fill='%23c47a44'/%3E%3C/svg%3E") 3 2, default;
-  --cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M3 2L3 20.5L8.2 15.6L11.7 23L14.3 21.8L10.8 14.5L17.8 14.5Z' fill='%2324150c' stroke='%23f2b274' stroke-width='1.65' stroke-linejoin='round'/%3E%3Cpath d='M5.4 6.5L13.4 13.1L8.8 13.1L5.4 16.4Z' fill='%23c47a44' opacity='0.55'/%3E%3Cpath d='M7.2 8.8L8.8 10.6L7.2 12.4L5.6 10.6Z' fill='%23ffe0b5'/%3E%3C/svg%3E") 3 2, pointer;
-  --cursor-locked: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='9.2' fill='%23111216' fill-opacity='0.92' stroke='%23994545' stroke-width='1.9'/%3E%3Ccircle cx='13' cy='13' r='6.2' fill='none' stroke='%23594e48' stroke-width='0.9' opacity='0.7'/%3E%3Cline x1='7.2' y1='18.8' x2='18.8' y2='7.2' stroke='%23cf6565' stroke-width='2.1' stroke-linecap='round'/%3E%3C/svg%3E") 13 13, not-allowed;
+:root,
+.inferno-theme {
+  --cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M2 2L16.5 11.4L10.8 13.6L11.6 15.8L9.6 14.5L5.2 21.8L4.9 14.8L2 2Z' fill='%23101114' stroke='%23bfb7aa' stroke-width='1.25' stroke-linejoin='miter'/%3E%3Cpath d='M4.1 5.1L12.6 11L7.8 12.6Z' fill='%2323252a'/%3E%3Cline x1='3.6' y1='4.6' x2='9.8' y2='11.6' stroke='%237e766b' stroke-width='0.9'/%3E%3C/svg%3E") 2 2, default;
+  --cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M2 2L17.4 11.6L11.1 13.8L12.1 16.4L9.7 14.7L5 22.4L4.8 14.9L2 2Z' fill='%2320130d' stroke='%23e89652' stroke-width='1.35' stroke-linejoin='miter'/%3E%3Cline x1='2.8' y1='3.2' x2='14.6' y2='11.4' stroke='%23ffd2a1' stroke-width='1.15' stroke-linecap='round'/%3E%3Cpath d='M5 6.8L10.2 11.3L6.8 12.4Z' fill='%23994e22' opacity='0.75'/%3E%3C/svg%3E") 2 2, pointer;
+  --cursor-locked: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpolygon points='13,3 22,13 13,23 4,13' fill='%23121011' fill-opacity='0.94' stroke='%238c3c3c' stroke-width='1.6' stroke-linejoin='miter'/%3E%3Cline x1='9.2' y1='9.2' x2='16.8' y2='16.8' stroke='%23c45858' stroke-width='1.9' stroke-linecap='square'/%3E%3Cline x1='16.8' y1='9.2' x2='9.2' y2='16.8' stroke='%23c45858' stroke-width='1.9' stroke-linecap='square'/%3E%3C/svg%3E") 13 13, not-allowed;
 }
 
 html,
@@ -698,8 +700,9 @@ textarea {
   border: 2px solid #111419;
 }
 
-/* Отдельные деликатные курсоры для библиотеки */
+/* Чистые нейтральные редакционные курсоры для общего зала Story Vault (без точек и без клинка) */
 .vault-theme {
-  --cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M3 2L3 20.5L8.2 15.6L11.7 23L14.3 21.8L10.8 14.5L17.8 14.5Z' fill='%23101318' stroke='%23e8e4dc' stroke-width='1.45' stroke-linejoin='round'/%3E%3Ccircle cx='7.1' cy='10.6' r='1.35' fill='%23d6be96'/%3E%3C/svg%3E") 3 2, default;
-  --cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M3 2L3 20.5L8.2 15.6L11.7 23L14.3 21.8L10.8 14.5L17.8 14.5Z' fill='%231f1b14' stroke='%23edd8b3' stroke-width='1.65' stroke-linejoin='round'/%3E%3Cpath d='M7.2 8.8L8.8 10.6L7.2 12.4L5.6 10.6Z' fill='%23fff2da'/%3E%3C/svg%3E") 3 2, pointer;
+  --cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 2L3 19.5L7.6 15L10.7 21.6L13 20.5L9.9 14L16.4 14Z' fill='%2313161b' stroke='%23e8e5de' stroke-width='1.35' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, default;
+  --cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 2L3 19.5L7.6 15L10.7 21.6L13 20.5L9.9 14L16.4 14Z' fill='%23d6be96' stroke='%2313161b' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, pointer;
+  --cursor-locked: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='8.5' fill='%2312151a' fill-opacity='0.92' stroke='%238c94a3' stroke-width='1.5'/%3E%3Cline x1='6.5' y1='17.5' x2='17.5' y2='6.5' stroke='%23c8cfd9' stroke-width='1.65' stroke-linecap='round'/%3E%3C/svg%3E") 12 12, not-allowed;
 }

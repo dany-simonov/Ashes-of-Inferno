@@ -7,6 +7,7 @@ import type {
   WidthSetting,
 } from '../types/game';
 import { DEFAULT_SETTINGS } from '../engine/settingsStore';
+import { APP_VERSION } from '../data/version';
 import { audioEngine } from '../engine/audioEngine';
 import { CornerFlourishes, StoneButtonCorners } from './Ornaments';
 
@@ -414,17 +415,22 @@ export function SettingsModal({
 
         {/* Нижняя панель */}
         <div className="flex items-center justify-between border-t border-white/8 bg-black/25 px-7 py-4">
-          <button
-            type="button"
-            onClick={() => {
-              audioEngine.playSfx('click');
-              onChange({ ...DEFAULT_SETTINGS });
-            }}
-            className="stone-btn-ghost flex items-center gap-2 px-3.5 py-2 text-[11px] tracking-[0.12em] text-[#a9a092] uppercase hover:text-[#f0e9dc]"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-            <span>По умолчанию</span>
-          </button>
+          <div className="flex items-center gap-3.5">
+            <button
+              type="button"
+              onClick={() => {
+                audioEngine.playSfx('click');
+                onChange({ ...DEFAULT_SETTINGS });
+              }}
+              className="stone-btn-ghost flex items-center gap-2 px-3.5 py-2 text-[11px] tracking-[0.12em] text-[#a9a092] uppercase hover:text-[#f0e9dc]"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              <span>По умолчанию</span>
+            </button>
+            <span className="text-[11px] tracking-[0.12em] text-[#7b7164] tabular-nums">
+              {APP_VERSION}
+            </span>
+          </div>
 
           <button
             type="button"
