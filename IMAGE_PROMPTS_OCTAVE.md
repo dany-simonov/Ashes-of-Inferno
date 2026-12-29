@@ -5,7 +5,7 @@
 
 ---
 
-## Уже сгенерированы и встроены (16 шт. — 100% Главы I + вход в Главу II)
+## Уже сгенерированы и встроены (31 шт. — 100% I, 100% II, 80% III + обложка)
 - ✅ `public/assets/places/cover_octave.jpg` (обложка на полке Story Vault)
 - ✅ `public/assets/places/octave_hero.jpg` (главный двор собора / меню и разворот Главы I)
 - ✅ `public/assets/places/octave_scriptorium.jpg` (скриптория Нижнего Притвора)
@@ -21,13 +21,28 @@
 - ✅ `public/assets/portraits/octave_isaiah.jpg` (Исаия Сорванный)
 - ✅ `public/assets/portraits/octave_daniel.jpg` (Отец Даниил)
 - ✅ `public/assets/portraits/octave_timofey.jpg` (Тимофей-каменщик)
-- ✅ `public/assets/places/octave_ward_gate.jpg` (Квартал Начала — вход в Главу II)
+- ✅ `public/assets/places/octave_ward_gate.jpg` (Квартал Начала)
+- ✅ `public/assets/places/octave_deaf_undercroft.jpg` (Подклет Глухих)
+- ✅ `public/assets/places/octave_forgers_loft.jpg` (Чердак Подписчиков)
+- ✅ `public/assets/places/octave_longin_hall.jpg` (Застава Епископа Ограды)
+- ✅ `public/assets/places/octave_tier2_arch.jpg` (Решётка Среднего Уступа)
+- ✅ `public/assets/portraits/octave_longin.jpg` (Епископ Ограды Лонгин)
+- ✅ `public/assets/portraits/octave_zakhar_forger.jpg` (Мастер Захарий)
+- ✅ `public/assets/portraits/octave_varnava.jpg` (Варнава-ключник)
+- ✅ `public/assets/places/octave_college_gallery.jpg` (Мостовая Галерея Трёх Дворов)
+- ✅ `public/assets/places/octave_scribe_refectory.jpg` (Трапезная верхних писцов)
+- ✅ `public/assets/places/octave_nikodim_hall.jpg` (Приёмная Крыла Буквы)
+- ✅ `public/assets/places/octave_savva_hall.jpg` (Приёмная Крыла Приходов)
+- ✅ `public/assets/places/octave_kassiy_hall.jpg` (Приёмная Крыла Зеркал)
+- ✅ `public/assets/places/octave_raphael_hall.jpg` (Малая Судная Галерея)
+- ✅ `public/assets/portraits/octave_nikodim.jpg` (Архиепископ Никодим)
+- ✅ `public/assets/portraits/octave_savva.jpg` (Архиепископ Савва)
 
 ---
 
-## Ожидает сброса квоты (17 шт.: 7 из Главы II + 10 из Главы III)
+## Ожидает сброса квоты (2 портрета Главы III: `octave_kassiy`, `octave_raphael`)
 
-*(Квота встроенного генератора `gemini-nano-banana-3` на `HTTP 429` сбрасывается через **3 ч 41 мин** → около **00:30 МСК 30.12.2026**. Все готовые промпты ниже — можно генерировать после сброса или вручную в Gemini web.)*
+*(Квота встроенного генератора `gemini-nano-banana-3` на `HTTP 429` сбрасывается через **4 ч 26 мин** → около **05:30 МСК 30.12.2026**. Оба готовых промпта — № 28 и № 29 ниже.)*
 
 ### 1. `public/assets/places/octave_bell_tower.jpg` (16:9 — Старая колокольня)
 ```
