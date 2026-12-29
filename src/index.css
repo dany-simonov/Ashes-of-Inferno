@@ -706,3 +706,221 @@ textarea {
   --cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 2L3 19.5L7.6 15L10.7 21.6L13 20.5L9.9 14L16.4 14Z' fill='%23d6be96' stroke='%2313161b' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, pointer;
   --cursor-locked: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='8.5' fill='%2312151a' fill-opacity='0.92' stroke='%238c94a3' stroke-width='1.5'/%3E%3Cline x1='6.5' y1='17.5' x2='17.5' y2='6.5' stroke='%23c8cfd9' stroke-width='1.65' stroke-linecap='round'/%3E%3C/svg%3E") 12 12, not-allowed;
 }
+
+/* ============================================================
+   Тема книги II: «Седьмая Октава» (.octave-theme)
+   Сумеречный собор: бледный алебастр, мел, грифельный полумрак,
+   тёмный свинец и потускневшая латунь. Не слепит и полностью
+   отделена от базальта/углей «Пепла Инферно».
+   ============================================================ */
+.octave-theme {
+  --oct-accent: #c9b27a;
+  --oct-accent-bright: #e3d0a0;
+  --oct-slate: #11151d;
+  --oct-ink: #e8edf2;
+  --oct-muted: #98a4b2;
+
+  /* Кастомные курсоры: писчее перо / золотое остриё / треснувшая свинцовая печать */
+  --cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M3 2L14.5 9.2L12.6 15.2L9.2 12.6L6.6 21.2L4.2 12.4L3 2Z' fill='%2310151d' stroke='%23dfe6ed' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cline x1='3.6' y1='2.9' x2='10.2' y2='10.2' stroke='%2399a7b7' stroke-width='0.85'/%3E%3Ccircle cx='10.6' cy='10.6' r='1.1' fill='%23c9b27a'/%3E%3C/svg%3E") 3 2, default;
+  --cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M3 2L15.4 9.5L13 15.8L9.5 13L6.8 21.8L4.2 12.6L3 2Z' fill='%231b1e24' stroke='%23e3d0a0' stroke-width='1.35' stroke-linejoin='round'/%3E%3Cline x1='3.5' y1='2.8' x2='10.5' y2='10.5' stroke='%23f5ead0' stroke-width='1' stroke-linecap='round'/%3E%3Ccircle cx='10.8' cy='10.8' r='1.35' fill='%23e3d0a0'/%3E%3C/svg%3E") 3 2, pointer;
+  --cursor-locked: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='8.5' fill='%2313171f' fill-opacity='0.94' stroke='%238c99a8' stroke-width='1.45'/%3E%3Cpath d='M8.5 7.5L13.5 12.6L11.8 14.8L17.2 19' stroke='%23d0d8e1' stroke-width='1.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 13 13, not-allowed;
+}
+
+.octave-theme .menu-scrim {
+  background:
+    linear-gradient(
+      95deg,
+      rgba(10, 14, 20, 0.90) 0%,
+      rgba(12, 16, 23, 0.72) 38%,
+      rgba(14, 18, 25, 0.30) 70%,
+      rgba(10, 14, 20, 0.50) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(10, 14, 20, 0.52) 0%,
+      rgba(10, 14, 20, 0.0) 32%,
+      rgba(10, 14, 20, 0.0) 72%,
+      rgba(10, 14, 20, 0.76) 100%
+    );
+}
+
+.octave-theme .vignette-overlay {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(12, 16, 22, 0.06) 0%,
+    rgba(11, 14, 20, 0.44) 64%,
+    rgba(8, 11, 16, 0.84) 100%
+  );
+}
+
+.octave-theme .prose-dropcap::first-letter {
+  color: #d4bf8d;
+}
+
+.octave-theme .dialogue-line {
+  border-left-color: rgba(201, 178, 122, 0.38);
+}
+
+.octave-theme .stone-btn,
+.octave-theme .stone-choice {
+  background-color: #141922;
+  background-image: linear-gradient(180deg, rgba(232, 238, 244, 0.08) 0%, rgba(20, 26, 36, 0.42) 48%, rgba(8, 11, 16, 0.62) 100%);
+  border: 1px solid rgba(206, 216, 226, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(238, 242, 247, 0.16),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.64),
+    0 3px 0 rgba(6, 9, 13, 0.90),
+    0 12px 26px rgba(0, 0, 0, 0.50);
+}
+
+.octave-theme .stone-btn:hover:not(:disabled),
+.octave-theme .stone-choice:hover {
+  border-color: rgba(201, 178, 122, 0.70);
+  box-shadow:
+    inset 0 1px 0 rgba(242, 230, 198, 0.26),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.68),
+    inset 0 0 22px rgba(201, 178, 122, 0.13),
+    0 4px 0 rgba(6, 9, 13, 0.92),
+    0 14px 30px rgba(0, 0, 0, 0.58),
+    0 0 18px rgba(201, 178, 122, 0.16);
+}
+
+.octave-theme .stone-btn-primary {
+  background-color: #1c222b;
+  background-image: linear-gradient(180deg, rgba(201, 178, 122, 0.24) 0%, rgba(44, 52, 64, 0.34) 48%, rgba(11, 15, 21, 0.72) 100%);
+  border: 1px solid rgba(201, 178, 122, 0.68);
+  box-shadow:
+    inset 0 1px 0 rgba(242, 230, 196, 0.32),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.68),
+    inset 0 0 22px rgba(201, 178, 122, 0.15),
+    0 3px 0 rgba(6, 9, 13, 0.92),
+    0 12px 28px rgba(0, 0, 0, 0.56);
+}
+
+.octave-theme .stone-btn-primary:hover:not(:disabled) {
+  border-color: rgba(227, 208, 160, 0.95);
+  box-shadow:
+    inset 0 1px 0 rgba(248, 238, 210, 0.38),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.68),
+    inset 0 0 26px rgba(201, 178, 122, 0.24),
+    0 4px 0 rgba(6, 9, 13, 0.92),
+    0 14px 32px rgba(0, 0, 0, 0.62),
+    0 0 24px rgba(201, 178, 122, 0.24);
+}
+
+.octave-theme .stone-btn-ghost {
+  background-color: #121720;
+  background-image: linear-gradient(180deg, rgba(232, 238, 245, 0.06) 0%, rgba(10, 13, 19, 0.50) 100%);
+  border-color: rgba(204, 214, 226, 0.20);
+}
+
+.octave-theme .stone-btn-ghost:hover {
+  border-color: rgba(201, 178, 122, 0.60);
+  box-shadow: 0 0 14px rgba(201, 178, 122, 0.14);
+}
+
+.octave-theme .stone-choice-locked {
+  background-color: #0e1218;
+  background-image: linear-gradient(135deg, rgba(145, 160, 178, 0.08) 0%, rgba(8, 11, 16, 0.68) 100%);
+  border-color: rgba(190, 202, 216, 0.12);
+}
+
+.octave-theme .octave-locked-reason {
+  color: #a9b5c4;
+}
+
+.octave-theme .stone-slab {
+  background-color: rgba(15, 20, 27, 0.88);
+  background-image: linear-gradient(180deg, rgba(23, 29, 39, 0.90) 0%, rgba(13, 17, 23, 0.93) 100%);
+  border: 1px solid rgba(210, 218, 228, 0.20);
+  box-shadow:
+    inset 0 1px 0 rgba(242, 246, 250, 0.16),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.60),
+    0 28px 80px rgba(0, 0, 0, 0.68);
+}
+
+.octave-theme .stone-panel-solid {
+  background-color: #10151d;
+  background-image: linear-gradient(180deg, rgba(21, 27, 36, 0.94) 0%, rgba(12, 16, 22, 0.98) 100%);
+  border: 1px solid rgba(210, 218, 228, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(242, 246, 250, 0.15),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.68),
+    0 32px 96px rgba(0, 0, 0, 0.86);
+}
+
+.octave-theme .stone-inset {
+  background-color: #0d1118;
+  background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.36) 0%, rgba(22, 28, 38, 0.45) 100%);
+  border: 1px solid rgba(204, 214, 226, 0.14);
+}
+
+.octave-theme .stone-option {
+  background-color: #121720;
+  background-image: linear-gradient(180deg, rgba(232, 238, 245, 0.05) 0%, rgba(10, 13, 19, 0.54) 100%);
+  border-color: rgba(204, 214, 226, 0.16);
+}
+
+.octave-theme .stone-option:hover {
+  border-color: rgba(201, 178, 122, 0.48);
+}
+
+.octave-theme .stone-option-active {
+  background-color: #1d232d;
+  background-image: linear-gradient(180deg, rgba(201, 178, 122, 0.20) 0%, rgba(18, 23, 32, 0.72) 100%);
+  border-color: rgba(201, 178, 122, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(242, 230, 196, 0.24),
+    0 0 16px rgba(201, 178, 122, 0.14);
+}
+
+.octave-theme .stone-tab-active {
+  background-color: #171d27;
+  background-image: linear-gradient(180deg, rgba(201, 178, 122, 0.16) 0%, rgba(12, 16, 22, 0.45) 100%);
+  border-color: rgba(201, 178, 122, 0.48);
+}
+
+.octave-theme .rune-glow {
+  text-shadow: 0 0 10px rgba(212, 191, 141, 0.62), 0 1px 0 rgba(0, 0, 0, 0.9);
+}
+
+.octave-theme input[type="range"].ember-slider::-webkit-slider-thumb {
+  background: #c9b27a;
+  border-color: #edf1f5;
+  box-shadow: 0 0 12px rgba(201, 178, 122, 0.48);
+}
+
+.octave-theme input[type="range"].ember-slider::-moz-range-thumb {
+  background: #c9b27a;
+  border-color: #edf1f5;
+}
+
+.octave-theme .custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 178, 122, 0.45);
+}
+
+/* Авто-гармонизация мелких янтарных акцентов внутри темы «Седьмой Октавы» */
+.octave-theme [class*="bg-[#d8894c]"],
+.octave-theme [class*="bg-[#c47a44]"] {
+  background-color: #c9b27a !important;
+  box-shadow: 0 0 8px rgba(201, 178, 122, 0.65) !important;
+}
+.octave-theme [class*="text-[#c47a44]"],
+.octave-theme [class*="text-[#d89054]"],
+.octave-theme [class*="text-[#d48b50]"],
+.octave-theme [class*="text-[#e09d63]"],
+.octave-theme [class*="text-[#e4a36a]"],
+.octave-theme [class*="text-[#dfa164]"],
+.octave-theme [class*="text-[#e29f64]"] {
+  color: #d6c18f !important;
+}
+.octave-theme [class*="border-[#c47a44]"] {
+  border-color: rgba(201, 178, 122, 0.58) !important;
+}
+.octave-theme [class*="hover:border-[#d89658]"]:hover,
+.octave-theme [class*="hover:border-[#c47a44]"]:hover {
+  border-color: rgba(227, 208, 160, 0.72) !important;
+}
+.octave-theme .stone-btn-primary::before {
+  border-color: rgba(201, 178, 122, 0.28);
+}

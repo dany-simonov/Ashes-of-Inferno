@@ -6,14 +6,22 @@ import { StoneButtonCorners } from './Ornaments';
 interface ChoiceCardProps {
   choice: StoryChoice;
   shortcutNum?: number;
+  glyphs?: string[];
+  lockGlyph?: string;
   onSelect: (index: number) => void;
 }
 
 const CHOICE_RUNES = ['ᛉ', 'ᚲ', 'ᛃ', 'ᛞ'];
 
-export function ChoiceCard({ choice, shortcutNum, onSelect }: ChoiceCardProps) {
+export function ChoiceCard({
+  choice,
+  shortcutNum,
+  glyphs = CHOICE_RUNES,
+  lockGlyph = 'ᛇ',
+  onSelect,
+}: ChoiceCardProps) {
   const locked = Boolean(choice.lockedReason);
-  const rune = CHOICE_RUNES[choice.index % CHOICE_RUNES.length];
+  const rune = glyphs[choice.index % glyphs.length];
 
   return (
     <button
@@ -62,8 +70,8 @@ export function ChoiceCard({ choice, shortcutNum, onSelect }: ChoiceCardProps) {
             {choice.text}
           </span>
           {locked && (
-            <span className="mt-1 flex items-center gap-1.5 text-[11px] tracking-[0.06em] text-[#97745d]">
-              <span className="rune-carved">ᛇ</span>
+            <span className="mt-1 flex items-center gap-1.5 text-[11px] tracking-[0.06em] text-[#97745d] octave-locked-reason">
+              <span className="rune-carved">{lockGlyph}</span>
               <span>Недоступно: {choice.lockedReason}</span>
             </span>
           )}

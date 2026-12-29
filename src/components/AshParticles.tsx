@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 interface AshParticlesProps {
   enabled: boolean;
   density?: 'low' | 'normal';
-  variant?: 'ash' | 'dust';
+  variant?: 'ash' | 'dust' | 'incense';
 }
 
 export function AshParticles({
@@ -12,10 +12,27 @@ export function AshParticles({
   variant = 'ash',
 }: AshParticlesProps) {
   const particles = useMemo(() => {
-    const count = density === 'low' ? 18 : variant === 'dust' ? 34 : 30;
+    const count = density === 'low' ? 18 : variant === 'dust' ? 34 : variant === 'incense' ? 28 : 30;
     return Array.from({ length: count }, (_, i) => {
       const seed = (i * 9301 + 49297) % 233280;
       const r = (offset: number) => ((seed + offset * 17971) % 233280) / 233280;
+      if (variant === 'incense') {
+        const isGold = i % 6 === 0;
+        const isPale = i % 2 === 0;
+        return {
+          id: i,
+          left: `${(r(1) * 100).toFixed(2)}%`,
+          size: isGold ? 2.1 + r(2) * 1.8 : 1.6 + r(2) * 2.6,
+          duration: 22 + r(3) * 26,
+          delay: -(r(4) * 38),
+          drift: `${((r(5) - 0.5) * 78).toFixed(0)}px`,
+          opacity: isGold ? 0.30 : isPale ? 0.24 : 0.14 + r(6) * 0.14,
+          color: isGold ? '#d8c595' : isPale ? '#e6edf2' : '#9fb0c2',
+          shadow: isGold
+            ? '0 0 9px rgba(216,197,149,0.45)'
+            : '0 0 7px rgba(230,237,242,0.22)',
+        };
+      }
       if (variant === 'dust') {
         const isGold = i % 5 === 0;
         const isCool = i % 3 === 0;

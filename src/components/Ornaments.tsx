@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 
 interface CornerFlourishesProps {
   size?: 'sm' | 'md' | 'lg';
-  tone?: 'ember' | 'ash';
+  tone?: 'ember' | 'ash' | 'brass';
   className?: string;
 }
 
@@ -16,9 +16,17 @@ export function CornerFlourishes({
 }: CornerFlourishesProps) {
   const px = size === 'sm' ? 16 : size === 'lg' ? 30 : 22;
   const stroke =
-    tone === 'ember' ? 'rgba(196, 122, 68, 0.58)' : 'rgba(218, 209, 194, 0.28)';
+    tone === 'brass'
+      ? 'rgba(201, 178, 122, 0.56)'
+      : tone === 'ember'
+        ? 'rgba(196, 122, 68, 0.58)'
+        : 'rgba(218, 209, 194, 0.28)';
   const accent =
-    tone === 'ember' ? 'rgba(226, 160, 102, 0.72)' : 'rgba(218, 209, 194, 0.42)';
+    tone === 'brass'
+      ? 'rgba(226, 210, 168, 0.72)'
+      : tone === 'ember'
+        ? 'rgba(226, 160, 102, 0.72)'
+        : 'rgba(218, 209, 194, 0.42)';
 
   const svg = (style: CSSProperties) => (
     <svg
@@ -61,6 +69,7 @@ export function CornerFlourishes({
 interface OrnamentalDividerProps {
   rune?: string;
   align?: 'left' | 'center';
+  tone?: 'ember' | 'brass';
   className?: string;
 }
 
@@ -70,8 +79,19 @@ interface OrnamentalDividerProps {
 export function OrnamentalDivider({
   rune = 'ᛉ',
   align = 'center',
+  tone = 'ember',
   className = '',
 }: OrnamentalDividerProps) {
+  const lineColor = tone === 'brass' ? 'rgba(201, 178, 122, 0.55)' : 'rgba(196, 122, 68, 0.55)';
+  const lineClass =
+    tone === 'brass'
+      ? 'from-transparent via-[#c9b27a]/35 to-[#c9b27a]/60'
+      : 'from-transparent via-[#c47a44]/35 to-[#c47a44]/60';
+  const diamondClass =
+    tone === 'brass'
+      ? 'border-[#c9b27a]/55 bg-[#10141b]/88 shadow-[inset_0_0_8px_rgba(201,178,122,0.16)]'
+      : 'border-[#c47a44]/55 bg-[#120f0d]/85 shadow-[inset_0_0_8px_rgba(196,122,68,0.18)]';
+  const glyphClass = tone === 'brass' ? 'text-[#dcc694]' : 'text-[#d79258] rune-glow';
   const flourish = (flip = false) => (
     <svg
       width="56"
@@ -84,7 +104,7 @@ export function OrnamentalDivider({
     >
       <path
         d="M0 7H34C40 7 42 3 46 3C49 3 50.5 5 49 7C47.5 9 44.5 8 44 6.2"
-        stroke="rgba(196, 122, 68, 0.55)"
+        stroke={lineColor}
         strokeWidth="0.9"
       />
       <path
@@ -92,7 +112,7 @@ export function OrnamentalDivider({
         stroke="rgba(218, 209, 194, 0.25)"
         strokeWidth="0.7"
       />
-      <circle cx="53" cy="7" r="1.2" fill="rgba(196, 122, 68, 0.65)" />
+      <circle cx="53" cy="7" r="1.2" fill={lineColor} />
     </svg>
   );
 
@@ -101,39 +121,47 @@ export function OrnamentalDivider({
       className={`flex items-center gap-2.5 ${align === 'center' ? 'justify-center' : 'justify-start'} ${className}`}
       aria-hidden="true"
     >
-      <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#c47a44]/35 to-[#c47a44]/60" />
+      <span className={`h-[1px] flex-1 bg-gradient-to-r ${lineClass}`} />
       {flourish(false)}
-      <span className="flex h-6 w-6 items-center justify-center rotate-45 border border-[#c47a44]/55 bg-[#120f0d]/85 shadow-[inset_0_0_8px_rgba(196,122,68,0.18)]">
-        <span className="-rotate-45 text-[12px] leading-none text-[#d79258] rune-glow">
+      <span className={`flex h-6 w-6 items-center justify-center rotate-45 border ${diamondClass}`}>
+        <span className={`-rotate-45 text-[12px] leading-none ${glyphClass}`}>
           {rune}
         </span>
       </span>
       {flourish(true)}
-      <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[#c47a44]/35 to-[#c47a44]/60" />
+      <span className={`h-[1px] flex-1 bg-gradient-to-l ${lineClass}`} />
     </div>
   );
 }
 
 interface RuneCrestProps {
+  glyphs?: string;
+  tone?: 'ember' | 'brass';
   className?: string;
 }
 
 /**
  * Верхний вензель-корона с рунами для титульного экрана и разворотов.
  */
-export function RuneCrest({ className = '' }: RuneCrestProps) {
+export function RuneCrest({
+  glyphs = 'ᛟ ᛉ ᚲ',
+  tone = 'ember',
+  className = '',
+}: RuneCrestProps) {
+  const stroke = tone === 'brass' ? 'rgba(201, 178, 122, 0.58)' : 'rgba(196, 122, 68, 0.55)';
+  const glyphClass = tone === 'brass' ? 'text-[#d4be8e]/85' : 'text-[#b98a5f]/75 rune-carved';
   return (
     <div className={`flex items-center gap-3 select-none ${className}`} aria-hidden="true">
       <svg width="46" height="12" viewBox="0 0 46 12" fill="none" className="opacity-80">
         <path
           d="M0 6H24C30 6 33 2 38 2C41 2 43 4 41.5 6C40 8 36 8 34 6"
-          stroke="rgba(196, 122, 68, 0.55)"
+          stroke={stroke}
           strokeWidth="0.9"
         />
-        <circle cx="44" cy="6" r="1.2" fill="rgba(196, 122, 68, 0.7)" />
+        <circle cx="44" cy="6" r="1.2" fill={stroke} />
       </svg>
-      <span className="text-[12px] tracking-[0.42em] text-[#b98a5f]/75 rune-carved">
-        ᛟ ᛉ ᚲ
+      <span className={`text-[12px] tracking-[0.42em] ${glyphClass}`}>
+        {glyphs}
       </span>
       <svg
         width="46"
@@ -145,20 +173,35 @@ export function RuneCrest({ className = '' }: RuneCrestProps) {
       >
         <path
           d="M0 6H24C30 6 33 2 38 2C41 2 43 4 41.5 6C40 8 36 8 34 6"
-          stroke="rgba(196, 122, 68, 0.55)"
+          stroke={stroke}
           strokeWidth="0.9"
         />
-        <circle cx="44" cy="6" r="1.2" fill="rgba(196, 122, 68, 0.7)" />
+        <circle cx="44" cy="6" r="1.2" fill={stroke} />
       </svg>
     </div>
   );
 }
 
 /**
- * Тихая вертикальная полоса высеченных рун на краю экрана ноутбука.
+ * Тихая вертикальная полоса высеченных знаков на краю экрана ноутбука.
  */
-export function VerticalRuneRail({ side }: { side: 'left' | 'right' }) {
-  const glyphs = side === 'left' ? ['ᛉ', 'ᛟ', 'ᚲ', 'ᛃ', 'ᛞ', 'ᚦ', 'ᛇ'] : ['ᛇ', 'ᚦ', 'ᛞ', 'ᛃ', 'ᚲ', 'ᛟ', 'ᛉ'];
+export function VerticalRuneRail({
+  side,
+  glyphs,
+  tone = 'ember',
+}: {
+  side: 'left' | 'right';
+  glyphs?: string[];
+  tone?: 'ember' | 'brass';
+}) {
+  const defaultGlyphs =
+    side === 'left'
+      ? ['ᛉ', 'ᛟ', 'ᚲ', 'ᛃ', 'ᛞ', 'ᚦ', 'ᛇ']
+      : ['ᛇ', 'ᚦ', 'ᛞ', 'ᛃ', 'ᚲ', 'ᛟ', 'ᛉ'];
+  const list = glyphs ?? defaultGlyphs;
+  const lineGrad = tone === 'brass' ? 'to-[#c9b27a]/35' : 'to-[#c47a44]/35';
+  const diamond = tone === 'brass' ? 'border-[#c9b27a]/45' : 'border-[#c47a44]/40';
+  const gColor = tone === 'brass' ? 'text-[#c2c9d2]/32' : 'text-[#9b8a76]/30 rune-carved';
   return (
     <div
       className={`pointer-events-none fixed top-1/2 z-15 hidden -translate-y-1/2 flex-col items-center gap-5 select-none xl:flex ${
@@ -166,18 +209,18 @@ export function VerticalRuneRail({ side }: { side: 'left' | 'right' }) {
       }`}
       aria-hidden="true"
     >
-      <span className="h-14 w-[1px] bg-gradient-to-b from-transparent to-[#c47a44]/35" />
-      <span className="h-1.5 w-1.5 rotate-45 border border-[#c47a44]/40" />
-      {glyphs.map((g, i) => (
+      <span className={`h-14 w-[1px] bg-gradient-to-b from-transparent ${lineGrad}`} />
+      <span className={`h-1.5 w-1.5 rotate-45 border ${diamond}`} />
+      {list.map((g, i) => (
         <span
           key={i}
-          className="text-[13px] text-[#9b8a76]/30 transition-opacity duration-500 rune-carved"
+          className={`text-[13px] transition-opacity duration-500 ${gColor}`}
         >
           {g}
         </span>
       ))}
-      <span className="h-1.5 w-1.5 rotate-45 border border-[#c47a44]/40" />
-      <span className="h-14 w-[1px] bg-gradient-to-t from-transparent to-[#c47a44]/35" />
+      <span className={`h-1.5 w-1.5 rotate-45 border ${diamond}`} />
+      <span className={`h-14 w-[1px] bg-gradient-to-t from-transparent ${lineGrad}`} />
     </div>
   );
 }
