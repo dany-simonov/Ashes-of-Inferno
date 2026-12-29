@@ -1,0 +1,86 @@
+// ============================================================
+// ПЕРЕМЕННЫЕ «СЕДЬМОЙ ОКТАВЫ»
+// ============================================================
+
+VAR chapter_title = "Глава I · Первая Поправка"
+VAR location_name = "Келья сверщика"
+VAR level_num = 1
+
+// Главная пара: Чин (1..4) и Согласие/Трещина (0..100, опасны оба края!)
+VAR rank = 1
+VAR harmony = 54
+VAR taint = 0
+
+// Печати и допуски (0/1)
+VAR seal_inquiry = 0
+VAR seal_wax = 0
+VAR seal_bell = 0
+VAR seal_taint_script = 0
+VAR seal_deaf_ear = 0
+VAR seal_arch_pass = 0
+VAR seal_silent_vow = 0
+
+// Книга Обетов (реальные долги с ценой) и репутация сил
+VAR debt_bell = 0
+VAR debt_arch = 0
+VAR debt_tainted = 0
+VAR rep_wax = 0
+VAR rep_college = 0
+VAR rep_tainted = 0
+VAR rep_bells = 0
+
+// Кодекс (CSV ID)
+VAR codex_unlocked = ""
+
+// Улики и предметы Главы I
+VAR has_three_seal_doc = false
+VAR has_tainted_ink = false
+VAR has_black_salt = false
+VAR has_wax_slip = false
+VAR has_bell_tally = false
+VAR has_ink_sample = false
+VAR revealed_erased_name = false
+VAR spotted_forged_seal = false
+
+// Узел маршрута (не коридор — порядок визитов влияет на сцены!)
+VAR hub_order_count = 0
+VAR hub_first_visit = ""
+VAR visited_scriptorium = false
+VAR visited_wax_yard = false
+VAR visited_bell_tower = false
+VAR visited_tainted_crypt = false
+
+// Выборы Главы I (перетекают в Главы II–VII)
+VAR ch1_akim_answer = ""
+VAR ch1_gedeon_stance = ""
+VAR ch1_agafia_action = ""
+VAR ch1_foma_vow = ""
+VAR ch1_isaiah_deal = ""
+VAR ch1_crypt_unlocked = false
+VAR ch1_audit_result = ""
+VAR ch1_gate_route = ""
+VAR ch1_camp_done = false
+
+=== function clamp_harmony() ===
+{ harmony < 0:
+    ~ harmony = 0
+}
+{ harmony > 100:
+    ~ harmony = 100
+}
+
+=== function clamp_rank() ===
+{ rank < 1:
+    ~ rank = 1
+}
+{ rank > 4:
+    ~ rank = 4
+}
+
+=== function clamp_taint() ===
+{ taint < 0:
+    ~ taint = 0
+}
+{ taint > 10:
+    ~ taint = 10
+}
