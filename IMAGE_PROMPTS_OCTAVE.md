@@ -1,73 +1,100 @@
 # Промпты для иллюстраций: «Седьмая Октава»
 
-> Единый художественный ключ книги: **35mm matte analog editorial photography / austere architectural painting** — выбеленный известняк, тёмный свинец, старый воск, холодные грифельно-синие тени, приглушённое потускневшее золото.
-> **Строго запрещено:** облака, арфы, глянцевые нимбы, «райский» китч, CGI-блики, текст, буквы, водяные знаки, рамки.
->
-> Ниже — полный список ассетов для обложки, меню и **Главы I («Первая Поправка»)** + ключевых образов. Пока генератор изображений на квоте (HTTP 429), в проекте стоят аккуратные бледные размытые фоны-заглушки (`public/assets/places/octave_*.jpg`). После генерации достаточно заменить файл с тем же именем и прогнать `npm test`.
+> **Единый художественный ключ книги:** 35mm matte analog editorial photography / austere architectural realism. Выбеленный известняк, тёмный свинец, старый воск, сухой кедр, холодные грифельно-синие тени, приглушённая потускневшая латунь, естественный пасмурный свет, деликатное плёночное зерно.
+> **Строго запрещено:** облака, арфы, нимбы, CGI-глянец, неоновое свечение, «райский» китч, текст, буквы, цифры, водяные знаки, рамки.
 
 ---
 
-## Обложка и меню
-
-### 1. `public/assets/places/cover_octave.jpg` (16:9, обложка на полке Story Vault)
-- **Сюжет:** узкая высокая арка из белого потёртого известняка в сумеречный сводчатый коридор. На переднем плане на каменном выступе — старинный латунный камертон, закрытая тетрадь, перевязанная серой бечёвкой, потухший огарок бледного воска и тяжёлая свинцовая печать, расколотая пополам. В косом холодном луче из узкого окна висит известковая пыль. Спокойная тёмная нижняя треть.
-
-### 2. `public/assets/places/octave_hero.jpg` (16:9, главный экран книги)
-- **Сюжет:** монументальный внутренний двор вертикального города-собора перед рассветом. Бесконечные бледные галереи и арки уходят вверх в холодную мглу, между колоннами натянуты медные колокольные тросы, внизу на мокром известняке горит единственная узкая свечная ниша. Слева — спокойный тёмный полумрак под заголовок и кнопки.
+## Уже сгенерированы и встроены (4 шт.)
+- ✅ `public/assets/places/cover_octave.jpg` (обложка на полке Story Vault)
+- ✅ `public/assets/places/octave_hero.jpg` (главный двор собора / меню и разворот Главы I)
+- ✅ `public/assets/places/octave_scriptorium.jpg` (скриптория Нижнего Притвора)
+- ✅ `public/assets/places/octave_wax_yard.jpg` (Восковой двор Братства Огарков)
 
 ---
 
-## Глава I «Первая Поправка» — Локации
+## Осталось догенерировать для Главы I (11 шт.)
 
-### 3. `public/assets/places/octave_scriptorium.jpg` (16:9, скрипторий сверщиков)
-- **Сюжет:** длинный высокий зал переписчиков при утреннем сером свете из щелевых окон. Наклонные кедровые пюпитры, свинцовые гирьки, пузырьки железистых чернил, стопки пергамента, выбеленные известковые своды и висящая в воздухе мелкая меловая пыль. Без людей.
+*(Квота встроенного генератора `gemini-nano-banana-3` на `HTTP 429` сбрасывается примерно через **~1 ч 57 мин** → около **19:30 МСК 29.12.2026**. Можно сгенерировать в Gemini web по промптам ниже или дождаться сброса.)*
 
-### 4. `public/assets/places/octave_wax_yard.jpg` (16:9, Восковой двор Братства Огарков)
-- **Сюжет:** тесный закрытый каменный двор у подножия белой стены: медные котлы с остывающим воском, связки бледных недогоревших свечей на деревянных стеллажах, мокрые плиты, серая зола у печи и пар в холодном утреннем воздухе.
+### 1. `public/assets/places/octave_bell_tower.jpg` (16:9 — Старая колокольня)
+```
+Generate a single 16:9 atmospheric interior photograph for the dark sacred literary book "Седьмая Октава".
+Style: 35mm matte analog editorial photograph, aged darkened cedar beams, weathered dark bronze with faint white lime crust, lead counterweights, damp pale limestone walls, cold slate-grey sky visible through narrow stone slits, worn hemp ropes stained with pine tar, subtle film grain. NO clouds, NO harps, NO sunbeams, NO halos, NO CGI gloss, NO text, NO letters, NO numbers, NO watermarks, NO frames.
+Scene: Inside the upper timber platform of a soaring stone bell tower. Massive crossbeams of darkened tar-scented cedar hold up a colossal ancient dark bronze bell coated thinly in dry white lime crust and green-grey patina. Thick frayed hemp ringing ropes run downward through worn wooden floor slots; beside the wooden winch wheel hang seven suspended lead counterweights on iron chains, with a faint pale chalk mark rubbed near one rope knot. Through tall narrow stone lancet slits on the sides shows a flat pale overcast morning sky with zero sun and distant grey stone rooflines fading in mist. At the bottom right rests a worn leather ringing apron draped over a timber beam beside a small hanging lead plummet. Heavy, hushed silence, zero people, calm darker lower third for reading text.
+```
 
-### 5. `public/assets/places/octave_bell_tower.jpg` (16:9, Старая колокольня Звонарной Гильдии)
-- **Сюжет:** вид внутри высокой каменной колокольни с массивными балками из потемневшего кедра. Огромный тёмно-бронзовый колокол с мелкой известковой коркой, пеньковые канаты, свинцовые противовесы, узкие прорези с бледным утренним небом без солнца.
+### 2. `public/assets/places/octave_tainted_crypt.jpg` (16:9 — Забытый подклет Братства Осквернённых)
+```
+Generate a single 16:9 atmospheric interior photograph for the dark sacred literary book "Седьмая Октава".
+Style: 35mm matte analog editorial photograph, claustrophobic forgotten stone undercroft beneath a limestone cathedral. Damp grey cracked whitewash, deep cold slate shadows, austere unglamorous realism, film grain. NO pentagrams, NO horror skulls, NO glowing occult magic, NO neon, NO text, NO letters, NO watermarks, NO frames.
+Scene: A low secret scribe's cellar tucked behind old brass incense-storage pipes. No daylight enters here; a single dim saucer oil lamp burning cheap hemp oil casts a low muted warm-amber pool across a worn dark stone table. On the table sit two dark glass inkwells of thick black walnut-gall ink, scraps of scraped pale parchment, an overturned tarnished brass censer without a chain, three heavy lead wax seals with torn loops, a shallow stone bowl of coarse grey-black salt, and a slender glass stirring rod. Damp limestone arches recede into shadow behind. Quiet, austere, deeply unsettling, zero people, calm dark lower third for text legibility.
+```
 
-### 6. `public/assets/places/octave_tainted_crypt.jpg` (16:9, Скрытая келья Братства Осквернённых)
-- **Сюжет:** низкий забытый подклет под свечными складами. Потрескавшаяся побелка, тёмные пятна чёрных чернил на каменном столе, старые свинцовые печати с сорванными ушками, перевёрнутая кадильница, узкая миска с тёмной солью и бледный огонёк масляной плошки. Тихо, аскетично, тревожно — без пентаграмм и штампов оккультизма.
+### 3. `public/assets/places/octave_gate_stair.jpg` (16:9 — Решётка Второго Уступа)
+```
+Generate a single 16:9 atmospheric architectural photograph for the dark sacred literary book "Седьмая Октава".
+Style: 35mm matte analog editorial photograph, monumental weathered white limestone, dark cast lead ironwork, cold slate shadows, soft mist, film grain. NO glowing white heavens, NO harps, NO CGI gloss, NO text, NO letters, NO watermarks, NO frames.
+Scene: A wide steep ascending limestone staircase boxed tightly between towering pale cathedral walls, blocked across its upper landing by a heavy vertical lattice gate forged of dark blackened lead bars. Flanking the gate on low stone plinths burn two small glass oil lamps with steady tiny flame and zero soot. Beyond the dark bars, an upper white vaulted gallery dissolves gradually into pale cold grey mist. Worn damp stone steps in the foreground with faint lime dust. Grave, bureaucratic finality, zero people, calm darker bottom edge for text legibility.
+```
 
-### 7. `public/assets/places/octave_gate_stair.jpg` (16:9, Подъём к Второму Уступу / финал Главы I)
-- **Сюжет:** крутая широкая каменная лестница между высокими белыми стенами, перекрытая тяжёлой решёткой из тёмного свинца и постом с маленькими масляными лампами. Наверху теряется в белёсом тумане следующая галерея.
+### 4. `public/assets/portraits/octave_nafanael.jpg` (3:4 — Вестник Нафанаил, ангел Порога)
+```
+Generate a single 3:4 matte analog editorial portrait photograph for the dark sacred literary book "Седьмая Октава".
+Style: 35mm film portrait, cold overcast cathedral light from the side, desaturated pale alabaster, slate grey, muted dark lead, subtle grain. NO glowing halos, NO shiny golden armor, NO bright white CGI wings, NO text, NO frames.
+Subject: Head-and-shoulders to mid-torso portrait of a tall, eerily poised androgynous messenger standing in a dim limestone stairwell. Perfectly straight, slightly inhuman posture of the shoulders. Heavy matte unwrinkled off-white wool vestments draped strictly. Resting against the collarbone on a thin dark leather cord hangs a heavy round dark lead seal. High cheekbones, calm unreadable unblinking pale grey eyes, short dark-ash hair. Far behind in the deep staircase shadow barely hints the matte dark-grey edge of folded coarse slate-colored feathers — understated, heavy, grounded, never glowing.
+```
+
+### 5. `public/assets/portraits/octave_akim.jpg` (3:4 — Брат Аким, писец Власти и Суда)
+```
+Generate a single 3:4 matte analog editorial portrait photograph for the dark sacred literary book "Седьмая Октава".
+Style: 35mm film portrait, cold diffused side window light, muted grey stone background, austere monochrome-leaning palette with faint dull brass, subtle film grain. NO CGI gloss, NO text, NO frames.
+Subject: Head-and-shoulders portrait of a meticulous young ecclesiastical clerk in his late twenties. Smoothly combed dark hair, impeccably clean crisp pale grey wool cuffs and stiff collar fastened with a small heavy tarnished brass clasp. Subtle, polite, motionless half-smile that does not reach his cool calculating dark eyes. Posture of an inquisitorial secretary who listens to pauses instead of words.
+```
+
+### 6. `public/assets/portraits/octave_gedeon.jpg` (3:4 — Отец Гедеон, старший сверщик скриптория)
+```
+Generate a single 3:4 matte analog editorial portrait photograph for the dark sacred literary book "Седьмая Октава".
+Style: 35mm film portrait, dim overcast window light inside a dusty limestone scriptorium, muted greys, sepia stone, faded ink blues, subtle film grain. NO CGI gloss, NO text, NO frames.
+Subject: Head-and-shoulders portrait of a lean, stern senior clerical scribe around sixty years old wearing a worn dark grey wool cassock with a faded linen collar. Thin compressed lips, deep vertical fatigue lines around tired steady eyes, sparse graying hair. One raised gnarled hand holds a small brass straightedge; fingernails permanently stained dark blue-black from iron-gall ink. Exhausted integrity shadowed by quiet fear.
+```
+
+### 7. `public/assets/portraits/octave_agafia.jpg` (3:4 — Мать Агафья, старшая двора Огарков)
+```
+Generate a single 3:4 matte analog editorial portrait photograph for the dark sacred literary book "Седьмая Октава".
+Style: 35mm film portrait, soft diffused milky overcast courtyard light, damp stone wall behind, muted dark wool, ivory beeswax tones, subtle film grain. NO CGI gloss, NO text, NO frames.
+Subject: Head-and-shoulders portrait of a composed, weathered elderly woman in her late sixties wearing a dark coarse linen headscarf and a thick grey canvas apron marked faintly with dried pale wax drops. Strong tired hands, quiet observant dark eyes weighed with decades of silent funerals and late-night candle orders. Grounded, dignified, unhurried presence.
+```
+
+### 8. `public/assets/portraits/octave_foma.jpg` (3:4 — Фома Клин, старший смены Звонарей)
+```
+Generate a single 3:4 matte analog editorial portrait photograph for the dark sacred literary book "Седьмая Октава".
+Style: 35mm film portrait, cold narrow slit light inside a dark timber bell tower, muted bronze, dark leather, charcoal wood, subtle film grain. NO CGI gloss, NO text, NO frames.
+Subject: Head-and-shoulders portrait of a broad-shouldered stocky master bell-ringer around fifty years old with a short grizzled beard, cracked leather work apron, and faint matte bronze dust across his cheekbones. Steady squinting gaze of a man slightly deaf in one ear who reads tension through the floor. Hanging around his neck on a thin dark twine hangs a small worn lead plummet weight instead of a cross.
+```
+
+### 9. `public/assets/portraits/octave_isaiah.jpg` (3:4 — Исаия Сорванный, редкий падший Вестник / Братство Осквернённых)
+```
+Generate a single 3:4 matte analog editorial portrait photograph for the dark sacred literary book "Седьмая Октава".
+Style: 35mm film portrait, dim muted amber saucer-lamp light from below mixed with cold cellar shadows, desaturated grey-ash palette, subtle film grain. NO horns, NO red skin, NO fire, NO demon cliché, NO CGI gloss, NO text, NO frames.
+Subject: Head-and-shoulders portrait of a gaunt, tall man in his early forties with hollow cheeks, silvering temples, and quiet exhausted pale eyes carrying solemn dignity. He wears an undyed coarse ash-grey wool robe with zero insignia. The top button of his collar is unfastened, revealing two neat pale healed scars on the skin near his collarbone where a heavy lead seal was torn off. Faint dry chalk dust on his jawline and folded knuckles. A rare fallen messenger who paid for mercy with silence and fading hearing.
+```
+
+### 10. `public/assets/portraits/octave_daniel.jpg` (3:4 — Отец Даниил, исповедник Часовни Тихой Поправки)
+```
+Generate a single 3:4 matte analog editorial portrait photograph for the dark sacred literary book "Седьмая Октава".
+Style: 35mm film portrait, soft dim cool chapel light, muted limestone and dark wool tones, subtle film grain. NO CGI gloss, NO text, NO frames.
+Subject: Head-and-shoulders portrait of a gentle, worn parish priest in his mid-sixties wearing a frayed black cloth skullcap (skufia) and threadbare dark cassock. Watery sorrowful dark eyes heavy with guilt, soft trembling hands folded near his chest. Behind him in soft shadow rests a small antique brass balancing scale on a stone lectern.
+```
+
+### 11. `public/assets/portraits/octave_timofey.jpg` (3:4 — Тимофей-каменщик, старец Общины Глухих)
+```
+Generate a single 3:4 matte analog editorial portrait photograph for the dark sacred literary book "Седьмая Октава".
+Style: 35mm film portrait, stark cool side light against cracked damp limestone wall, desaturated greys and chalk dust, subtle film grain. NO CGI gloss, NO text, NO frames.
+Subject: Head-and-shoulders portrait of a wiry old stonemason in his seventies wearing a pale-dusted grey canvas work apron. Deeply lined face smeared faintly with fine white limestone dust, steady sharp watchful eyes of a man reading lips. Tucked discreetly in his outer ear is a small dark plug of pressed felt and old wax. Calm stubborn resilience.
+```
 
 ---
 
-## Глава I «Первая Поправка» — Портреты (3:4)
-
-### 8. `public/assets/portraits/octave_gedeon.jpg` (Отец Гедеон, старший сверщик)
-- **Сюжет:** строгий худощавый священнослужитель-переписчик около шестидесяти лет в тёмно-сером шерстяном подряснике с выцветшим белым воротником. Тонкие губы, глубокие морщины у глаз, тусклые пальцы с пятнами сине-чёрных чернил. Холодный боковой свет из окна.
-
-### 9. `public/assets/portraits/octave_agafia.jpg` (Мать Агафья, старшая двора Огарков)
-- **Сюжет:** спокойная пожилая женщина в тёмном холщовом платке и плотном фартуке в следах светлого воска. Обветренные руки, внимательный усталый взгляд человека, повидавшего слишком много тихих похорон.
-
-### 10. `public/assets/portraits/octave_foma.jpg` (Фома Клин, старший смены Звонарей)
-- **Сюжет:** коренастый плечистый мужчина пятидесяти лет с короткой седеющей бородой, кожаным фартуком и мелкой бронзовой пылью на скулах. Глуховатый спокойный прищур, на шее — тонкий шнурок со свинцовой гирькой-камертоном.
-
-### 11. `public/assets/portraits/octave_isaiah.jpg` (Исаия Сорванный, падший Вестник / Братство Осквернённых)
-- **Сюжет:** высокий измождённый мужчина лет сорока в некрашеной грубой серой рясе без знаков отличия. На воротнике у ключицы заметны два ровных светлых шрама от снятой печати. Усталые бледные глаза, седые виски, сдержанное достоинство. Никаких рогов, огня или демонической внешности.
-
-### 12. `public/assets/portraits/octave_akim.jpg` (Брат Аким, писец Власти и Суда)
-- **Сюжет:** аккуратный молодой клирик лет двадцати восьми с гладко убранными волосами, безупречно чистыми белыми манжетами и тяжёлой медной пряжкой на вороте. Вежливый, неподвижный, холодный взгляд.
-
-### 13. `public/assets/portraits/octave_nafanael.jpg` (Вестник Нафанаил, ангел Порога)
-- **Сюжет:** строгая андрогинная фигура высокого роста в тяжёлых матовых складках выбеленного сукна, с чуть нечеловечески ровной осанкой. У ключицы — тёмная свинцовая печать на кожаном шнуре; за спиной в глубокой тени едва угадывается край тёмно-серого оперения без всякого свечения.
-
-### 14. `public/assets/portraits/octave_daniel.jpg` (Отец Даниил, исповедник Часовни Тихой Поправки)
-- **Сюжет:** пожилой приходской священник с водянистыми усталыми глазами и тонкой чёрной скуфейкой, в поношенной рясе. Слабый холодный боковой свет, в фоне — латунная шкала на каменном аналое.
-
-### 15. `public/assets/portraits/octave_timofey.jpg` (Тимофей-каменщик, старец Общины Глухих)
-- **Сюжет:** жилистый старик в сером пыльном фартуке каменщика, морщинистое лицо в известковой пыли, в ушах едва заметные комочки тёмного войлока с воском, спокойный тяжёлый взгляд человека, привыкшего читать по губам.
-
----
-
-## Заготовка под будущие Главы II–VII (для единой серии)
-- `octave_ward_gate.jpg` — квартал *Начала* и застава Епископа Ограды.
-- `octave_arch_galleries.jpg` — белые галереи трёх архиепископов.
-- `octave_mirror_foundry.jpg` — свинцовые цистерны и зеркальный цех Сил.
-- `octave_blind_archive.jpg` — Слепая Палата Херувимов.
-- `octave_thrones_bridge.jpg` — каменные кольца-Престолы над пустотой.
-- `octave_seventh_choir.jpg` — порог Верхнего Хора и печи Серафимов.
+## Подключение после генерации
+Просто положи файлы с теми же именами в `public/assets/places/` или `public/assets/portraits/`, оптимизируй до `1280px` (places) / `640px` (portraits), добавь ключи портретов в `public/assets/manifest.json` (`# portrait:` уже проставлены в `.ink`-файлах Главы I!), прогони `npm test` и закоммить патч-версией `v2.0.x`.
