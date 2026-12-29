@@ -35,7 +35,7 @@ export function LibrarySettingsPopover({
       onClick={onClose}
     >
       <div
-        className="vault-popover w-full max-w-[330px] rounded-xl p-5"
+        className="vault-popover w-full max-w-[320px] p-5"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-label="Настройки меню Story Vault"
@@ -53,7 +53,7 @@ export function LibrarySettingsPopover({
               audioEngine.playSfx('click');
               onClose();
             }}
-            className="vault-btn-ghost flex h-8 w-8 items-center justify-center rounded-lg text-[#9eb0c9]"
+            className="vault-ctrl flex h-8 w-8 items-center justify-center text-[#9ea6b3]"
             aria-label="Закрыть настройки меню"
           >
             <X className="h-4 w-4" />
@@ -119,7 +119,7 @@ export function LibrarySettingsPopover({
                 audioEngine.playSfx('click');
                 update('particlesEnabled', !settings.particlesEnabled);
               }}
-              className="vault-toggle-row flex w-full items-center justify-between rounded-lg px-3 py-2 text-[12px]"
+              className="vault-toggle-row flex w-full items-center justify-between px-3 py-2 text-[12px]"
             >
               <span className="flex items-center gap-2 text-[#d2dce8]">
                 <Sparkles className="h-3.5 w-3.5 text-[#d4b483]" />
@@ -127,7 +127,7 @@ export function LibrarySettingsPopover({
               </span>
               <span
                 className={[
-                  'rounded-full px-2 py-0.5 text-[10px] tracking-[0.1em] uppercase',
+                  'px-2 py-0.5 text-[10px] tracking-[0.1em] uppercase',
                   settings.particlesEnabled
                     ? 'bg-[#d4b483]/20 text-[#ebd0a2]'
                     : 'bg-white/6 text-[#7d8ca3]',
@@ -143,7 +143,7 @@ export function LibrarySettingsPopover({
                 audioEngine.playSfx('click');
                 update('bgMotionEnabled', !settings.bgMotionEnabled);
               }}
-              className="vault-toggle-row flex w-full items-center justify-between rounded-lg px-3 py-2 text-[12px]"
+              className="vault-toggle-row flex w-full items-center justify-between px-3 py-2 text-[12px]"
             >
               <span className="flex items-center gap-2 text-[#d2dce8]">
                 <Wind className="h-3.5 w-3.5 text-[#8ea8cc]" />
@@ -151,7 +151,7 @@ export function LibrarySettingsPopover({
               </span>
               <span
                 className={[
-                  'rounded-full px-2 py-0.5 text-[10px] tracking-[0.1em] uppercase',
+                  'px-2 py-0.5 text-[10px] tracking-[0.1em] uppercase',
                   settings.bgMotionEnabled
                     ? 'bg-[#8ea8cc]/20 text-[#bfd2ec]'
                     : 'bg-white/6 text-[#7d8ca3]',
@@ -167,7 +167,7 @@ export function LibrarySettingsPopover({
                 audioEngine.playSfx('click');
                 onToggleFullscreen();
               }}
-              className="vault-toggle-row flex w-full items-center justify-between rounded-lg px-3 py-2 text-[12px]"
+              className="vault-toggle-row flex w-full items-center justify-between px-3 py-2 text-[12px]"
             >
               <span className="flex items-center gap-2 text-[#d2dce8]">
                 {isFullscreen ? (
@@ -179,7 +179,7 @@ export function LibrarySettingsPopover({
               </span>
               <span
                 className={[
-                  'rounded-full px-2 py-0.5 text-[10px] tracking-[0.1em] uppercase',
+                  'px-2 py-0.5 text-[10px] tracking-[0.1em] uppercase',
                   isFullscreen
                     ? 'bg-[#d4b483]/20 text-[#ebd0a2]'
                     : 'bg-white/6 text-[#7d8ca3]',

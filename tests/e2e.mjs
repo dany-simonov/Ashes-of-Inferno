@@ -88,29 +88,29 @@ async function run() {
       }
     });
 
-    // 1. Общая полка Story Vault -> Настройки меню -> Главное меню «Пепла Инферно» (v1.3)
+    // 1. Общая полка Story Vault -> Настройки меню -> Главное меню «Пепла Инферно» (v1.4)
     await page.goto(url, { waitUntil: 'domcontentloaded' });
-    await page.locator('h1', { hasText: 'Story Vault' }).waitFor({ state: 'visible', timeout: 10000 });
+    await page.locator('h1', { hasText: 'Story' }).waitFor({ state: 'visible', timeout: 10000 });
     await page.waitForTimeout(450);
-    await assertText(page, 'v1.3');
+    await assertText(page, 'v1.4');
     assert.equal(await page.getByRole('button', { name: /Первый спуск/ }).isDisabled(), true);
     assert.equal(await page.getByRole('button', { name: /Новая книга/ }).isDisabled(), true);
-    await page.screenshot({ path: path.join(shotsDir, 'v13_01_library.png') });
+    await page.screenshot({ path: path.join(shotsDir, 'v14_01_library.png') });
     await page.getByRole('button', { name: /Настройки меню/ }).click();
     await page.waitForTimeout(220);
     await assertText(page, 'Пылинки в свете');
-    await page.screenshot({ path: path.join(shotsDir, 'v13_02_library_settings.png') });
+    await page.screenshot({ path: path.join(shotsDir, 'v14_02_library_settings.png') });
     await page.keyboard.press('Escape');
     await page.waitForTimeout(180);
     await page.getByRole('button', { name: /Пепел Инферно/ }).click();
     await page.locator('h1', { hasText: 'Пепел' }).waitFor({ state: 'visible', timeout: 10000 });
     await page.waitForTimeout(250);
-    await assertText(page, 'v1.3');
+    await assertText(page, 'v1.4');
     await assertText(page, 'Глава I · Пробуждение в пепле');
     assert.equal(await page.getByRole('button', { name: /Продолжить/ }).count(), 0);
     // Проверка возврата в библиотеку и обратно
     await page.getByRole('button', { name: /Библиотека/ }).click();
-    await page.locator('h1', { hasText: 'Story Vault' }).waitFor({ state: 'visible', timeout: 5000 });
+    await page.locator('h1', { hasText: 'Story' }).waitFor({ state: 'visible', timeout: 5000 });
     await page.getByRole('button', { name: /Пепел Инферно/ }).click();
     await page.locator('h1', { hasText: 'Пепел' }).waitFor({ state: 'visible', timeout: 5000 });
     await page.getByRole('button', { name: /Выбор главы/ }).click();
@@ -193,7 +193,7 @@ async function run() {
     await page.keyboard.press('Escape');
 
     await page.reload({ waitUntil: 'domcontentloaded' });
-    await page.locator('h1', { hasText: 'Story Vault' }).waitFor({ state: 'visible', timeout: 10000 });
+    await page.locator('h1', { hasText: 'Story' }).waitFor({ state: 'visible', timeout: 10000 });
     await page.getByRole('button', { name: /Пепел Инферно/ }).click();
     await page.locator('h1', { hasText: 'Пепел' }).waitFor({ state: 'visible', timeout: 10000 });
     await page.getByRole('button', { name: /Продолжить/ }).click();

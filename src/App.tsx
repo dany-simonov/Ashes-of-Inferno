@@ -38,7 +38,7 @@ const FALLBACK_MANIFEST: AssetManifest = {
   },
   portraits: {},
   music: {
-    library_theme: './assets/music/library_theme.mp3',
+    library_theme: './assets/music/library_theme_v2.mp3',
     ash_theme: './assets/music/ash_theme.mp3',
     kriptos_theme: './assets/music/kriptos_theme.mp3',
   },

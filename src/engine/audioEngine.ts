@@ -50,14 +50,14 @@ class AudioEngine {
 
     void next.play().catch(() => {});
 
-    const steps = 24;
+    const steps = 14;
     let tick = 0;
     const prevStartVol = prev ? prev.volume : 0;
 
     this.fadeTimer = window.setInterval(() => {
       tick += 1;
       const t = Math.min(1, tick / steps);
-      next.volume = this.musicVolume * t;
+      next.volume = this.musicVolume * (prev ? t : Math.max(0.25, t));
       if (prev) {
         prev.volume = Math.max(0, prevStartVol * (1 - t));
       }
@@ -71,7 +71,7 @@ class AudioEngine {
         }
         this.fadingEl = null;
       }
-    }, 65);
+    }, 55);
   }
 
   private getCtx(): AudioContext | null {

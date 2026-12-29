@@ -619,113 +619,87 @@ textarea {
 }
 
 /* ============================================================
-   Нейтральная тема библиотеки Story Vault (полночный сланец и латунь)
+   Редакционная тема библиотеки Story Vault (графит, бумага, латунь)
    Полностью отделена от базальта и рун «Пепла Инферно».
    ============================================================ */
-.vault-atmosphere {
+.vault-scrim {
   background:
-    radial-gradient(ellipse 75% 58% at 24% 18%, rgba(114, 146, 194, 0.14) 0%, transparent 65%),
-    radial-gradient(ellipse 55% 45% at 80% 72%, rgba(212, 180, 131, 0.10) 0%, transparent 65%),
-    linear-gradient(180deg, rgba(10, 14, 22, 0.36) 0%, rgba(10, 13, 20, 0.48) 52%, rgba(7, 10, 16, 0.72) 100%);
+    linear-gradient(180deg, rgba(10, 12, 16, 0.56) 0%, rgba(10, 12, 16, 0.48) 46%, rgba(9, 11, 14, 0.80) 100%),
+    linear-gradient(90deg, rgba(9, 11, 14, 0.45) 0%, transparent 50%, rgba(9, 11, 14, 0.35) 100%);
 }
 
-.vault-card {
-  background: linear-gradient(165deg, rgba(22, 29, 43, 0.82) 0%, rgba(14, 18, 28, 0.90) 100%);
-  backdrop-filter: blur(14px);
-  border: 1px solid rgba(212, 180, 131, 0.34);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 248, 232, 0.12),
-    inset 2px 0 0 rgba(212, 180, 131, 0.18),
-    0 20px 55px rgba(3, 6, 12, 0.68);
+.vault-ctrl {
+  background: rgba(14, 17, 22, 0.72);
+  border: 1px solid rgba(226, 220, 208, 0.16);
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 
-.vault-card:hover {
-  border-color: rgba(228, 197, 146, 0.72);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 248, 232, 0.22),
-    inset 2px 0 0 rgba(228, 197, 146, 0.38),
-    0 28px 70px rgba(2, 5, 11, 0.78),
-    0 0 32px rgba(212, 180, 131, 0.14);
+.vault-ctrl:hover {
+  background: rgba(24, 28, 36, 0.90);
+  border-color: rgba(214, 190, 150, 0.52);
+  color: #f4f1eb;
 }
 
-.vault-card-locked {
-  background: linear-gradient(165deg, rgba(17, 22, 32, 0.62) 0%, rgba(11, 14, 22, 0.74) 100%);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(143, 164, 196, 0.16);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    0 14px 36px rgba(3, 6, 12, 0.48);
+.vault-folio {
+  background: #101318;
+  border: 1px solid rgba(214, 190, 150, 0.34);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.56);
 }
 
-.vault-btn-ghost {
-  background: rgba(18, 24, 36, 0.62);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(154, 177, 209, 0.22);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease,
-    transform 0.2s ease;
+.vault-folio:hover {
+  border-color: rgba(214, 190, 150, 0.78);
+  box-shadow: 0 28px 66px rgba(0, 0, 0, 0.72);
 }
 
-.vault-btn-ghost:hover {
-  background: rgba(28, 37, 54, 0.84);
-  border-color: rgba(212, 180, 131, 0.48);
-  color: #f4f7fb;
+.vault-folio-locked {
+  background: rgba(15, 18, 23, 0.82);
+  border: 1px solid rgba(220, 224, 232, 0.10);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
 }
 
 .vault-popover {
-  background: linear-gradient(165deg, rgba(19, 25, 38, 0.96) 0%, rgba(12, 16, 25, 0.98) 100%);
-  backdrop-filter: blur(22px);
-  border: 1px solid rgba(175, 196, 224, 0.22);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 24px 70px rgba(2, 5, 12, 0.82);
+  background: #111419;
+  border: 1px solid rgba(214, 190, 150, 0.28);
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.82);
 }
 
 .vault-toggle-row {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(154, 177, 209, 0.14);
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(220, 224, 232, 0.10);
+  transition: background-color 0.18s ease, border-color 0.18s ease;
 }
 
 .vault-toggle-row:hover {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(212, 180, 131, 0.34);
+  background: rgba(255, 255, 255, 0.055);
+  border-color: rgba(214, 190, 150, 0.38);
 }
 
 .vault-slider {
   -webkit-appearance: none;
   appearance: none;
-  height: 4px;
-  border-radius: 9999px;
-  background: rgba(154, 177, 209, 0.22);
+  height: 2px;
+  background: rgba(220, 224, 232, 0.22);
   outline: none;
 }
 
 .vault-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 14px;
-  height: 14px;
-  border-radius: 9999px;
-  background: #e4c796;
-  border: 2px solid #141b29;
-  box-shadow: 0 0 10px rgba(212, 180, 131, 0.45);
+  width: 12px;
+  height: 12px;
+  background: #d6be96;
+  border: 2px solid #111419;
 }
 
 .vault-slider::-moz-range-thumb {
-  width: 14px;
-  height: 14px;
-  border-radius: 9999px;
-  background: #e4c796;
-  border: 2px solid #141b29;
-  box-shadow: 0 0 10px rgba(212, 180, 131, 0.45);
+  width: 12px;
+  height: 12px;
+  background: #d6be96;
+  border: 2px solid #111419;
 }
 
-/* Отдельные деликатные курсоры для нейтральной библиотеки */
+/* Отдельные деликатные курсоры для библиотеки */
 .vault-theme {
-  --cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M3 2L3 20.5L8.2 15.6L11.7 23L14.3 21.8L10.8 14.5L17.8 14.5Z' fill='%23101723' stroke='%23dce5f2' stroke-width='1.45' stroke-linejoin='round'/%3E%3Ccircle cx='7.1' cy='10.6' r='1.35' fill='%23d4b483'/%3E%3C/svg%3E") 3 2, default;
-  --cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M3 2L3 20.5L8.2 15.6L11.7 23L14.3 21.8L10.8 14.5L17.8 14.5Z' fill='%231b2435' stroke='%23ebd0a2' stroke-width='1.65' stroke-linejoin='round'/%3E%3Cpath d='M7.2 8.8L8.8 10.6L7.2 12.4L5.6 10.6Z' fill='%23fff1d2'/%3E%3C/svg%3E") 3 2, pointer;
+  --cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M3 2L3 20.5L8.2 15.6L11.7 23L14.3 21.8L10.8 14.5L17.8 14.5Z' fill='%23101318' stroke='%23e8e4dc' stroke-width='1.45' stroke-linejoin='round'/%3E%3Ccircle cx='7.1' cy='10.6' r='1.35' fill='%23d6be96'/%3E%3C/svg%3E") 3 2, default;
+  --cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M3 2L3 20.5L8.2 15.6L11.7 23L14.3 21.8L10.8 14.5L17.8 14.5Z' fill='%231f1b14' stroke='%23edd8b3' stroke-width='1.65' stroke-linejoin='round'/%3E%3Cpath d='M7.2 8.8L8.8 10.6L7.2 12.4L5.6 10.6Z' fill='%23fff2da'/%3E%3C/svg%3E") 3 2, pointer;
 }

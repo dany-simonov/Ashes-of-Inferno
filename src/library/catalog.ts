@@ -6,13 +6,12 @@ export interface BookDefinition {
   genre: string;
   status: BookStatus;
   statusLabel: string;
-  rune: string;
+  indexLabel: string;
   version?: string;
   meta?: string;
   readTime?: string;
   description: string;
   coverBgKey?: string;
-  accentHex?: string;
   saveNamespace?: string;
 }
 
@@ -20,32 +19,30 @@ export const LIBRARY_BOOKS: BookDefinition[] = [
   {
     id: 'ashes-of-inferno',
     title: 'Пепел Инферно',
-    genre: 'Тёмное фэнтези · Завершена',
+    genre: 'Тёмное фэнтези',
     status: 'ready',
-    statusLabel: 'Открыта',
-    rune: 'ᛉ',
+    statusLabel: 'Доступна',
+    indexLabel: '01',
     version: 'v1.1',
-    meta: '6 глав · 5 концовок · 34 100 слов',
-    readTime: '~2 ч прохождения',
+    meta: '6 глав · 5 концовок',
+    readTime: '~2 ч',
     description:
       'Пробуждение в пепле без имени, три подземных уровня, семь клейм и цена старых долгов перед Третьей Дверью.',
     coverBgKey: 'menu_hero',
-    accentHex: '#d8894c',
     saveNamespace: 'ashes_of_inferno_saves_v04',
   },
   {
     id: 'first-descent',
     title: 'Первый спуск',
-    genre: 'Приквел · Во вселенной Инферно',
+    genre: 'Приквел · Скоро',
     status: 'upcoming',
-    statusLabel: 'Скоро',
-    rune: 'ᚲ',
-    meta: 'Этап замысла',
-    readTime: '~45–60 мин (план)',
+    statusLabel: 'В замысле',
+    indexLabel: '02',
+    meta: 'Скоро',
+    readTime: '~1 ч',
     description:
       'За сто лет до опрокинутой телеги: как зажглись три фонаря, кто держал порог до нас и почему под городом застыл лёд.',
-    coverBgKey: 'hall_of_names',
-    accentHex: '#7fa1c9',
+    coverBgKey: 'cover_first_descent',
   },
   {
     id: 'new-book',
@@ -53,10 +50,10 @@ export const LIBRARY_BOOKS: BookDefinition[] = [
     genre: 'Отдельная история',
     status: 'planned',
     statusLabel: 'Скоро',
-    rune: 'ᛟ',
-    meta: 'Свободный слот полки',
-    readTime: 'Время уточняется',
+    indexLabel: '03',
+    meta: 'Недоступно',
     description:
       'Новый мир, другие правила, свежие персонажи и собственная система выборов. Место на полке ждёт первой главы.',
+    coverBgKey: 'cover_new_book',
   },
 ];
