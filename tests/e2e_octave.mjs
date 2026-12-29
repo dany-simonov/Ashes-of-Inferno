@@ -105,9 +105,19 @@ async function run() {
     assert.equal(brokenImagesLib, 0, 'All library images must load');
     await page.screenshot({ path: path.join(shotsDir, 'v20_01_library.png') });
 
-    // 2. Open "Седьмая Октава"
+    // 2. Open "Седьмая Октава" -> verify live equal-power crossfade (library -> octave_organ)
     await page.locator('button', { hasText: 'Седьмая Октава' }).click();
-    await page.waitForTimeout(700);
+    await page.waitForTimeout(350);
+    const fadeMid = await page.evaluate(() => window.__storyVaultAudio?.());
+    assert.ok(fadeMid, 'AudioEngine debug state must be exposed');
+    assert.ok(fadeMid.currentTrackSrc.includes('octave_organ'), `Expected octave_organ, got ${fadeMid.currentTrackSrc}`);
+    assert.equal(fadeMid.isCrossfading, true, 'Crossfade must be active mid-transition');
+    assert.ok(fadeMid.currentVolume > 0 && fadeMid.fadingVolume > 0, `Both tracks must overlap during crossfade: ${JSON.stringify(fadeMid)}`);
+    await page.waitForTimeout(1900);
+    const fadeEnd = await page.evaluate(() => window.__storyVaultAudio?.());
+    assert.equal(fadeEnd.isCrossfading, false, 'Crossfade must complete cleanly');
+    assert.ok(fadeEnd.currentVolume >= fadeEnd.targetMusicVolume * 0.95, 'Incoming track must reach target volume');
+    console.log('  ✓ Live equal-power crossfade verified (library -> octave_organ)');
 
     const hasOctaveTheme = await page.locator('.octave-theme').count();
     assert.ok(hasOctaveTheme > 0, 'Must activate .octave-theme');
@@ -130,7 +140,7 @@ async function run() {
     await page.locator('button', { hasText: 'Настройки' }).click();
     await page.waitForTimeout(250);
     const settingsBody = await page.innerText('body');
-    assert.ok(settingsBody.includes('v2.1.1'), 'Settings must show unified version v2.1.1');
+    assert.ok(settingsBody.includes('v2.1.2'), 'Settings must show unified version v2.1.2');
     assert.ok(settingsBody.includes('Не во гнев сказано'), 'Octave settings sample must render');
     await page.keyboard.press('Escape');
     await page.waitForTimeout(200);
@@ -173,6 +183,9 @@ async function run() {
     await page.waitForTimeout(350);
     await page.locator('button', { hasText: 'Спуститься в забытый подклет' }).click();
     await page.waitForTimeout(350);
+    const cryptAudio = await page.evaluate(() => window.__storyVaultAudio?.());
+    assert.ok(cryptAudio.currentTrackSrc.includes('octave_cello'), `Expected octave_cello in crypt, got ${cryptAudio.currentTrackSrc}`);
+    assert.equal(cryptAudio.isCrossfading, true, 'Crossfade must fire when entering crypt');
     await page.locator('button', { hasText: 'Войти в подклет' }).click();
     await page.waitForTimeout(450);
     await page.locator('button', { hasText: 'Взять и Примочку, и чёрную соль' }).click();

@@ -10,7 +10,7 @@
 ~ location_name = "Застава Епископа Ограды"
 # format: narrative
 # bg: octave_longin_hall
-# music: octave_organ
+# music: octave_polyphony
 # unlock_codex: oct_place_longin_hall
 
 Застава Ограды напоминала не соборную приёмную, а старую крепостную караульню. Ни ковров, ни резных пюпитров — один длинный свинцовый стол посреди холодного зала, тяжёлая железная стойка с опечатанными ключами и две стеклянные лампы, горевшие без единой полоски копоти. Пахло железом, сухой солью, влажной шерстью плащей и холодным воском.
@@ -31,7 +31,7 @@
 === oct_ch2_longin_talk ===
 # format: dialogue
 # bg: octave_longin_hall
-# music: octave_organ
+# music: octave_polyphony
 # portrait: octave_longin
 # speaker: Епископ Лонгин
 # speaker_role: Хранитель Ограды Второго Уступа
@@ -111,7 +111,7 @@
 ~ clamp_harmony()
 # format: narrative
 # bg: octave_longin_hall
-# music: octave_organ
+# music: octave_polyphony
 # toast: Обет Звонарям закрыт · Лист подложен
 
 Пока писарь отвернулся к железной стойке за новой банкой воска, я одним тихим движением протолкнул сложенный лист Фомы Клина под самую кромку верхней стопки. Ни звука, ни дрогнувшей манжеты.
