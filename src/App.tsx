@@ -48,6 +48,10 @@ const FALLBACK_MANIFEST: AssetManifest = {
     kriptos_theme: './assets/music/kriptos_theme.mp3',
     octave_organ: './assets/music/octave_organ.mp3',
     octave_chant: './assets/music/octave_chant.mp3',
+    octave_frescobaldi: './assets/music/octave_frescobaldi.mp3',
+    octave_cello: './assets/music/octave_cello.mp3',
+    octave_polyphony: './assets/music/octave_polyphony.mp3',
+    octave_bells: './assets/music/octave_bells.mp3',
   },
 };
 

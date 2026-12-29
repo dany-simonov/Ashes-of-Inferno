@@ -1,14 +1,42 @@
-// Двухканальный аудиодвижок с мягким кроссфейдом музыки
+// Двухканальный аудиодвижок с равномощностным кроссфейдом музыки (sin/cos)
 // и тихими процедурными звуками интерфейса (без внешних файлов SFX).
+
+export interface AudioDebugState {
+  currentTrackSrc: string;
+  fadingTrackSrc: string;
+  currentVolume: number;
+  fadingVolume: number;
+  isCrossfading: boolean;
+  targetMusicVolume: number;
+}
 
 class AudioEngine {
   private currentEl: HTMLAudioElement | null = null;
   private fadingEl: HTMLAudioElement | null = null;
   private currentTrackSrc = '';
+  private fadingTrackSrc = '';
   private musicVolume = 0.35;
   private sfxVolume = 0.45;
   private fadeTimer: number | null = null;
   private ctx: AudioContext | null = null;
+
+  constructor() {
+    if (typeof window !== 'undefined') {
+      (window as unknown as Record<string, unknown>).__storyVaultAudio = () =>
+        this.getDebugState();
+    }
+  }
+
+  public getDebugState(): AudioDebugState {
+    return {
+      currentTrackSrc: this.currentTrackSrc,
+      fadingTrackSrc: this.fadingTrackSrc,
+      currentVolume: this.currentEl ? Number(this.currentEl.volume.toFixed(3)) : 0,
+      fadingVolume: this.fadingEl ? Number(this.fadingEl.volume.toFixed(3)) : 0,
+      isCrossfading: this.fadeTimer !== null,
+      targetMusicVolume: this.musicVolume,
+    };
+  }
 
   public setVolumes(musicVol: number, sfxVol: number): void {
     this.musicVolume = Math.max(0, Math.min(1, musicVol));
@@ -29,6 +57,8 @@ class AudioEngine {
       this.unlock();
       return;
     }
+
+    const prevSrc = this.currentTrackSrc;
     this.currentTrackSrc = src;
 
     if (this.fadeTimer !== null) {
@@ -38,10 +68,12 @@ class AudioEngine {
     if (this.fadingEl) {
       this.fadingEl.pause();
       this.fadingEl = null;
+      this.fadingTrackSrc = '';
     }
 
     const prev = this.currentEl;
     this.fadingEl = prev;
+    this.fadingTrackSrc = prev ? prevSrc : '';
 
     const next = new Audio(src);
     next.loop = true;
@@ -50,16 +82,22 @@ class AudioEngine {
 
     void next.play().catch(() => {});
 
-    const steps = 14;
+    // Равномощностный кроссфейд (~1.8 сек, 30 шагов по 60 мс):
+    // sin(t*pi/2) и cos(t*pi/2) исключают провал громкости посередине перехода.
+    const steps = 30;
     let tick = 0;
     const prevStartVol = prev ? prev.volume : 0;
 
     this.fadeTimer = window.setInterval(() => {
       tick += 1;
       const t = Math.min(1, tick / steps);
-      next.volume = this.musicVolume * (prev ? t : Math.max(0.25, t));
+      const gainIn = Math.sin(t * Math.PI * 0.5);
+      const gainOut = Math.cos(t * Math.PI * 0.5);
+      next.volume = prev
+        ? Math.min(1, this.musicVolume * gainIn)
+        : Math.min(1, this.musicVolume * Math.max(0.25, gainIn));
       if (prev) {
-        prev.volume = Math.max(0, prevStartVol * (1 - t));
+        prev.volume = Math.max(0, prevStartVol * gainOut);
       }
       if (t >= 1) {
         if (this.fadeTimer !== null) {
@@ -70,14 +108,17 @@ class AudioEngine {
           prev.pause();
         }
         this.fadingEl = null;
+        this.fadingTrackSrc = '';
       }
-    }, 55);
+    }, 60);
   }
 
   private getCtx(): AudioContext | null {
     if (this.sfxVolume <= 0.01) return null;
     if (!this.ctx) {
-      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       if (!AudioCtx) return null;
       this.ctx = new AudioCtx();
     }
