@@ -1,5 +1,11 @@
 import { Story } from 'inkjs';
-import type { SceneFormat, StoryChoice, StorySceneState } from '../types/game';
+import type {
+  FactionDefinition,
+  RuneDefinition,
+  SceneFormat,
+  StoryChoice,
+  StorySceneState,
+} from '../types/game';
 import { FACTION_DEFINITIONS, RUNE_DEFINITIONS } from '../data/lore';
 
 const VALID_FORMATS = new Set<SceneFormat>([
@@ -9,6 +15,39 @@ const VALID_FORMATS = new Set<SceneFormat>([
   'dialogue',
   'camp',
 ]);
+
+export interface BookEngineSchema {
+  defaultBg: string;
+  defaultMusic: string;
+  defaultChapterTitle: string;
+  bodyVar: string;
+  bodyMin: number;
+  bodyMax: number;
+  bodyDefault: number;
+  mindVar: string;
+  mindMin: number;
+  mindMax: number;
+  mindDefault: number;
+  runes: RuneDefinition[];
+  factions: FactionDefinition[];
+  extraIntVars?: { key: string; defaultVal: number; min?: number; max?: number }[];
+}
+
+export const DEFAULT_INFERNO_SCHEMA: BookEngineSchema = {
+  defaultBg: 'menu_hero',
+  defaultMusic: 'ash_theme',
+  defaultChapterTitle: 'Пепел Инферно',
+  bodyVar: 'body',
+  bodyMin: 0,
+  bodyMax: 4,
+  bodyDefault: 4,
+  mindVar: 'ash_mind',
+  mindMin: 0,
+  mindMax: 100,
+  mindDefault: 75,
+  runes: RUNE_DEFINITIONS,
+  factions: FACTION_DEFINITIONS,
+};
 
 function parseTagPairs(tags: string[] | null): Record<string, string> {
   const map: Record<string, string> = {};
@@ -32,18 +71,28 @@ function parseTagPairs(tags: string[] | null): Record<string, string> {
 
 export class InkEngine {
   private story: Story;
-  private lastBg = 'menu_hero';
-  private lastMusic = 'ash_theme';
+  private schema: BookEngineSchema;
+  private lastBg: string;
+  private lastMusic: string;
 
-  constructor(compiledJson: Record<string, unknown>) {
+  constructor(
+    compiledJson: Record<string, unknown>,
+    schema: BookEngineSchema = DEFAULT_INFERNO_SCHEMA
+  ) {
+    this.schema = schema;
     this.story = new Story(compiledJson);
+    this.lastBg = schema.defaultBg;
+    this.lastMusic = schema.defaultMusic;
   }
 
   public getStateJson(): string {
     return this.story.state.ToJson();
   }
 
-  public loadStateJson(json: string, restoreMeta?: { bgKey?: string; musicKey?: string }): void {
+  public loadStateJson(
+    json: string,
+    restoreMeta?: { bgKey?: string; musicKey?: string }
+  ): void {
     this.story.state.LoadJson(json);
     if (restoreMeta?.bgKey) this.lastBg = restoreMeta.bgKey;
     if (restoreMeta?.musicKey) this.lastMusic = restoreMeta.musicKey;
@@ -54,10 +103,14 @@ export class InkEngine {
     if (musicKey) this.lastMusic = musicKey;
   }
 
-  public reset(compiledJson: Record<string, unknown>): void {
+  public reset(
+    compiledJson: Record<string, unknown>,
+    schema?: BookEngineSchema
+  ): void {
+    if (schema) this.schema = schema;
     this.story = new Story(compiledJson);
-    this.lastBg = 'menu_hero';
-    this.lastMusic = 'ash_theme';
+    this.lastBg = this.schema.defaultBg;
+    this.lastMusic = this.schema.defaultMusic;
   }
 
   public jumpToKnot(
@@ -114,19 +167,51 @@ export class InkEngine {
           .map((s) => s.trim())
           .filter(Boolean)
       );
-      for (const id of tags.unlock_codex.split(',').map((s) => s.trim()).filter(Boolean)) {
+      for (const id of tags.unlock_codex
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean)) {
         set.add(id);
       }
       this.story.variablesState['codex_unlocked'] = Array.from(set).join(',');
     }
 
-    // Держим числовые границы в Ink в синхронизации с UI
-    const rawBody = Number(this.story.variablesState['body'] ?? 4);
-    const clampedBody = Math.max(0, Math.min(4, Number.isFinite(rawBody) ? Math.round(rawBody) : 4));
-    const rawMind = Number(this.story.variablesState['ash_mind'] ?? 75);
-    const clampedMind = Math.max(0, Math.min(100, Number.isFinite(rawMind) ? Math.round(rawMind) : 75));
-    this.story.variablesState['body'] = clampedBody;
-    this.story.variablesState['ash_mind'] = clampedMind;
+    const rawBody = Number(
+      this.story.variablesState[this.schema.bodyVar] ?? this.schema.bodyDefault
+    );
+    const clampedBody = Math.max(
+      this.schema.bodyMin,
+      Math.min(
+        this.schema.bodyMax,
+        Number.isFinite(rawBody) ? Math.round(rawBody) : this.schema.bodyDefault
+      )
+    );
+
+    const rawMind = Number(
+      this.story.variablesState[this.schema.mindVar] ?? this.schema.mindDefault
+    );
+    const clampedMind = Math.max(
+      this.schema.mindMin,
+      Math.min(
+        this.schema.mindMax,
+        Number.isFinite(rawMind) ? Math.round(rawMind) : this.schema.mindDefault
+      )
+    );
+
+    this.story.variablesState[this.schema.bodyVar] = clampedBody;
+    this.story.variablesState[this.schema.mindVar] = clampedMind;
+
+    const extraStats: Record<string, number> = {};
+    if (this.schema.extraIntVars) {
+      for (const spec of this.schema.extraIntVars) {
+        const raw = Number(this.story.variablesState[spec.key] ?? spec.defaultVal);
+        let val = Number.isFinite(raw) ? Math.round(raw) : spec.defaultVal;
+        if (spec.min !== undefined) val = Math.max(spec.min, val);
+        if (spec.max !== undefined) val = Math.min(spec.max, val);
+        this.story.variablesState[spec.key] = val;
+        extraStats[spec.key] = val;
+      }
+    }
 
     const choices: StoryChoice[] = this.story.currentChoices.map((choice) => {
       const cTags = parseTagPairs(choice.tags);
@@ -150,16 +235,13 @@ export class InkEngine {
       format = 'choice';
     }
 
-    const body = clampedBody;
-    const ashMind = clampedMind;
-
     const runes: Record<string, boolean> = {};
-    for (const def of RUNE_DEFINITIONS) {
+    for (const def of this.schema.runes) {
       runes[def.id] = Number(this.story.variablesState[def.varName] ?? 0) > 0;
     }
 
     const factions: Record<string, number> = {};
-    for (const def of FACTION_DEFINITIONS) {
+    for (const def of this.schema.factions) {
       factions[def.id] = Number(this.story.variablesState[def.varName] ?? 0);
     }
 
@@ -181,14 +263,19 @@ export class InkEngine {
       spreadSubtitle: tags.subtitle,
       toast: tags.toast,
       canEnd: choices.length === 0 && !this.story.canContinue,
-      body,
-      ashMind,
-      chapterTitle: String(this.story.variablesState['chapter_title'] ?? 'Пепел Инферно'),
-      locationName: String(this.story.variablesState['location_name'] ?? 'Неизвестное место'),
+      body: clampedBody,
+      ashMind: clampedMind,
+      chapterTitle: String(
+        this.story.variablesState['chapter_title'] ?? this.schema.defaultChapterTitle
+      ),
+      locationName: String(
+        this.story.variablesState['location_name'] ?? 'Неизвестное место'
+      ),
       levelNum: Number(this.story.variablesState['level_num'] ?? 1),
       runes,
       factions,
       codexUnlocked,
+      extraStats,
     };
   }
 }

@@ -39,6 +39,10 @@ export interface StoryChoice {
   isContinue: boolean;
 }
 
+export type BookTheme = 'inferno' | 'octave';
+
+export type CodexCategory = 'world' | 'faction' | 'place' | 'rune';
+
 export interface StorySceneState {
   format: SceneFormat;
   paragraphs: string[];
@@ -53,7 +57,7 @@ export interface StorySceneState {
   toast?: string;
   canEnd?: boolean;
 
-  // Переменные из Ink
+  // Переменные из Ink (общие и книжные)
   body: number;
   ashMind: number;
   chapterTitle: string;
@@ -62,6 +66,7 @@ export interface StorySceneState {
   runes: Record<string, boolean>;
   factions: Record<string, number>;
   codexUnlocked: string[];
+  extraStats?: Record<string, number>;
 }
 
 export interface SaveSlot {
@@ -99,7 +104,7 @@ export interface FactionDefinition {
 
 export interface CodexEntry {
   id: string;
-  category: 'world' | 'faction' | 'place' | 'rune';
+  category: CodexCategory;
   title: string;
   subtitle: string;
   body: string;

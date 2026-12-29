@@ -1,12 +1,12 @@
 import type { SaveSlot } from '../types/game';
 
-const SAVES_KEY = 'ashes_of_inferno_saves_v04';
+export const DEFAULT_SAVES_KEY = 'ashes_of_inferno_saves_v04';
 export const AUTO_SAVE_ID = 'auto';
 export const MANUAL_SLOT_IDS = ['slot_1', 'slot_2', 'slot_3'];
 
-export function loadAllSaves(): Record<string, SaveSlot> {
+export function loadAllSaves(storageKey: string = DEFAULT_SAVES_KEY): Record<string, SaveSlot> {
   try {
-    const raw = localStorage.getItem(SAVES_KEY);
+    const raw = localStorage.getItem(storageKey);
     if (!raw) return {};
     return JSON.parse(raw) as Record<string, SaveSlot>;
   } catch {
@@ -14,31 +14,37 @@ export function loadAllSaves(): Record<string, SaveSlot> {
   }
 }
 
-export function persistSave(slot: SaveSlot): Record<string, SaveSlot> {
-  const all = loadAllSaves();
+export function persistSave(
+  slot: SaveSlot,
+  storageKey: string = DEFAULT_SAVES_KEY
+): Record<string, SaveSlot> {
+  const all = loadAllSaves(storageKey);
   all[slot.id] = slot;
   try {
-    localStorage.setItem(SAVES_KEY, JSON.stringify(all));
+    localStorage.setItem(storageKey, JSON.stringify(all));
   } catch {
     // ignore storage quota errors
   }
   return all;
 }
 
-export function deleteSave(slotId: string): Record<string, SaveSlot> {
-  const all = loadAllSaves();
+export function deleteSave(
+  slotId: string,
+  storageKey: string = DEFAULT_SAVES_KEY
+): Record<string, SaveSlot> {
+  const all = loadAllSaves(storageKey);
   delete all[slotId];
   try {
-    localStorage.setItem(SAVES_KEY, JSON.stringify(all));
+    localStorage.setItem(storageKey, JSON.stringify(all));
   } catch {
     // ignore storage quota errors
   }
   return all;
 }
 
-export function clearAllSaves(): void {
+export function clearAllSaves(storageKey: string = DEFAULT_SAVES_KEY): void {
   try {
-    localStorage.removeItem(SAVES_KEY);
+    localStorage.removeItem(storageKey);
   } catch {
     // ignore
   }
