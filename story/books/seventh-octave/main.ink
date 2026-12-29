@@ -30,5 +30,21 @@ INCLUDE chapters/ch02/05b_apocrypha_niche.ink
 INCLUDE chapters/ch02/05c_longin_armory.ink
 INCLUDE chapters/ch02/06_tier2_gate_and_summary.ink
 INCLUDE chapters/ch02/06b_tier2_bell_vigil.ink
+INCLUDE chapters/ch03/01_gallery_arrival.ink
+INCLUDE chapters/ch03/01b_scribe_refectory.ink
+INCLUDE chapters/ch03/01c_gallery_procession.ink
+INCLUDE chapters/ch03/02_nikodim_letter.ink
+INCLUDE chapters/ch03/02b_nikodim_archive.ink
+INCLUDE chapters/ch03/02c_nikodim_clerk_room.ink
+INCLUDE chapters/ch03/03_savva_parish.ink
+INCLUDE chapters/ch03/03b_savva_petitioners.ink
+INCLUDE chapters/ch03/03c_savva_infirmary.ink
+INCLUDE chapters/ch03/04_kassiy_mirrors.ink
+INCLUDE chapters/ch03/04b_kassiy_lens_gallery.ink
+INCLUDE chapters/ch03/05_tainted_eavesdrop.ink
+INCLUDE chapters/ch03/05b_tainted_parable.ink
+INCLUDE chapters/ch03/06_raphael_session.ink
+INCLUDE chapters/ch03/06c_vow_echoes_and_akim.ink
+INCLUDE chapters/ch03/06b_gallery_camp_and_exit.ink
 
 -> oct_ch01_opening

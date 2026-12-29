@@ -97,6 +97,36 @@ VAR ch1_savel_spoke = false
 VAR ch2_korniliy_spoke = false
 VAR ch2_dorofey_passed = false
 
+// Глава III «Три Архиепископа»
+VAR rep_nikodim = 0
+VAR rep_savva = 0
+VAR rep_kassiy = 0
+VAR rep_raphael = 0
+VAR ch3_hub_count = 0
+VAR ch3_hub_first = ""
+VAR ch3_visited_nikodim = false
+VAR ch3_visited_savva = false
+VAR ch3_visited_kassiy = false
+VAR ch3_visited_refectory = false
+VAR ch3_visited_petitioners = false
+VAR ch3_visited_lens = false
+VAR ch3_visited_tainted = false
+VAR ch3_nikodim_stance = ""
+VAR ch3_savva_stance = ""
+VAR ch3_kassiy_stance = ""
+VAR ch3_found_sixth_amendment = false
+VAR ch3_saw_tower_flicker = false
+VAR ch3_eavesdropped_raphael = false
+VAR has_tainted_cipher_key = false
+VAR has_sixth_amendment_copy = false
+VAR has_widow_petition = false
+VAR has_mirror_ledger = false
+VAR ch3_raphael_verdict = ""
+VAR ch3_chosen_wing = ""
+VAR ch3_tier4_route = ""
+VAR ch3_camp_done = false
+VAR ch3_gedeon_fate = ""
+
 === function clamp_harmony() ===
 { harmony < 0:
     ~ harmony = 0
