@@ -26,7 +26,7 @@ export const LIBRARY_BOOKS: BookDefinition[] = [
     rune: 'ᛉ',
     version: 'v1.1',
     meta: '6 глав · 5 концовок · 34 100 слов',
-    readTime: '~1.5–2 ч прохождения',
+    readTime: '~2 ч прохождения',
     description:
       'Пробуждение в пепле без имени, три подземных уровня, семь клейм и цена старых долгов перед Третьей Дверью.',
     coverBgKey: 'menu_hero',
