@@ -10,7 +10,7 @@
 ~ location_name = "Чердак Подписчиков"
 # format: narrative
 # bg: octave_forgers_loft
-# music: octave_organ
+# music: octave_cello
 # unlock_codex: oct_place_forgers_loft,oct_faction_forgers
 
 Узкая деревянная лестница над старой пекарней пахла мучной пылью, уксусом и горячим льняным маслом. Последний пролёт скрипел так сухо, что даже аккуратный шаг отзывался в стропилах. Под самой свинцовой кровлей пряталась низкая мансарда с единственным слуховым окном, завешенным промасленной холстиной.
@@ -31,7 +31,7 @@
 === oct_ch2_zakhar_talk ===
 # format: dialogue
 # bg: octave_forgers_loft
-# music: octave_organ
+# music: octave_cello
 # portrait: octave_zakhar_forger
 # speaker: Мастер Захарий
 # speaker_role: Старший Подписчик
