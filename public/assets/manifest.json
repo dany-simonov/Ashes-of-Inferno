@@ -16,6 +16,12 @@
     "octave_forgers_loft": "./assets/places/octave_forgers_loft.jpg",
     "octave_longin_hall": "./assets/places/octave_longin_hall.jpg",
     "octave_tier2_arch": "./assets/places/octave_tier2_arch.jpg",
+    "octave_college_gallery": "./assets/places/octave_college_gallery.jpg",
+    "octave_scribe_refectory": "./assets/places/octave_scribe_refectory.jpg",
+    "octave_nikodim_hall": "./assets/places/octave_nikodim_hall.jpg",
+    "octave_savva_hall": "./assets/places/octave_savva_hall.jpg",
+    "octave_kassiy_hall": "./assets/places/octave_kassiy_hall.jpg",
+    "octave_raphael_hall": "./assets/places/octave_raphael_hall.jpg",
     "menu_hero": "./assets/places/menu_hero.jpg",
     "ruins_mist": "./assets/places/ruins_mist.jpg",
     "tunnel_light": "./assets/places/tunnel_light.jpg",
@@ -140,6 +146,46 @@
       "src": "./assets/portraits/courier.jpg",
       "name": "Брошенный возница",
       "role": "Гонец Пустошей"
+    },
+    "octave_nafanael": {
+      "src": "./assets/portraits/octave_nafanael.jpg",
+      "name": "Вестник Нафанаил",
+      "role": "Ангел Порога"
+    },
+    "octave_akim": {
+      "src": "./assets/portraits/octave_akim.jpg",
+      "name": "Брат Аким",
+      "role": "Писец Канцелярии Власти и Суда"
+    },
+    "octave_gedeon": {
+      "src": "./assets/portraits/octave_gedeon.jpg",
+      "name": "Отец Гедеон",
+      "role": "Старший сверщик скриптория"
+    },
+    "octave_agafia": {
+      "src": "./assets/portraits/octave_agafia.jpg",
+      "name": "Мать Агафья",
+      "role": "Старшая двора Огарков"
+    },
+    "octave_foma": {
+      "src": "./assets/portraits/octave_foma.jpg",
+      "name": "Фома Клин",
+      "role": "Старший смены Звонарей"
+    },
+    "octave_isaiah": {
+      "src": "./assets/portraits/octave_isaiah.jpg",
+      "name": "Исаия Сорванный",
+      "role": "Падший Вестник · Братство Осквернённых"
+    },
+    "octave_daniel": {
+      "src": "./assets/portraits/octave_daniel.jpg",
+      "name": "Отец Даниил",
+      "role": "Исповедник Часовни Тихой Поправки"
+    },
+    "octave_timofey": {
+      "src": "./assets/portraits/octave_timofey.jpg",
+      "name": "Тимофей-каменщик",
+      "role": "Старец Общины Глухих"
     }
   },
   "music": {
