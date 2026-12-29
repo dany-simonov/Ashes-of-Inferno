@@ -5,7 +5,7 @@
 === oct_ch2_varnava_full_story ===
 # format: dialogue
 # bg: octave_deaf_undercroft
-# music: octave_chant
+# music: octave_cello
 # portrait: octave_varnava
 # speaker: Варнава-ключник
 # speaker_role: Беглый смотритель замков

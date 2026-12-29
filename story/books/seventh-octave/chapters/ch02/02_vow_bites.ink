@@ -7,7 +7,7 @@
 ~ location_name = "Боковой переулок Начала"
 # format: dialogue
 # bg: octave_bell_tower
-# music: octave_organ
+# music: octave_bells
 # portrait: octave_foma
 # speaker: Посыльный Звонарей
 # speaker_role: Ученик Фомы Клина
