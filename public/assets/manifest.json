@@ -4,6 +4,13 @@
     "cover_ashes": "./assets/places/cover_ashes.jpg",
     "cover_first_descent": "./assets/places/cover_first_descent.jpg",
     "cover_new_book": "./assets/places/cover_new_book.jpg",
+    "cover_octave": "./assets/places/cover_octave.jpg",
+    "octave_hero": "./assets/places/octave_hero.jpg",
+    "octave_scriptorium": "./assets/places/octave_scriptorium.jpg",
+    "octave_wax_yard": "./assets/places/octave_wax_yard.jpg",
+    "octave_bell_tower": "./assets/places/octave_bell_tower.jpg",
+    "octave_tainted_crypt": "./assets/places/octave_tainted_crypt.jpg",
+    "octave_gate_stair": "./assets/places/octave_gate_stair.jpg",
     "menu_hero": "./assets/places/menu_hero.jpg",
     "ruins_mist": "./assets/places/ruins_mist.jpg",
     "tunnel_light": "./assets/places/tunnel_light.jpg",
@@ -133,6 +140,8 @@
   "music": {
     "library_theme": "./assets/music/library_theme_v2.mp3",
     "ash_theme": "./assets/music/ash_theme.mp3",
-    "kriptos_theme": "./assets/music/kriptos_theme.mp3"
+    "kriptos_theme": "./assets/music/kriptos_theme.mp3",
+    "octave_organ": "./assets/music/octave_organ.mp3",
+    "octave_chant": "./assets/music/octave_chant.mp3"
   }
 }
