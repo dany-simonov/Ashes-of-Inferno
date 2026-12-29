@@ -3,14 +3,34 @@ import { useMemo } from 'react';
 interface AshParticlesProps {
   enabled: boolean;
   density?: 'low' | 'normal';
+  variant?: 'ash' | 'dust';
 }
 
-export function AshParticles({ enabled, density = 'normal' }: AshParticlesProps) {
+export function AshParticles({
+  enabled,
+  density = 'normal',
+  variant = 'ash',
+}: AshParticlesProps) {
   const particles = useMemo(() => {
-    const count = density === 'low' ? 18 : 30;
+    const count = density === 'low' ? 18 : variant === 'dust' ? 34 : 30;
     return Array.from({ length: count }, (_, i) => {
       const seed = (i * 9301 + 49297) % 233280;
       const r = (offset: number) => ((seed + offset * 17971) % 233280) / 233280;
+      if (variant === 'dust') {
+        const isGold = i % 5 === 0;
+        const isCool = i % 3 === 0;
+        return {
+          id: i,
+          left: `${(r(1) * 100).toFixed(2)}%`,
+          size: isGold ? 2.2 + r(2) * 2.2 : 1.4 + r(2) * 2.4,
+          duration: 18 + r(3) * 24,
+          delay: -(r(4) * 34),
+          drift: `${((r(5) - 0.5) * 110).toFixed(0)}px`,
+          opacity: isGold ? 0.34 : isCool ? 0.22 : 0.16 + r(6) * 0.18,
+          color: isGold ? '#dec28d' : isCool ? '#9ab1cc' : '#d7d8dc',
+          shadow: isGold ? '0 0 10px rgba(222,194,141,0.55)' : '0 0 6px rgba(154,177,204,0.22)',
+        };
+      }
       const isEmber = i % 7 === 0;
       return {
         id: i,
@@ -20,10 +40,11 @@ export function AshParticles({ enabled, density = 'normal' }: AshParticlesProps)
         delay: -(r(4) * 28),
         drift: `${((r(5) - 0.5) * 150).toFixed(0)}px`,
         opacity: isEmber ? 0.48 : 0.16 + r(6) * 0.22,
-        isEmber,
+        color: isEmber ? '#d88848' : '#cbc4b8',
+        shadow: isEmber ? '0 0 8px rgba(216,136,72,0.8)' : 'none',
       };
     });
-  }, [density]);
+  }, [density, variant]);
 
   if (!enabled) return null;
 
@@ -43,8 +64,8 @@ export function AshParticles({ enabled, density = 'normal' }: AshParticlesProps)
               width: `${p.size}px`,
               height: `${p.size}px`,
               borderRadius: '9999px',
-              backgroundColor: p.isEmber ? '#d88848' : '#cbc4b8',
-              boxShadow: p.isEmber ? '0 0 8px rgba(216,136,72,0.8)' : 'none',
+              backgroundColor: p.color,
+              boxShadow: p.shadow,
               animation: `ashDrift ${p.duration}s linear ${p.delay}s infinite`,
               '--p-drift': p.drift,
               '--p-opacity': p.opacity,

@@ -572,3 +572,160 @@ input[type="range"].ember-slider::-moz-range-thumb {
 .stone-btn-primary::before {
   border-color: rgba(228, 152, 86, 0.24);
 }
+
+/* ============================================================
+   Кастомные курсоры Story Vault (обычный / активный / закрытый)
+   ============================================================ */
+:root {
+  --cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M3 2L3 20.5L8.2 15.6L11.7 23L14.3 21.8L10.8 14.5L17.8 14.5Z' fill='%23101216' stroke='%23dfd5c4' stroke-width='1.45' stroke-linejoin='round'/%3E%3Cpath d='M5.5 6.8L13.1 13.1L8.9 13.1L5.5 16.3Z' fill='%2323262d' opacity='0.9'/%3E%3Ccircle cx='7.1' cy='10.6' r='1.35' fill='%23c47a44'/%3E%3C/svg%3E") 3 2, default;
+  --cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M3 2L3 20.5L8.2 15.6L11.7 23L14.3 21.8L10.8 14.5L17.8 14.5Z' fill='%2324150c' stroke='%23f2b274' stroke-width='1.65' stroke-linejoin='round'/%3E%3Cpath d='M5.4 6.5L13.4 13.1L8.8 13.1L5.4 16.4Z' fill='%23c47a44' opacity='0.55'/%3E%3Cpath d='M7.2 8.8L8.8 10.6L7.2 12.4L5.6 10.6Z' fill='%23ffe0b5'/%3E%3C/svg%3E") 3 2, pointer;
+  --cursor-locked: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='9.2' fill='%23111216' fill-opacity='0.92' stroke='%23994545' stroke-width='1.9'/%3E%3Ccircle cx='13' cy='13' r='6.2' fill='none' stroke='%23594e48' stroke-width='0.9' opacity='0.7'/%3E%3Cline x1='7.2' y1='18.8' x2='18.8' y2='7.2' stroke='%23cf6565' stroke-width='2.1' stroke-linecap='round'/%3E%3C/svg%3E") 13 13, not-allowed;
+}
+
+html,
+body {
+  cursor: var(--cursor-default);
+}
+
+a,
+button:not(:disabled),
+button:not(:disabled) *,
+[role='button']:not([aria-disabled='true']),
+[role='button']:not([aria-disabled='true']) *,
+label:not([aria-disabled='true']),
+select:not(:disabled),
+input[type='range']:not(:disabled),
+input[type='checkbox']:not(:disabled),
+.cursor-pointer,
+.cursor-pointer * {
+  cursor: var(--cursor-pointer);
+}
+
+button:disabled,
+button:disabled *,
+[aria-disabled='true'],
+[aria-disabled='true'] *,
+.cursor-not-allowed,
+.cursor-not-allowed *,
+.stone-choice-locked,
+.stone-choice-locked * {
+  cursor: var(--cursor-locked) !important;
+}
+
+input[type='text'],
+input[type='search'],
+textarea {
+  cursor: text;
+}
+
+/* ============================================================
+   Нейтральная тема библиотеки Story Vault (полночный сланец и латунь)
+   Полностью отделена от базальта и рун «Пепла Инферно».
+   ============================================================ */
+.vault-atmosphere {
+  background:
+    radial-gradient(ellipse 75% 58% at 24% 18%, rgba(114, 146, 194, 0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 45% at 80% 72%, rgba(212, 180, 131, 0.10) 0%, transparent 65%),
+    linear-gradient(180deg, rgba(10, 14, 22, 0.36) 0%, rgba(10, 13, 20, 0.48) 52%, rgba(7, 10, 16, 0.72) 100%);
+}
+
+.vault-card {
+  background: linear-gradient(165deg, rgba(22, 29, 43, 0.82) 0%, rgba(14, 18, 28, 0.90) 100%);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(212, 180, 131, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 232, 0.12),
+    inset 2px 0 0 rgba(212, 180, 131, 0.18),
+    0 20px 55px rgba(3, 6, 12, 0.68);
+}
+
+.vault-card:hover {
+  border-color: rgba(228, 197, 146, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 232, 0.22),
+    inset 2px 0 0 rgba(228, 197, 146, 0.38),
+    0 28px 70px rgba(2, 5, 11, 0.78),
+    0 0 32px rgba(212, 180, 131, 0.14);
+}
+
+.vault-card-locked {
+  background: linear-gradient(165deg, rgba(17, 22, 32, 0.62) 0%, rgba(11, 14, 22, 0.74) 100%);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(143, 164, 196, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 14px 36px rgba(3, 6, 12, 0.48);
+}
+
+.vault-btn-ghost {
+  background: rgba(18, 24, 36, 0.62);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(154, 177, 209, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.vault-btn-ghost:hover {
+  background: rgba(28, 37, 54, 0.84);
+  border-color: rgba(212, 180, 131, 0.48);
+  color: #f4f7fb;
+}
+
+.vault-popover {
+  background: linear-gradient(165deg, rgba(19, 25, 38, 0.96) 0%, rgba(12, 16, 25, 0.98) 100%);
+  backdrop-filter: blur(22px);
+  border: 1px solid rgba(175, 196, 224, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 24px 70px rgba(2, 5, 12, 0.82);
+}
+
+.vault-toggle-row {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(154, 177, 209, 0.14);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.vault-toggle-row:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(212, 180, 131, 0.34);
+}
+
+.vault-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(154, 177, 209, 0.22);
+  outline: none;
+}
+
+.vault-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #e4c796;
+  border: 2px solid #141b29;
+  box-shadow: 0 0 10px rgba(212, 180, 131, 0.45);
+}
+
+.vault-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #e4c796;
+  border: 2px solid #141b29;
+  box-shadow: 0 0 10px rgba(212, 180, 131, 0.45);
+}
+
+/* Отдельные деликатные курсоры для нейтральной библиотеки */
+.vault-theme {
+  --cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M3 2L3 20.5L8.2 15.6L11.7 23L14.3 21.8L10.8 14.5L17.8 14.5Z' fill='%23101723' stroke='%23dce5f2' stroke-width='1.45' stroke-linejoin='round'/%3E%3Ccircle cx='7.1' cy='10.6' r='1.35' fill='%23d4b483'/%3E%3C/svg%3E") 3 2, default;
+  --cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M3 2L3 20.5L8.2 15.6L11.7 23L14.3 21.8L10.8 14.5L17.8 14.5Z' fill='%231b2435' stroke='%23ebd0a2' stroke-width='1.65' stroke-linejoin='round'/%3E%3Cpath d='M7.2 8.8L8.8 10.6L7.2 12.4L5.6 10.6Z' fill='%23fff1d2'/%3E%3C/svg%3E") 3 2, pointer;
+}

@@ -1,5 +1,6 @@
 {
   "places": {
+    "library_hero": "./assets/places/library_hero.jpg",
     "menu_hero": "./assets/places/menu_hero.jpg",
     "ruins_mist": "./assets/places/ruins_mist.jpg",
     "tunnel_light": "./assets/places/tunnel_light.jpg",
@@ -88,6 +89,7 @@
     }
   },
   "music": {
+    "library_theme": "./assets/music/library_theme.mp3",
     "ash_theme": "./assets/music/ash_theme.mp3",
     "kriptos_theme": "./assets/music/kriptos_theme.mp3"
   }

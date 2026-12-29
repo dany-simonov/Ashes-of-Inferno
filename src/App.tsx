@@ -32,11 +32,13 @@ import { StateDrawer } from './components/StateDrawer';
 
 const FALLBACK_MANIFEST: AssetManifest = {
   places: {
+    library_hero: './assets/places/library_hero.jpg',
     menu_hero: './assets/places/menu_hero.jpg',
     ruins_mist: './assets/places/ruins_mist.jpg',
   },
   portraits: {},
   music: {
+    library_theme: './assets/music/library_theme.mp3',
     ash_theme: './assets/music/ash_theme.mp3',
     kriptos_theme: './assets/music/kriptos_theme.mp3',
   },
@@ -53,6 +55,7 @@ export function App() {
   const [sceneNonce, setSceneNonce] = useState(0);
 
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [librarySettingsOpen, setLibrarySettingsOpen] = useState(false);
   const [savesOpen, setSavesOpen] = useState(false);
   const [chaptersOpen, setChaptersOpen] = useState(false);
   const [codexOpen, setCodexOpen] = useState(false);
@@ -97,13 +100,17 @@ export function App() {
   }, []);
 
   const activeMusicSrc = useMemo(() => {
-    if (mode === 'library' || mode === 'menu') return manifest.music.ash_theme;
+    if (mode === 'library') return manifest.music.library_theme ?? manifest.music.ash_theme;
+    if (mode === 'menu') return manifest.music.ash_theme;
     const key = scene?.musicKey ?? 'ash_theme';
     return manifest.music[key] ?? manifest.music.ash_theme;
   }, [mode, scene?.musicKey, manifest.music]);
 
   const activeBgSrc = useMemo(() => {
-    if (mode === 'library' || mode === 'menu') {
+    if (mode === 'library') {
+      return manifest.places.library_hero ?? manifest.places.menu_hero ?? manifest.places.ruins_mist;
+    }
+    if (mode === 'menu') {
       return manifest.places.menu_hero ?? manifest.places.ruins_mist;
     }
     const key = scene?.bgKey ?? 'ruins_mist';
@@ -260,7 +267,8 @@ export function App() {
       }
 
       if (e.key === 'Escape') {
-        if (settingsOpen) setSettingsOpen(false);
+        if (librarySettingsOpen) setLibrarySettingsOpen(false);
+        else if (settingsOpen) setSettingsOpen(false);
         else if (savesOpen) setSavesOpen(false);
         else if (chaptersOpen) setChaptersOpen(false);
         else if (codexOpen) setCodexOpen(false);
@@ -270,7 +278,7 @@ export function App() {
         return;
       }
 
-      if (settingsOpen || savesOpen || chaptersOpen || codexOpen || stateOpen || mode !== 'playing' || !scene) {
+      if (librarySettingsOpen || settingsOpen || savesOpen || chaptersOpen || codexOpen || stateOpen || mode !== 'playing' || !scene) {
         return;
       }
 
@@ -320,6 +328,7 @@ export function App() {
   }, [
     mode,
     scene,
+    librarySettingsOpen,
     settingsOpen,
     savesOpen,
     chaptersOpen,
@@ -342,7 +351,7 @@ export function App() {
         : 'reading';
   const bgDim =
     mode === 'library'
-      ? 0.58
+      ? 0
       : mode === 'menu'
         ? 0
         : scene?.format === 'spread'
@@ -362,19 +371,29 @@ export function App() {
         variant={bgVariant}
         dim={bgDim}
       />
-      <AshParticles enabled={settings.particlesEnabled} density={mode === 'playing' ? 'low' : 'normal'} />
+      <AshParticles
+        enabled={settings.particlesEnabled}
+        density={mode === 'playing' ? 'low' : 'normal'}
+        variant={mode === 'library' ? 'dust' : 'ash'}
+      />
       <div className="grain-overlay" aria-hidden="true" />
 
       {mode === 'library' ? (
         <LibraryScreen
           manifest={manifest}
+          settings={settings}
           hasAshesSave={Boolean(latestSave)}
           muted={muted}
           isFullscreen={isFullscreen}
+          settingsOpen={librarySettingsOpen}
+          onChangeSettings={setSettings}
+          onOpenSettings={() => setLibrarySettingsOpen(true)}
+          onCloseSettings={() => setLibrarySettingsOpen(false)}
           onToggleMute={() => setMuted((m) => !m)}
           onToggleFullscreen={() => void handleToggleFullscreen()}
           onSelectBook={(book) => {
             if (book.id === 'ashes-of-inferno') {
+              setLibrarySettingsOpen(false);
               setMode('menu');
             }
           }}

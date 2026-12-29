@@ -9,6 +9,7 @@ export interface BookDefinition {
   rune: string;
   version?: string;
   meta?: string;
+  readTime?: string;
   description: string;
   coverBgKey?: string;
   accentHex?: string;
@@ -25,6 +26,7 @@ export const LIBRARY_BOOKS: BookDefinition[] = [
     rune: 'ᛉ',
     version: 'v1.1',
     meta: '6 глав · 5 концовок · 34 100 слов',
+    readTime: '~1.5–2 ч прохождения',
     description:
       'Пробуждение в пепле без имени, три подземных уровня, семь клейм и цена старых долгов перед Третьей Дверью.',
     coverBgKey: 'menu_hero',
@@ -39,6 +41,7 @@ export const LIBRARY_BOOKS: BookDefinition[] = [
     statusLabel: 'Скоро',
     rune: 'ᚲ',
     meta: 'Этап замысла',
+    readTime: '~45–60 мин (план)',
     description:
       'За сто лет до опрокинутой телеги: как зажглись три фонаря, кто держал порог до нас и почему под городом застыл лёд.',
     coverBgKey: 'hall_of_names',
@@ -52,6 +55,7 @@ export const LIBRARY_BOOKS: BookDefinition[] = [
     statusLabel: 'Скоро',
     rune: 'ᛟ',
     meta: 'Свободный слот полки',
+    readTime: 'Время уточняется',
     description:
       'Новый мир, другие правила, свежие персонажи и собственная система выборов. Место на полке ждёт первой главы.',
   },
