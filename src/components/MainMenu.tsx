@@ -1,4 +1,4 @@
-import { BookOpen, Bookmark, Compass, Feather, Maximize2, Minimize2, Settings, Volume2, VolumeX } from 'lucide-react';
+import { ArrowLeft, BookOpen, Bookmark, Compass, Feather, Maximize2, Minimize2, Settings, Volume2, VolumeX } from 'lucide-react';
 import type { SaveSlot } from '../types/game';
 import { formatSaveDate } from '../engine/saveStore';
 import { audioEngine } from '../engine/audioEngine';
@@ -15,6 +15,7 @@ interface MainMenuProps {
   isFullscreen: boolean;
   onToggleMute: () => void;
   onToggleFullscreen: () => void;
+  onBackToLibrary: () => void;
   onNewGame: () => void;
   onContinue: () => void;
   onOpenSaves: () => void;
@@ -119,6 +120,7 @@ export function MainMenu({
   isFullscreen,
   onToggleMute,
   onToggleFullscreen,
+  onBackToLibrary,
   onNewGame,
   onContinue,
   onOpenSaves,
@@ -132,10 +134,25 @@ export function MainMenu({
 
       {/* Верхняя тихая полоса */}
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3 text-[11px] tracking-[0.26em] text-[#a09585] uppercase">
-          <span className="inline-block h-[1px] w-7 bg-[#c47a44]/60" />
-          <span className="text-[#c47a44]/85 rune-carved">ᛉ</span>
-          <span>Интерактивная книга</span>
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => {
+              audioEngine.playSfx('click');
+              onBackToLibrary();
+            }}
+            className="stone-btn-ghost flex items-center gap-2 px-3 py-1.5 text-[11px] tracking-[0.14em] text-[#c2b8a8] uppercase hover:text-[#f3ece0]"
+            title="Вернуться на полку книг (Esc)"
+          >
+            <ArrowLeft className="h-3.5 w-3.5 text-[#c47a44]" />
+            <span>Библиотека</span>
+          </button>
+
+          <div className="hidden items-center gap-3 text-[11px] tracking-[0.26em] text-[#a09585] uppercase sm:flex">
+            <span className="inline-block h-[1px] w-6 bg-[#c47a44]/50" />
+            <span className="text-[#c47a44]/85 rune-carved">ᛉ</span>
+            <span>Интерактивная книга</span>
+          </div>
         </div>
 
         <div className="flex items-center gap-2">
@@ -259,7 +276,7 @@ export function MainMenu({
           <span className="hidden text-[#4c4740] sm:inline">◆</span>
           <span className="hidden sm:inline">Esc — меню</span>
         </div>
-        <span className="uppercase tracking-[0.22em] text-[#7b7164]">ᛉ v1.1 · Ink Engine</span>
+        <span className="uppercase tracking-[0.22em] text-[#7b7164]">ᛉ v1.2 · Story Vault</span>
       </div>
     </div>
   );

@@ -20,6 +20,7 @@ import {
 } from './engine/saveStore';
 import { BackgroundStage } from './components/BackgroundStage';
 import { AshParticles } from './components/AshParticles';
+import { LibraryScreen } from './library/LibraryScreen';
 import { MainMenu } from './components/MainMenu';
 import { ReaderView } from './components/ReaderView';
 import { SettingsModal } from './components/SettingsModal';
@@ -46,7 +47,7 @@ export function App() {
   const [settings, setSettings] = useState<GameSettings>(() => loadSettings());
   const [muted, setMuted] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [mode, setMode] = useState<ScreenMode>('menu');
+  const [mode, setMode] = useState<ScreenMode>('library');
   const [saves, setSaves] = useState<Record<string, SaveSlot>>(() => loadAllSaves());
   const [scene, setScene] = useState<StorySceneState | null>(null);
   const [sceneNonce, setSceneNonce] = useState(0);
@@ -96,13 +97,13 @@ export function App() {
   }, []);
 
   const activeMusicSrc = useMemo(() => {
-    if (mode === 'menu') return manifest.music.ash_theme;
+    if (mode === 'library' || mode === 'menu') return manifest.music.ash_theme;
     const key = scene?.musicKey ?? 'ash_theme';
     return manifest.music[key] ?? manifest.music.ash_theme;
   }, [mode, scene?.musicKey, manifest.music]);
 
   const activeBgSrc = useMemo(() => {
-    if (mode === 'menu') {
+    if (mode === 'library' || mode === 'menu') {
       return manifest.places.menu_hero ?? manifest.places.ruins_mist;
     }
     const key = scene?.bgKey ?? 'ruins_mist';
@@ -265,6 +266,7 @@ export function App() {
         else if (codexOpen) setCodexOpen(false);
         else if (stateOpen) setStateOpen(false);
         else if (mode === 'playing') setMode('menu');
+        else if (mode === 'menu') setMode('library');
         return;
       }
 
@@ -332,15 +334,22 @@ export function App() {
     () => scene?.codexUnlocked ?? [],
     [scene?.codexUnlocked]
   );
-  const bgVariant = mode === 'menu' ? 'menu' : scene?.format === 'spread' ? 'spread' : 'reading';
-  const bgDim =
-    mode === 'menu'
-      ? 0
+  const bgVariant =
+    mode === 'library' || mode === 'menu'
+      ? 'menu'
       : scene?.format === 'spread'
-        ? 0.42
-        : scene?.format === 'camp'
-          ? 0.56
-          : 0.62;
+        ? 'spread'
+        : 'reading';
+  const bgDim =
+    mode === 'library'
+      ? 0.58
+      : mode === 'menu'
+        ? 0
+        : scene?.format === 'spread'
+          ? 0.42
+          : scene?.format === 'camp'
+            ? 0.56
+            : 0.62;
 
   return (
     <div
@@ -353,16 +362,31 @@ export function App() {
         variant={bgVariant}
         dim={bgDim}
       />
-      <AshParticles enabled={settings.particlesEnabled} density={mode === 'menu' ? 'normal' : 'low'} />
+      <AshParticles enabled={settings.particlesEnabled} density={mode === 'playing' ? 'low' : 'normal'} />
       <div className="grain-overlay" aria-hidden="true" />
 
-      {mode === 'menu' ? (
+      {mode === 'library' ? (
+        <LibraryScreen
+          manifest={manifest}
+          hasAshesSave={Boolean(latestSave)}
+          muted={muted}
+          isFullscreen={isFullscreen}
+          onToggleMute={() => setMuted((m) => !m)}
+          onToggleFullscreen={() => void handleToggleFullscreen()}
+          onSelectBook={(book) => {
+            if (book.id === 'ashes-of-inferno') {
+              setMode('menu');
+            }
+          }}
+        />
+      ) : mode === 'menu' ? (
         <MainMenu
           latestSave={latestSave}
           muted={muted}
           isFullscreen={isFullscreen}
           onToggleMute={() => setMuted((m) => !m)}
           onToggleFullscreen={() => void handleToggleFullscreen()}
+          onBackToLibrary={() => setMode('library')}
           onNewGame={handleNewGame}
           onContinue={handleContinue}
           onOpenChapters={() => setChaptersOpen(true)}

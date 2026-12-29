@@ -1,7 +1,7 @@
 {
-  "name": "Пепел Инферно",
-  "short_name": "Пепел Инферно",
-  "description": "Интерактивная литературная книга в духе «Тумана»",
+  "name": "Story Vault",
+  "short_name": "Story Vault",
+  "description": "Библиотека интерактивных книг (Ink Engine)",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",

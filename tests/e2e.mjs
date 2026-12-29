@@ -88,13 +88,25 @@ async function run() {
       }
     });
 
-    // 1. Главное меню (v1.1, пустой Кодекс, выбор главы, без кнопки Продолжить)
+    // 1. Общая полка Story Vault -> Главное меню «Пепла Инферно» (v1.2, выбор главы, пустой Кодекс)
     await page.goto(url, { waitUntil: 'domcontentloaded' });
-    await page.locator('h1', { hasText: 'Пепел' }).waitFor({ state: 'visible', timeout: 10000 });
+    await page.locator('h1', { hasText: 'Story Vault' }).waitFor({ state: 'visible', timeout: 10000 });
     await page.waitForTimeout(450);
-    await assertText(page, 'v1.1');
+    await assertText(page, 'v1.2');
+    assert.equal(await page.getByRole('button', { name: /Первый спуск/ }).isDisabled(), true);
+    assert.equal(await page.getByRole('button', { name: /Новая книга/ }).isDisabled(), true);
+    await page.screenshot({ path: path.join(shotsDir, 'v12_01_library.png') });
+    await page.getByRole('button', { name: /Пепел Инферно/ }).click();
+    await page.locator('h1', { hasText: 'Пепел' }).waitFor({ state: 'visible', timeout: 10000 });
+    await page.waitForTimeout(250);
+    await assertText(page, 'v1.2');
     await assertText(page, 'Глава I · Пробуждение в пепле');
     assert.equal(await page.getByRole('button', { name: /Продолжить/ }).count(), 0);
+    // Проверка возврата в библиотеку и обратно
+    await page.getByRole('button', { name: /Библиотека/ }).click();
+    await page.locator('h1', { hasText: 'Story Vault' }).waitFor({ state: 'visible', timeout: 5000 });
+    await page.getByRole('button', { name: /Пепел Инферно/ }).click();
+    await page.locator('h1', { hasText: 'Пепел' }).waitFor({ state: 'visible', timeout: 5000 });
     await page.getByRole('button', { name: /Выбор главы/ }).click();
     await page.waitForTimeout(260);
     await assertText(page, 'Прыжок к началу любой из шести глав');
@@ -107,7 +119,7 @@ async function run() {
     await assertText(page, 'Открыто записей: 0 / 33');
     await page.keyboard.press('Escape');
     await page.waitForTimeout(180);
-    console.log('PASS 1: Main menu v1.1, Chapters modal, & empty Codex (0 / 33)');
+    console.log('PASS 1: Story Vault library, main menu v1.2, Chapters modal, & empty Codex (0 / 33)');
 
     // 2. Запуск Главы I (0 рун, чистые Нити сил)
     await page.getByRole('button', { name: /Начать чтение/ }).click();
@@ -175,6 +187,8 @@ async function run() {
     await page.keyboard.press('Escape');
 
     await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('h1', { hasText: 'Story Vault' }).waitFor({ state: 'visible', timeout: 10000 });
+    await page.getByRole('button', { name: /Пепел Инферно/ }).click();
     await page.locator('h1', { hasText: 'Пепел' }).waitFor({ state: 'visible', timeout: 10000 });
     await page.getByRole('button', { name: /Продолжить/ }).click();
     await page.waitForTimeout(300);

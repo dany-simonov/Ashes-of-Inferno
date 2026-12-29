@@ -137,6 +137,8 @@ async function run() {
     });
 
     await p1.goto(url, { waitUntil: 'domcontentloaded' });
+    await p1.locator('h1', { hasText: 'Story Vault' }).waitFor({ state: 'visible', timeout: 10000 });
+    await p1.getByRole('button', { name: /Пепел Инферно/ }).click();
     await p1.locator('h1', { hasText: 'Пепел' }).waitFor({ state: 'visible', timeout: 10000 });
     await p1.getByRole('button', { name: /Начать чтение/ }).click();
     await p1.waitForTimeout(250);
@@ -209,6 +211,8 @@ async function run() {
 
     // Проверка загрузки из Слота I (Глава I), затем из Слота III (Глава III) после перезагрузки
     await p1.reload({ waitUntil: 'domcontentloaded' });
+    await p1.locator('h1', { hasText: 'Story Vault' }).waitFor({ state: 'visible', timeout: 10000 });
+    await p1.getByRole('button', { name: /Пепел Инферно/ }).click();
     await p1.locator('h1', { hasText: 'Пепел' }).waitFor({ state: 'visible', timeout: 10000 });
     await p1.getByRole('button', { name: /Сохранения/ }).click();
     await p1.waitForTimeout(220);
@@ -247,6 +251,8 @@ async function run() {
     });
 
     await p2.goto(url, { waitUntil: 'domcontentloaded' });
+    await p2.locator('h1', { hasText: 'Story Vault' }).waitFor({ state: 'visible', timeout: 10000 });
+    await p2.getByRole('button', { name: /Пепел Инферно/ }).click();
     await p2.locator('h1', { hasText: 'Пепел' }).waitFor({ state: 'visible', timeout: 10000 });
     await p2.getByRole('button', { name: /Начать чтение/ }).click();
     await p2.waitForTimeout(250);

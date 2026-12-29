@@ -1,6 +1,6 @@
 export type SceneFormat = 'narrative' | 'spread' | 'choice' | 'dialogue' | 'camp';
 
-export type ScreenMode = 'menu' | 'playing';
+export type ScreenMode = 'library' | 'menu' | 'playing';
 
 export type FontFamilySetting = 'serif' | 'sans';
 export type ContrastSetting = 'obsidian' | 'sepia' | 'high';
