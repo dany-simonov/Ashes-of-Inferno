@@ -85,8 +85,9 @@ async function run() {
       }
     });
 
-    await page.goto(url, { waitUntil: 'networkidle' });
-    await page.waitForTimeout(500);
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
+    await page.locator('h1', { hasText: 'Story' }).waitFor({ state: 'visible', timeout: 10000 });
+    await page.waitForTimeout(600);
 
     // 1. Verify Story Vault Library shelf with both playable books
     const libText = await page.innerText('body');
@@ -129,7 +130,7 @@ async function run() {
     await page.locator('button', { hasText: 'Настройки' }).click();
     await page.waitForTimeout(250);
     const settingsBody = await page.innerText('body');
-    assert.ok(settingsBody.includes('v2.0.1'), 'Settings must show unified version v2.0.1');
+    assert.ok(settingsBody.includes('v2.0.2'), 'Settings must show unified version v2.0.2');
     assert.ok(settingsBody.includes('Не во гнев сказано'), 'Octave settings sample must render');
     await page.keyboard.press('Escape');
     await page.waitForTimeout(200);
