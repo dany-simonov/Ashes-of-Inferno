@@ -140,7 +140,7 @@ async function run() {
     await page.locator('button', { hasText: 'Настройки' }).click();
     await page.waitForTimeout(250);
     const settingsBody = await page.innerText('body');
-    assert.ok(settingsBody.includes('v2.1.2'), 'Settings must show unified version v2.1.2');
+    assert.ok(settingsBody.includes('v2.2.0'), 'Settings must show unified version v2.2.0');
     assert.ok(settingsBody.includes('Не во гнев сказано'), 'Octave settings sample must render');
     await page.keyboard.press('Escape');
     await page.waitForTimeout(200);
@@ -158,7 +158,11 @@ async function run() {
     await page.waitForTimeout(450);
     const dialBody = await page.innerText('body');
     assert.ok(dialBody.includes('Вестник Нафанаил'), 'Nafanael dialogue visible');
-    assert.ok(dialBody.includes('ВН'), 'Typographic monogram fallback rendered cleanly');
+    const nafImgOk = await page.evaluate(() => {
+      const img = document.querySelector('img[src*="octave_nafanael"]');
+      return Boolean(img && img.complete && img.naturalWidth > 0);
+    });
+    assert.equal(nafImgOk, true, 'Nafanael portrait photo must load cleanly');
     await page.screenshot({ path: path.join(shotsDir, 'v20_04_octave_dialogue.png') });
 
     // Continue -> three seals -> Akim -> Press Akim -> Hub

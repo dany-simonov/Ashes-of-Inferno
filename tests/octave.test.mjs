@@ -253,3 +253,60 @@ test('seventh octave: Ch II jumps cleanly via ChoosePathString and wax-route exi
   assert.equal(reached, true);
   assert.equal(s.variablesState.ch2_tier3_route, 'forged');
 });
+
+test('seventh octave: Ch III jumps cleanly, tracks visit order, combos Varnava cipher, and passes Akim + Raphael', () => {
+  const s = new Story(compiled);
+  s.variablesState.has_varnava_cipher = true;
+  s.variablesState.has_three_seal_doc = true;
+  s.variablesState.revealed_erased_name = true;
+  s.variablesState.debt_tainted = 1;
+  s.variablesState.taint = 1;
+  s.ChoosePathString('oct_ch03_opening');
+  const first = stepStory(s);
+  assert.equal(first.tags.chapter, 'Три Архиепископа');
+
+  let steps = 0;
+  let reachedSummary = false;
+  while (steps < 120) {
+    steps++;
+    const cur = stepStory(s);
+    if (cur.lines.some((l) => l.includes('Глава III («Три Архиепископа») пройдена'))) {
+      reachedSummary = true;
+      break;
+    }
+    const find = (sub) => cur.choices.find((c) => c.text.includes(sub));
+    const pick =
+      find('Пройти мимо него прямо к главному узлу') ||
+      find('Спуститься к сырому воздуховоду') ||
+      find('Соединить рожок с шифром Варнавы') ||
+      find('Подняться обратно в Мостовую Галерею') ||
+      find('Крыло Приходов') ||
+      find('Принять кружку настоя') ||
+      find('Сказать прямо: порядок держится') ||
+      find('Вернуться в Мостовую Галерею') ||
+      find('Крыло Буквы') ||
+      find('Поклониться по чину') ||
+      find('Ответить строго по уставу') ||
+      find('Поблагодарить и вернуться') ||
+      find('Крыло Зеркал') ||
+      find('Кашлянуть негромко') ||
+      find('Пообещать поддержку Крылу Зеркал') ||
+      find('Явиться в Малую Судную Галерею') ||
+      find('Холодно осадить писца') ||
+      find('Назвать его собственную закрытую поправку') ||
+      find('Спуститься по старой вентиляционной трубе') ||
+      find('Подвести итоги Главы III') ||
+      cur.choices[0];
+    assert.ok(pick, `Dead end in Ch III at step ${steps}`);
+    s.ChooseChoiceIndex(pick.index);
+  }
+
+  assert.equal(reachedSummary, true);
+  assert.equal(s.variablesState.ch3_hub_first, 'savva');
+  assert.equal(s.variablesState.ch3_hub_count, 3);
+  assert.equal(s.variablesState.ch3_eavesdropped_raphael, true);
+  assert.equal(s.variablesState.has_tainted_cipher_key, true);
+  assert.equal(s.variablesState.ch3_raphael_verdict, 'shaken_truth');
+  assert.equal(s.variablesState.ch3_tier4_route, 'tainted_pipe');
+  assert.equal(s.variablesState.level_num, 4);
+});

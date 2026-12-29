@@ -34,6 +34,22 @@ const chapterFiles = [
   'story/books/seventh-octave/chapters/ch02/05c_longin_armory.ink',
   'story/books/seventh-octave/chapters/ch02/06_tier2_gate_and_summary.ink',
   'story/books/seventh-octave/chapters/ch02/06b_tier2_bell_vigil.ink',
+  'story/books/seventh-octave/chapters/ch03/01_gallery_arrival.ink',
+  'story/books/seventh-octave/chapters/ch03/01b_scribe_refectory.ink',
+  'story/books/seventh-octave/chapters/ch03/01c_gallery_procession.ink',
+  'story/books/seventh-octave/chapters/ch03/02_nikodim_letter.ink',
+  'story/books/seventh-octave/chapters/ch03/02b_nikodim_archive.ink',
+  'story/books/seventh-octave/chapters/ch03/02c_nikodim_clerk_room.ink',
+  'story/books/seventh-octave/chapters/ch03/03_savva_parish.ink',
+  'story/books/seventh-octave/chapters/ch03/03b_savva_petitioners.ink',
+  'story/books/seventh-octave/chapters/ch03/03c_savva_infirmary.ink',
+  'story/books/seventh-octave/chapters/ch03/04_kassiy_mirrors.ink',
+  'story/books/seventh-octave/chapters/ch03/04b_kassiy_lens_gallery.ink',
+  'story/books/seventh-octave/chapters/ch03/05_tainted_eavesdrop.ink',
+  'story/books/seventh-octave/chapters/ch03/05b_tainted_parable.ink',
+  'story/books/seventh-octave/chapters/ch03/06_raphael_session.ink',
+  'story/books/seventh-octave/chapters/ch03/06c_vow_echoes_and_akim.ink',
+  'story/books/seventh-octave/chapters/ch03/06b_gallery_camp_and_exit.ink',
 ];
 
 const manifest = JSON.parse(
@@ -161,7 +177,7 @@ for (const m of loreSource.matchAll(/varName:\s*'([^']+)'/g)) {
   }
 }
 
-console.log('=== SEVENTH OCTAVE GRAPH AUDIT (CH I–II) ===');
+console.log('=== SEVENTH OCTAVE GRAPH AUDIT (CH I–III) ===');
 console.log(`Files scanned: ${chapterFiles.length}`);
 console.log(`Total knots: ${knots.size} (${choiceKnots} with multi-choice, ${totalOptions} total options)`);
 console.log(`Prose volume: ${totalWords} words / ${totalChars} chars`);
