@@ -7,7 +7,7 @@
 ~ location_name = "Забытый подклет"
 # format: narrative
 # bg: octave_tainted_crypt
-# music: octave_chant
+# music: octave_cello
 # unlock_codex: oct_place_tainted_crypt,oct_faction_tainted,oct_fallen_rare
 
 За старым складом кадил, где кончалась тёплая медная труба от восковых котлов, известняк становился влажным и серым. Зеркальный свет сюда не долетал даже в полдень — в нише у спуска тускло чадила крошечная плошка с дешёвым конопляным маслом.
@@ -23,7 +23,7 @@
 === oct_isaiah_dialogue ===
 # format: dialogue
 # bg: octave_tainted_crypt
-# music: octave_chant
+# music: octave_cello
 # portrait: octave_isaiah
 # speaker: Исаия Сорванный
 # speaker_role: Бывший Вестник Порога · Братство Осквернённых
@@ -69,7 +69,7 @@
 ~ rep_tainted = rep_tainted + 2
 # format: narrative
 # bg: octave_tainted_crypt
-# music: octave_chant
+# music: octave_cello
 # unlock_codex: oct_item_tainted_ink
 # toast: Осквернённое знание · Имя проявлено!
 
@@ -102,7 +102,7 @@
 ~ rep_tainted = rep_tainted + 3
 # format: narrative
 # bg: octave_tainted_crypt
-# music: octave_chant
+# music: octave_cello
 # unlock_codex: oct_item_tainted_ink
 # toast: Счёт Осквернённых · Примочка и чёрная соль
 
@@ -123,7 +123,7 @@
 === oct_isaiah_after ===
 # format: dialogue
 # bg: octave_tainted_crypt
-# music: octave_chant
+# music: octave_cello
 # portrait: octave_isaiah
 # speaker: Исаия Сорванный
 # speaker_role: Бывший Вестник Порога · Братство Осквернённых
@@ -149,7 +149,7 @@
 === oct_isaiah_fallen_lore ===
 # format: dialogue
 # bg: octave_tainted_crypt
-# music: octave_chant
+# music: octave_cello
 # portrait: octave_isaiah
 # speaker: Исаия Сорванный
 # speaker_role: Бывший Вестник Порога · Братство Осквернённых
@@ -172,7 +172,7 @@
 ~ rep_college = rep_college + 1
 # format: dialogue
 # bg: octave_tainted_crypt
-# music: octave_chant
+# music: octave_cello
 # portrait: octave_isaiah
 # speaker: Исаия Сорванный
 # speaker_role: Бывший Вестник Порога · Братство Осквернённых
