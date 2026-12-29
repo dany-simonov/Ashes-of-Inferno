@@ -96,5 +96,65 @@ Subject: Head-and-shoulders portrait of a wiry old stonemason in his seventies w
 
 ---
 
+## Глава II «Тяжёлый Воск» — Осталось догенерировать (8 шт.)
+
+### 12. `public/assets/places/octave_ward_gate.jpg` (16:9 — Квартал Начала)
+```
+Generate a single 16:9 atmospheric architectural photograph for the dark sacred literary book "Седьмая Октава".
+Style: 35mm matte analog editorial photograph, damp un-whitewashed pale grey limestone flagstones, brass drainage gutters, salt residue on stone, cold overcast air, subtle film grain. NO clouds, NO harps, NO CGI gloss, NO text, NO letters, NO watermarks, NO frames.
+Scene: A quiet narrow stone crossroads on the middle border tier of a vertical cathedral-city. Grey limestone walls lined with tarnished brass rainwater drains, a blank white decree pinned to a stone pillar with no legible text, heavy iron-barred arches leading upward into cold mist, and one worn wooden handcart resting near a wall. Somber bureaucratic stillness, zero people, calm darker lower third for reading text.
+```
+
+### 13. `public/assets/places/octave_deaf_undercroft.jpg` (16:9 — Подклет Глухих)
+```
+Generate a single 16:9 atmospheric interior photograph for the dark sacred literary book "Седьмая Октава".
+Style: 35mm matte analog editorial photograph, damp pale limestone cellar, huge aged copper acoustic bell-pipes running along the wall, muted slate-blue shadows, cold dim air from ceiling slits, film grain. NO glowing magic, NO horror gore, NO text, NO letters, NO watermarks, NO frames.
+Scene: A low dry underground passage tucked beside giant dull-oxidized copper sound tubes carrying distant bell vibrations. On a rough stone ledge sit a damp rag, two plain wooden bowls, and an extinguished beeswax stub. Far back behind a hanging burlap sack curtain rests an empty timber cot. Quiet shelter of people who refuse to listen to bells, zero people, darker lower third for text.
+```
+
+### 14. `public/assets/places/octave_forgers_loft.jpg` (16:9 — Чердак Подписчиков)
+```
+Generate a single 16:9 atmospheric interior photograph for the dark sacred literary book "Седьмая Октава".
+Style: 35mm matte analog editorial photograph, tight attic under dark lead roof beams, warm dim oil lamp cutting cold slate shadows, dust and faint linseed oil sheen, film grain. NO CGI gloss, NO text, NO letters, NO watermarks, NO frames.
+Scene: A clandestine calligrapher's loft above an old bakery, single small skylight draped with oiled linen. Across a long scarred wooden workbench lie blank brass stamp matrices without handles, a polished dark agate burnishing stone, stacks of heavy blank cream parchment, and small glass vials of dull wax colors from pale ivory to dark cherry sealing wax. Quiet clandestine craft, zero people, calm darker lower third.
+```
+
+### 15. `public/assets/places/octave_longin_hall.jpg` (16:9 — Застава Епископа Ограды Лонгина)
+```
+Generate a single 16:9 atmospheric interior photograph for the dark sacred literary book "Седьмая Октава".
+Style: 35mm matte analog editorial photograph, austere fortress guardroom inside a stone cathedral border gate, cold slate shadows, weathered pale stone, dull lead and iron, faint muted purple wool accent in the shadows, film grain. NO CGI gloss, NO text, NO letters, NO watermarks, NO frames.
+Scene: A stark tall vaulted stone chamber with zero benches and zero carpets. Centered sits one long dark lead-topped inspection table holding two clean soot-free glass oil lamps and neat stacks of blank wax-sealed forms. Against the rear wall hangs an iron rack of heavy numbered brass keys. Calm military severity, zero people, darker lower third.
+```
+
+### 16. `public/assets/places/octave_tier2_arch.jpg` (16:9 — Решётка Среднего Уступа)
+```
+Generate a single 16:9 atmospheric architectural photograph for the dark sacred literary book "Седьмая Октава".
+Style: 35mm matte analog editorial photograph, monumental weathered limestone and heavy aged dark bronze latticework, cold dry misty light beyond, subtle film grain. NO glowing white heavens, NO harps, NO CGI gloss, NO text, NO letters, NO watermarks, NO frames.
+Scene: A towering double bronze archway dividing the grey border ward from crisp tall white vaulted galleries rising into pale mist beyond. Flanking the gate stands a small iron balance scale on a low stone plinth for weighing sealing wax. Crisp chill symmetry, zero people, calm darker lower edge.
+```
+
+### 17. `public/assets/portraits/octave_longin.jpg` (3:4 — Епископ Ограды Лонгин)
+```
+Generate a single 3:4 matte analog editorial portrait photograph for the dark sacred literary book "Седьмая Октава".
+Style: 35mm film portrait, cold diffused guardroom light, desaturated slate stone background, dark wool and muted faded purple stole, subtle film grain. NO CGI gloss, NO text, NO frames.
+Subject: Head-and-shoulders portrait of a tall, rigid, broad-shouldered old soldier-bishop in his late sixties. Short cropped grey hair, stern weathered jaw, a clean pale old scar slicing down across his left eyebrow. Heavy dark wool cassock with a restrained dull violet-purple stole. Quiet heavy gaze of a border warden who hates lies even more than smuggling.
+```
+
+### 18. `public/assets/portraits/octave_zakhar_forger.jpg` (3:4 — Мастер Захарий, Подписчик)
+```
+Generate a single 3:4 matte analog editorial portrait photograph for the dark sacred literary book "Седьмая Октава".
+Style: 35mm film portrait, dim warm oil lamp side light in a shadowed attic, muted parchment and dark wood tones, subtle film grain. NO CGI gloss, NO text, NO frames.
+Subject: Head-and-shoulders portrait of a wiry dry-skinned master calligrapher in his fifties wearing thin dull-tin spectacles and a plain dark wool vest over linen sleeves. Peering sharply over the rim of his glasses with dry, patient craftman's eyes. Fingers faintly dusted with chalk and dark sealing wax residue.
+```
+
+### 19. `public/assets/portraits/octave_varnava.jpg` (3:4 — Варнава-ключник)
+```
+Generate a single 3:4 matte analog editorial portrait photograph for the dark sacred literary book "Седьмая Октава".
+Style: 35mm film portrait, cold dim underground light beside copper pipes, damp slate and worn wool tones, subtle film grain. NO CGI gloss, NO text, NO frames.
+Subject: Head-and-shoulders portrait of a weary lean middle-aged keeper of locks in a damp dark travel cloak. A fresh faint bruise fading under his right eye, stubble, exhausted stubborn eyes carrying quiet resolve. Holding up near his chest a heavy worn twin brass key with no markings.
+```
+
+---
+
 ## Подключение после генерации
 Просто положи файлы с теми же именами в `public/assets/places/` или `public/assets/portraits/`, оптимизируй до `1280px` (places) / `640px` (portraits), добавь ключи портретов в `public/assets/manifest.json` (`# portrait:` уже проставлены в `.ink`-файлах Главы I!), прогони `npm test` и закоммить патч-версией `v2.0.x`.
