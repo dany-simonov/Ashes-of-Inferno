@@ -45,12 +45,12 @@ export const LIBRARY_BOOKS: BookDefinition[] = [
   {
     id: 'seventh-octave',
     title: 'Седьмая Октава',
-    genre: 'Сакральный нуар · Гл. I–V',
+    genre: 'Сакральный нуар · Гл. I–VI',
     status: 'ready',
-    statusLabel: 'Главы I–V',
+    statusLabel: 'Главы I–VI',
     romanIndex: 'III',
     meta: 'Несколько концовок',
-    readTime: '~4–5 ч',
+    readTime: '~5 ч',
     description:
       'Холодный свет взвешивают на свинцовых весах, а в реестре пропала одна строка. Младшему сверщику дан срок до седьмого звона.',
     coverBgKey: 'cover_octave',
