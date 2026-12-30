@@ -98,7 +98,7 @@ async function run() {
     await page.getByRole('button', { name: /Настройки меню/ }).click();
     await page.waitForTimeout(220);
     await assertText(page, 'Пылинки в свете');
-    await assertText(page, 'v2.7.0');
+    await assertText(page, 'v2.7.1');
     await page.keyboard.press('Escape');
     await page.waitForTimeout(180);
     await page.getByRole('button', { name: /Пепел Инферно/ }).click();

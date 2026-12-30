@@ -284,6 +284,12 @@ for (const rel of chapterFiles) {
     if (opens !== closes) {
       errors.push(`Unbalanced braces ({:${opens} vs }:${closes}) in "${name}" (${rel})`);
     }
+
+    for (const pl of proseLines) {
+      if (/\{[^}]*[^\s|]\s+\|/.test(pl) || /\}\s+[.,:;!?)]/.test(pl)) {
+        errors.push(`Inline conditional trailing space before "|" or punctuation in "${name}" (${rel}): ${pl}`);
+      }
+    }
   }
 }
 

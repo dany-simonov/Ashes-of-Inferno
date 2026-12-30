@@ -13,7 +13,7 @@
 
 Чин: {rank} · Согласие / Трещина: {harmony}% · Скверна на руках: {taint}.
 
-Варнава-ключник: {ch2_varnava_found: найден ({ch2_varnava_fate == "hidden_deaf": укрыт у Глухих | {ch2_varnava_fate == "sent_tainted": ушёл к Осквернённым | остался со своим ключом}}). | не найден в этом обходе.}
+Варнава-ключник: {ch2_varnava_found:найден ({ch2_varnava_fate == "hidden_deaf":укрыт у Глухих|{ch2_varnava_fate == "sent_tainted":ушёл к Осквернённым|остался со своим ключом}}).|не найден в этом обходе.}
 
 Улики и доступы: {has_varnava_key: сдвоенный ключ Варнавы; }{has_forged_pass: поддельный пропуск Подписчиков; }{has_varnava_cipher: шифр Осквернённых; }{seal_bell > 0: Отсрочка Звона; }{seal_arch_pass > 0: знак официального пропуска.}
 
@@ -131,11 +131,11 @@
 
 Чин: {rank} · Согласие / Трещина: {harmony}% · Скверна: {taint}
 
-Судьба Варнавы-ключника: {ch2_varnava_found: {ch2_varnava_fate == "hidden_deaf": укрыт у Глухих | {ch2_varnava_fate == "sent_tainted": ушёл к Осквернённым | остался со своим ключом}} | не раскрыта в этом обходе}.
+Судьба Варнавы-ключника: {ch2_varnava_found:{ch2_varnava_fate == "hidden_deaf":укрыт у Глухих|{ch2_varnava_fate == "sent_tainted":ушёл к Осквернённым|остался со своим ключом}}|не раскрыта в этом обходе}.
 
-Укусы Книги Обетов: Звонари — {ch2_bell_bite_done: {ch2_bell_bite_outcome} | без долга}, Осквернённые — {ch2_taint_bite_done: {ch2_taint_bite_outcome} | без долга}.
+Укусы Книги Обетов: Звонари — {ch2_bell_bite_done:{ch2_bell_bite_outcome}|без долга}, Осквернённые — {ch2_taint_bite_done:{ch2_taint_bite_outcome}|без долга}.
 
-Выход на Средний Уступ: {ch2_tier3_route == "official": официальный пост | {ch2_tier3_route == "forged": подделка Подписчиков | {ch2_tier3_route == "varnava_key": сдвоенный ключ за алтарём | {ch2_tier3_route == "bell_shift": сдвиг звона | под тенью обоза}}}}.
+Выход на Средний Уступ: {ch2_tier3_route == "official":официальный пост|{ch2_tier3_route == "forged":подделка Подписчиков|{ch2_tier3_route == "varnava_key":сдвоенный ключ за алтарём|{ch2_tier3_route == "bell_shift":сдвиг звона|под тенью обоза}}}}.
 
 Впереди — Глава III «Три Архиепископа»: расколотая Коллегия Семи, порядок трёх визитов и первая встреча с Архангелом Пера.
 

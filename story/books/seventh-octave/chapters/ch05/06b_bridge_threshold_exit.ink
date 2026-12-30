@@ -17,11 +17,11 @@
 
 Долги: Канцелярия — {debt_arch} · Звонари — {debt_bell} · Осквернённые — {debt_tainted}.
 
-Первый визит в распутье: {ch5_hub_first == "vault": Архив Тёплого Пергамента | {ch5_hub_first == "echo": Слуховой коридор Осквернённых | Скамья Гедеона и кабинки}}.
+Первый визит в распутье: {ch5_hub_first == "vault":Архив Тёплого Пергамента|{ch5_hub_first == "echo":Слуховой коридор Осквернённых|Скамья Гедеона и кабинки}}.
 
-Обратный ход памяти: {ch5_reverse_seen: пройден — правда о Гедеоне, Нафанаиле, Варнаве и Эзраеле открыта | не завершён}.
+Обратный ход памяти: {ch5_reverse_seen:пройден — правда о Гедеоне, Нафанаиле, Варнаве и Эзраеле открыта|не завершён}.
 
-Выбор на чёрном сланце: {ch5_papers_placed == "ezrael_first_page": Первая страница Эзраела | {ch5_papers_placed == "dome_blueprint": схема купола Наоми | {ch5_papers_placed == "forged_protocol": подложный протокол Исаии | {ch5_papers_placed == "working_notes": рабочие выписки | пустые ладони}}}}.
+Выбор на чёрном сланце: {ch5_papers_placed == "ezrael_first_page":Первая страница Эзраела|{ch5_papers_placed == "dome_blueprint":схема купола Наоми|{ch5_papers_placed == "forged_protocol":подложный протокол Исаии|{ch5_papers_placed == "working_notes":рабочие выписки|пустые ладони}}}}.
 
 Четыре дороги ведут на Мост Престолов (Глава VI):
 
@@ -87,11 +87,11 @@
 
 Чин: {rank} · Согласие / Трещина: {harmony}% · Скверна: {taint}
 
-Укус Обетов № 3 (подмена протокола): {ch5_tainted_swap_outcome == "accepted": поддельный лист принят | {ch5_tainted_swap_outcome == "declined_for_truth": отвергнуто ради правды | {ch5_tainted_swap_outcome == "refused": отказ, долг вырос | пройдено мимо}}}.
+Укус Обетов № 3 (подмена протокола): {ch5_tainted_swap_outcome == "accepted":поддельный лист принят|{ch5_tainted_swap_outcome == "declined_for_truth":отвергнуто ради правды|{ch5_tainted_swap_outcome == "refused":отказ, долг вырос|пройдено мимо}}}.
 
-Вердикт Слепой Палаты: {ch5_verdict == "heat_truth": правда тепла и Печать Пепла | {ch5_verdict == "forged_escape": уход по подлогу | {ch5_verdict == "archival_truce": архивное перемирие | привязка к Канцелярии}}}.
+Вердикт Слепой Палаты: {ch5_verdict == "heat_truth":правда тепла и Печать Пепла|{ch5_verdict == "forged_escape":уход по подлогу|{ch5_verdict == "archival_truce":архивное перемирие|привязка к Канцелярии}}}.
 
-Путь в Главу VI («Мост Престолов»): {ch5_tier6_route == "cherub_seal": Печать Пепла Херувимов | {ch5_tier6_route == "tainted_bypass": тайный обход Осквернённых | {ch5_tier6_route == "high_rank_post": пост Старой Роты | открытая лестница к Нафанаилу}}}.
+Путь в Главу VI («Мост Престолов»): {ch5_tier6_route == "cherub_seal":Печать Пепла Херувимов|{ch5_tier6_route == "tainted_bypass":тайный обход Осквернённых|{ch5_tier6_route == "high_rank_post":пост Старой Роты|открытая лестница к Нафанаилу}}}.
 
 + [Продолжить путь в Главу VI («Мост Престолов»)] -> oct_ch06_opening
 + [Переиграть Главу V] -> oct_ch05_opening

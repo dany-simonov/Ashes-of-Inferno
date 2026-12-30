@@ -32,11 +32,11 @@
 
 Чин: {rank} · Согласие / Трещина: {harmony}% · Скверна: {taint}
 
-Постигнутая правда Нафанаила: {ch6_nafanael_wing_revealed: второе крыло отдано в залог ради живых | не спрошена}.
+Постигнутая правда Нафанаила: {ch6_nafanael_wing_revealed:второе крыло отдано в залог ради живых|не спрошена}.
 
-Решение перед Эзраелом Чёрного Пера: {ch6_ezrael_stance == "measure": мера и живая память | {ch6_ezrael_stance == "break_furnaces": слом печей | {ch6_ezrael_stance == "choir_mercy": тяжёлое согласие с Хором | {ch6_ezrael_stance == "tainted_fire": огонь вычеркнутых | открытие внешних ворот}}}}.
+Решение перед Эзраелом Чёрного Пера: {ch6_ezrael_stance == "measure":мера и живая память|{ch6_ezrael_stance == "break_furnaces":слом печей|{ch6_ezrael_stance == "choir_mercy":тяжёлое согласие с Хором|{ch6_ezrael_stance == "tainted_fire":огонь вычеркнутых|открытие внешних ворот}}}}.
 
-Вход в Главу VII («Седьмой Звон»): {ch6_choir_entry == "harmony_balance": баланс меры и памяти | {ch6_choir_entry == "choir_submit": порядок Верхнего Хора | {ch6_choir_entry == "powers_revolt": пересборка купола Сил | {ch6_choir_entry == "tainted_ascend": путь Осквернённых | выход наружу}}}}.
+Вход в Главу VII («Седьмой Звон»): {ch6_choir_entry == "harmony_balance":баланс меры и памяти|{ch6_choir_entry == "choir_submit":порядок Верхнего Хора|{ch6_choir_entry == "powers_revolt":пересборка купола Сил|{ch6_choir_entry == "tainted_ascend":путь Осквернённых|выход наружу}}}}.
 
 + [Продолжить путь в финал — Глава VII («Седьмой Звон»)] -> oct_ch07_opening
 + [Переиграть Главу VI] -> oct_ch06_opening

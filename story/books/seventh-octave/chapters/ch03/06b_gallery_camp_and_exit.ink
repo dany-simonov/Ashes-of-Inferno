@@ -15,11 +15,11 @@
 
 Отношения с Тремя Крыльями: Никодим (Буква) — {rep_nikodim} · Савва (Приходы) — {rep_savva} · Кассий (Зеркала) — {rep_kassiy}.
 
-Первый визит в распутье: {ch3_hub_first == "nikodim": Крыло Буквы | {ch3_hub_first == "savva": Крыло Приходов | Крыло Зеркал}}.
+Первый визит в распутье: {ch3_hub_first == "nikodim":Крыло Буквы|{ch3_hub_first == "savva":Крыло Приходов|Крыло Зеркал}}.
 
 Найденные бумаги и приборы: {has_sixth_amendment_copy: копия «Поправки к Шестому Звону»; }{has_widow_petition: прошение вдовы Прасковьи; }{has_mirror_ledger: расходная выписка Четвёртой башни; }{has_tainted_cipher_key: чёрный восковой рожок Осквернённых; }{ch3_saw_tower_flicker: отметка о рыжей ряби на раме башни.}
 
-Решение Рафаила: {ch3_raphael_verdict == "shaken_truth": закрытая поправка озвучена вслух | {ch3_raphael_verdict == "archive_leverage": копия Шестой Поправки принята | {ch3_raphael_verdict == "mercy_recorded": прошение вдовы внесено в книгу | {ch3_raphael_verdict == "mirror_mandate": чрезвычайный мандат на проверку башни | назначение Поверенным Канцелярии}}}}.
+Решение Рафаила: {ch3_raphael_verdict == "shaken_truth":закрытая поправка озвучена вслух|{ch3_raphael_verdict == "archive_leverage":копия Шестой Поправки принята|{ch3_raphael_verdict == "mercy_recorded":прошение вдовы внесено в книгу|{ch3_raphael_verdict == "mirror_mandate":чрезвычайный мандат на проверку башни|назначение Поверенным Канцелярии}}}}.
 
 Впереди открывались четыре дороги в Цех Дневного Света.
 
@@ -85,11 +85,11 @@
 
 Чин: {rank} · Согласие / Трещина: {harmony}% · Скверна: {taint}
 
-Порядок визитов открыл первым: {ch3_hub_first == "nikodim": Крыло Буквы | {ch3_hub_first == "savva": Крыло Приходов | Крыло Зеркал}}.
+Порядок визитов открыл первым: {ch3_hub_first == "nikodim":Крыло Буквы|{ch3_hub_first == "savva":Крыло Приходов|Крыло Зеркал}}.
 
-Вердикт Архангела Пера Рафаила: {ch3_raphael_verdict == "shaken_truth": закрытая поправка озвучена вслух | {ch3_raphael_verdict == "archive_leverage": копия Шестой Поправки принята | {ch3_raphael_verdict == "mercy_recorded": прошение вдовы внесено в книгу | {ch3_raphael_verdict == "mirror_mandate": чрезвычайный мандат | назначение Поверенным}}}}.
+Вердикт Архангела Пера Рафаила: {ch3_raphael_verdict == "shaken_truth":закрытая поправка озвучена вслух|{ch3_raphael_verdict == "archive_leverage":копия Шестой Поправки принята|{ch3_raphael_verdict == "mercy_recorded":прошение вдовы внесено в книгу|{ch3_raphael_verdict == "mirror_mandate":чрезвычайный мандат|назначение Поверенным}}}}.
 
-Путь в Цех Дневного Света: {ch3_tier4_route == "mirrors_mandate": мандат Крыла Зеркал | {ch3_tier4_route == "tainted_pipe": труба Осквернённых | {ch3_tier4_route == "parish_cart": обоз масла от Приходов | официальный досмотр Канцелярии}}}.
+Путь в Цех Дневного Света: {ch3_tier4_route == "mirrors_mandate":мандат Крыла Зеркал|{ch3_tier4_route == "tainted_pipe":труба Осквернённых|{ch3_tier4_route == "parish_cart":обоз масла от Приходов|официальный досмотр Канцелярии}}}.
 
 Впереди — Глава IV «Цех Дневного Света»: зеркальные башни, свинцовые цистерны, водонапорный орган Сил и личная встреча с падшей инженером Наоми («Безголосой»).
 
