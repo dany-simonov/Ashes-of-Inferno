@@ -10,6 +10,7 @@
 # bg: octave_old_company_post
 # music: octave_cello
 # toast: Получена петля внешних ворот (память о «снаружи»)
+# unlock_codex: oct_item_outside_hinge
 
 Мирон молча снял обе ржавые скобы и отвёл узкий дубовый ставень всего на ширину ладони.
 

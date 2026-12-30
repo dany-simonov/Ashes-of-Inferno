@@ -10,6 +10,7 @@
 # music: octave_polyphony
 # chapter: Седьмая Октава
 # subtitle: Все семь звонов прозвучали · Финал книги
+# unlock_codex: oct_lore_seven_endings
 
 Вы завершили «Седьмую Октаву».
 

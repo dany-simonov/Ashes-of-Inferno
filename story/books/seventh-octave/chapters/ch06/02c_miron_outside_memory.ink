@@ -39,6 +39,7 @@
 # portrait: octave_miron
 # speaker: Сотник Мирон
 # speaker_role: Командир поста Старой Роты Врат
+# unlock_codex: oct_item_outside_hinge
 
 Уголок седого уса Мирона чуть дёрнулся.
 
