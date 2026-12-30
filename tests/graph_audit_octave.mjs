@@ -101,6 +101,11 @@ for (const rel of chapterFiles) {
         errors.push(`Unknown bg "${m[1]}" in knot "${name}" (${rel})`);
       }
     }
+    for (const m of body.matchAll(/#\s*portrait:\s*([a-zA-Z0-9_]+)/g)) {
+      if (!manifest.portraits[m[1]]) {
+        errors.push(`Unknown portrait "${m[1]}" in knot "${name}" (${rel})`);
+      }
+    }
     for (const m of body.matchAll(/#\s*music:\s*([a-zA-Z0-9_]+)/g)) {
       if (!manifest.music[m[1]]) {
         errors.push(`Unknown music "${m[1]}" in knot "${name}" (${rel})`);

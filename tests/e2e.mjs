@@ -98,7 +98,7 @@ async function run() {
     await page.getByRole('button', { name: /Настройки меню/ }).click();
     await page.waitForTimeout(220);
     await assertText(page, 'Пылинки в свете');
-    await assertText(page, 'v2.2.1');
+    await assertText(page, 'v2.2.2');
     await page.keyboard.press('Escape');
     await page.waitForTimeout(180);
     await page.getByRole('button', { name: /Пепел Инферно/ }).click();
@@ -113,7 +113,7 @@ async function run() {
     await page.locator('h1', { hasText: 'Пепел' }).waitFor({ state: 'visible', timeout: 5000 });
     await page.getByRole('button', { name: /Выбор главы/ }).click();
     await page.waitForTimeout(260);
-    await assertText(page, 'Прыжок к началу любой из шести глав');
+    await assertText(page, 'Прыжок к началу любой главы (I–VI)');
     await assertText(page, 'Цена Корвуса');
     await page.screenshot({ path: path.join(shotsDir, 'v11_01_chapters_modal.png') });
     await page.keyboard.press('Escape');

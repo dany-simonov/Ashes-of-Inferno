@@ -43,9 +43,9 @@ export function ChaptersModal({
                 Выбор главы
               </h2>
               <p className="mt-0.5 text-[11px] tracking-[0.04em] text-[#8f877b]">
-                {book.chapters.length > 2
-                  ? 'Прыжок к началу любой из шести глав с готовым состоянием прошлых решений'
-                  : 'Доступные главы «Седьмой Октавы»'}
+                {book.chapters.length > 1
+                  ? `Прыжок к началу любой главы (${book.chapters[0].numeral}–${book.chapters[book.chapters.length - 1].numeral}) с готовым состоянием прошлых решений`
+                  : `Доступная глава книги «${book.title}»`}
               </p>
             </div>
           </div>

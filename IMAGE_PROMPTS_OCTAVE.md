@@ -6,7 +6,7 @@
 
 ---
 
-## Уже сгенерированы и встроены (31 шт. — 100% I, 100% II, 80% III + обложка)
+## Уже сгенерированы и встроены (34 / 34 — 100% Глав I–III + обложка)
 - ✅ `public/assets/places/cover_octave.jpg` (обложка на полке Story Vault)
 - ✅ `public/assets/places/octave_hero.jpg` (главный двор собора / меню и разворот Главы I)
 - ✅ `public/assets/places/octave_scriptorium.jpg` (скриптория Нижнего Притвора)
@@ -30,6 +30,7 @@
 - ✅ `public/assets/portraits/octave_longin.jpg` (Епископ Ограды Лонгин)
 - ✅ `public/assets/portraits/octave_zakhar_forger.jpg` (Мастер Захарий)
 - ✅ `public/assets/portraits/octave_varnava.jpg` (Варнава-ключник)
+- ✅ `public/assets/portraits/octave_dorofey.jpg` (Брат Дорофей, Мост Пересчёта)
 - ✅ `public/assets/places/octave_college_gallery.jpg` (Мостовая Галерея Трёх Дворов)
 - ✅ `public/assets/places/octave_scribe_refectory.jpg` (Трапезная верхних писцов)
 - ✅ `public/assets/places/octave_nikodim_hall.jpg` (Приёмная Крыла Буквы)
@@ -38,12 +39,12 @@
 - ✅ `public/assets/places/octave_raphael_hall.jpg` (Малая Судная Галерея)
 - ✅ `public/assets/portraits/octave_nikodim.jpg` (Архиепископ Никодим)
 - ✅ `public/assets/portraits/octave_savva.jpg` (Архиепископ Савва)
+- ✅ `public/assets/portraits/octave_kassiy.jpg` (Архиепископ Кассий)
+- ✅ `public/assets/portraits/octave_raphael.jpg` (Архангел Пера Рафаил)
 
 ---
 
-## Ожидает сброса квоты (2 портрета Главы III: `octave_kassiy`, `octave_raphael`)
-
-*(Квота встроенного генератора `gemini-nano-banana-3` на `HTTP 429` сбрасывается через **4 ч 26 мин** → около **05:30 МСК 30.12.2026**. Оба готовых промпта — № 28 и № 29 ниже.)*
+## Архив промптов (все перечисленные ниже 34 ассета уже сгенерированы и встроены)
 
 ### 1. `public/assets/places/octave_bell_tower.jpg` (16:9 — Старая колокольня)
 ```

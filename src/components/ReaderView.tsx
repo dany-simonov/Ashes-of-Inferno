@@ -542,6 +542,8 @@ export function ReaderView({
                             key={c.index}
                             choice={c}
                             shortcutNum={num}
+                            glyphs={book.labels.choiceGlyphs}
+                            lockGlyph={lockGlyph}
                             onSelect={onChoose}
                           />
                         );
