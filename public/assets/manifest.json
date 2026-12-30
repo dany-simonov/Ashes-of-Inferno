@@ -231,6 +231,21 @@
       "src": "./assets/portraits/octave_dorofey.jpg",
       "name": "Брат Дорофей",
       "role": "Контролёр Канцелярии Власти и Суда"
+    },
+    "octave_naomi": {
+      "src": "./assets/portraits/octave_naomi.jpg",
+      "name": "Сестра Наоми («Безголосая»)",
+      "role": "Бывшая из Сил · Вторая из редких падших"
+    },
+    "octave_avram": {
+      "src": "./assets/portraits/octave_avram.jpg",
+      "name": "Мастер Авраам",
+      "role": "Старший механик смены · Цех Сил"
+    },
+    "octave_verona": {
+      "src": "./assets/portraits/octave_verona.jpg",
+      "name": "Верона",
+      "role": "Слушательница труб · Община Глухих"
     }
   },
   "music": {

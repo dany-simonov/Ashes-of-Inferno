@@ -6,7 +6,7 @@
 
 ---
 
-## Уже сгенерированы и встроены (40 / 43 — 100% I–III, 6/6 локаций IV + обложка)
+## Уже сгенерированы и встроены (43 / 43 — 100% Глав I–IV + обложка)
 - ✅ `public/assets/places/cover_octave.jpg` (обложка на полке Story Vault)
 - ✅ `public/assets/places/octave_hero.jpg` (главный двор собора / меню и разворот Главы I)
 - ✅ `public/assets/places/octave_scriptorium.jpg` (скриптория Нижнего Притвора)
@@ -47,10 +47,13 @@
 - ✅ `public/assets/places/octave_naomi_alcove.jpg` (Слепой карман линии № 4)
 - ✅ `public/assets/places/octave_fourth_tower_shaft.jpg` (Шахта Четвёртой зеркальной башни)
 - ✅ `public/assets/places/octave_foundry_exit_court.jpg` (Нижние весы и порог Судных Галерей)
+- ✅ `public/assets/portraits/octave_naomi.jpg` (Сестра Наоми / «Безголосая»)
+- ✅ `public/assets/portraits/octave_avram.jpg` (Мастер Авраам)
+- ✅ `public/assets/portraits/octave_verona.jpg` (Верона, Община Глухих)
 
 ---
 
-## Ожидает сброса квоты (3 портрета Главы IV, сброс ~4ч36м → около 17:01 МСК 30.12.2026)
+## Архив промптов Главы IV (все 3 портрета ниже уже сгенерированы и встроены)
 
 ### 30. `public/assets/portraits/octave_naomi.jpg` (3:4 — Сестра Наоми / «Безголосая»)
 ```

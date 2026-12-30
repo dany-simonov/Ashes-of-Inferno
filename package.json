@@ -1,7 +1,7 @@
 {
   "name": "ashes-of-inferno",
   "private": true,
-  "version": "2.3.0",
+  "version": "2.3.1",
   "type": "module",
   "scripts": {
     "compile:story": "node scripts/compile-ink.mjs",

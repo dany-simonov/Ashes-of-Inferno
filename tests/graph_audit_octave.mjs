@@ -82,8 +82,6 @@ const loreSource = fs.readFileSync(
 );
 const codexIds = new Set([...loreSource.matchAll(/id:\s*'(oct_[^']+)'/g)].map((m) => m[1]));
 
-const PENDING_PORTRAITS = new Set(['octave_naomi', 'octave_avram', 'octave_verona']);
-
 const knots = new Map();
 const refs = new Set(['oct_ch01_opening']);
 const errors = [];
@@ -125,10 +123,8 @@ for (const rel of chapterFiles) {
       }
     }
     for (const m of body.matchAll(/#\s*portrait:\s*([a-zA-Z0-9_]+)/g)) {
-      if (!manifest.portraits[m[1]] && !PENDING_PORTRAITS.has(m[1])) {
+      if (!manifest.portraits[m[1]]) {
         errors.push(`Unknown portrait "${m[1]}" in knot "${name}" (${rel})`);
-      } else if (!manifest.portraits[m[1]] && PENDING_PORTRAITS.has(m[1])) {
-        warnings.push(`Pending portrait (awaiting quota): "${m[1]}" in "${name}" (${rel})`);
       }
     }
     for (const m of body.matchAll(/#\s*music:\s*([a-zA-Z0-9_]+)/g)) {
