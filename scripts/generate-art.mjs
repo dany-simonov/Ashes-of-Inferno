@@ -88,6 +88,49 @@ const MODELS = {
     defaultSteps: 4,
     defaultCfg: 0,
   },
+  // --- AI Horde (async community queue) ---
+  'horde-zavy': {
+    provider: 'horde',
+    id: 'ZavyChromaXL',
+    defaultSteps: 28,
+    defaultCfg: 5.5,
+  },
+  'horde-juggernaut': {
+    provider: 'horde',
+    id: 'Juggernaut XL',
+    defaultSteps: 28,
+    defaultCfg: 5.5,
+  },
+  'horde-albedo': {
+    provider: 'horde',
+    id: 'AlbedoBase XL 3.1',
+    defaultSteps: 28,
+    defaultCfg: 5.5,
+  },
+  'horde-icbinp-xl': {
+    provider: 'horde',
+    id: 'ICBINP XL',
+    defaultSteps: 28,
+    defaultCfg: 5.5,
+  },
+  'horde-analog': {
+    provider: 'horde',
+    id: 'Analog Madness',
+    defaultSteps: 28,
+    defaultCfg: 6.5,
+  },
+  'horde-flux-schnell': {
+    provider: 'horde',
+    id: 'Flux.1-Schnell fp8 (Compact)',
+    defaultSteps: 4,
+    defaultCfg: 1.0,
+  },
+  'horde-qwen-image': {
+    provider: 'horde',
+    id: 'Qwen-Image_fp8',
+    defaultSteps: 25,
+    defaultCfg: 4.0,
+  },
 };
 
 loadEnv();
@@ -215,8 +258,90 @@ async function callNvidia() {
   return Buffer.from(b64, 'base64');
 }
 
+async function callHorde() {
+  const apiKey = process.env.AI_HORDE_API_KEY;
+  if (!apiKey) {
+    console.error('Ошибка: нужен AI_HORDE_API_KEY в .env');
+    process.exit(1);
+  }
+  const headers = {
+    apikey: apiKey,
+    'Content-Type': 'application/json',
+    'Client-Agent': 'StoryVault:2.5:local',
+  };
+  // AI Horde requires width/height multiples of 64
+  const hw = Math.round(width / 64) * 64;
+  const hh = Math.round(height / 64) * 64;
+  const payload = {
+    prompt,
+    params: {
+      sampler_name: model.id.includes('Flux') ? 'k_euler' : 'k_dpmpp_2m',
+      cfg_scale: Number(args.cfg ?? model.defaultCfg),
+      width: hw,
+      height: hh,
+      steps,
+      karras: !model.id.includes('Flux'),
+      n: 1,
+    },
+    nsfw: false,
+    censor_nsfw: true,
+    trusted_workers: false,
+    slow_workers: true,
+    r2: true,
+    models: [args['horde-model'] || model.id],
+  };
+  if (args.seed !== undefined) payload.params.seed = String(args.seed);
+
+  const submitRes = await fetch('https://aihorde.net/api/v2/generate/async', {
+    method: 'POST',
+    headers,
+    body: JSON.stringify(payload),
+  });
+  if (!submitRes.ok) {
+    console.error(`HTTP ${submitRes.status} (AI Horde submit): ${await submitRes.text()}`);
+    process.exit(1);
+  }
+  const { id, kudos } = await submitRes.json();
+  console.log(`AI Horde job ${id} queued (${payload.models[0]}, ${hw}x${hh}, steps=${steps}, est kudos=${kudos})`);
+
+  const maxWaitMs = Number(args.timeout || 240) * 1000;
+  const started = Date.now();
+  while (Date.now() - started < maxWaitMs) {
+    await new Promise((r) => setTimeout(r, 4000));
+    const chkRes = await fetch(`https://aihorde.net/api/v2/generate/check/${id}`, { headers });
+    if (!chkRes.ok) continue;
+    const chk = await chkRes.json();
+    if (chk.faulted) {
+      console.error(`AI Horde job ${id} faulted.`);
+      process.exit(1);
+    }
+    if (chk.done) {
+      const stRes = await fetch(`https://aihorde.net/api/v2/generate/status/${id}`, { headers });
+      const st = await stRes.json();
+      const gen = st?.generations?.[0];
+      if (!gen?.img) {
+        console.error('AI Horde вернул done без img:', JSON.stringify(st).slice(0, 400));
+        process.exit(1);
+      }
+      if (gen.img.startsWith('http')) {
+        const imgRes = await fetch(gen.img);
+        return Buffer.from(await imgRes.arrayBuffer());
+      }
+      return Buffer.from(gen.img, 'base64');
+    }
+    console.log(`  ...queue_pos=${chk.queue_position ?? '?'} wait=${chk.wait_time ?? '?'}s processing=${chk.processing ?? 0}`);
+  }
+  console.error(`AI Horde job ${id} timed out after ${maxWaitMs / 1000}s`);
+  process.exit(1);
+}
+
 async function run() {
-  const imgBuffer = model.provider === 'nvidia' ? await callNvidia() : await callCloudflare();
+  const imgBuffer =
+    model.provider === 'nvidia'
+      ? await callNvidia()
+      : model.provider === 'horde'
+        ? await callHorde()
+        : await callCloudflare();
 
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
   if (args.optimize === 'place' || args.optimize === 'portrait') {
