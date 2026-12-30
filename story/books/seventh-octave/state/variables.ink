@@ -203,6 +203,19 @@ VAR has_ezrael_black_quill = false
 VAR ch6_choir_entry = ""
 VAR ch6_camp_done = false
 
+// Глава VII «Седьмой Звон» (Финал)
+VAR ch7_hub_count = 0
+VAR ch7_visited_college = false
+VAR ch7_visited_powers = false
+VAR ch7_visited_cherub = false
+VAR ch7_visited_lower_voices = false
+VAR ch7_memory_kept = 0
+VAR ch7_furnace_stance = ""
+VAR ch7_final_debt_paid = false
+VAR ch7_ending = ""
+VAR ch7_ending_title = ""
+VAR ch7_book_complete = false
+
 === function clamp_harmony() ===
 { harmony < 0:
     ~ harmony = 0
