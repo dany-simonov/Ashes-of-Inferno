@@ -177,6 +177,32 @@ VAR ch5_verdict = ""
 VAR ch5_tier6_route = ""
 VAR ch5_camp_done = false
 
+// Глава VI «Мост Престолов»
+VAR rep_old_company = 0
+VAR rep_ezrael = 0
+VAR ch6_hub_count = 0
+VAR ch6_hub_first = ""
+VAR ch6_visited_old_company = false
+VAR ch6_visited_anchor = false
+VAR ch6_visited_side_ledge = false
+VAR ch6_miron_spoke = false
+VAR ch6_foma_last_met = false
+VAR ch6_isaiah_last_met = false
+VAR ch6_naomi_signal_seen = false
+VAR ch6_nafanael_wing_revealed = false
+VAR ch6_nafanael_stance = ""
+VAR ch6_bite_four_done = false
+VAR ch6_bite_bell_outcome = ""
+VAR ch6_bite_arch_outcome = ""
+VAR ch6_bite_taint_outcome = ""
+VAR ch6_ezrael_met = false
+VAR ch6_ezrael_stance = ""
+VAR has_outside_memory_token = false
+VAR has_nafanael_feather_seal = false
+VAR has_ezrael_black_quill = false
+VAR ch6_choir_entry = ""
+VAR ch6_camp_done = false
+
 === function clamp_harmony() ===
 { harmony < 0:
     ~ harmony = 0
