@@ -1160,12 +1160,12 @@ export const OCTAVE_CHAPTERS: ChapterDefinition[] = [
     id: 'oct_ch07',
     numeral: 'VII',
     title: 'Седьмой Звон',
-    subtitle: 'Финал · Верхний Хор и 7 концовок',
+    subtitle: 'Финал · Верхний Хор',
     levelLabel: 'Уступ VII',
     knot: 'oct_ch07_opening',
     bgKey: 'octave_hero',
     teaser:
-      'Схождение всех сил Свода, Белые Печи Серафимов, испытание памятью, финальный счёт долгов и 7 полноценных развёрнутых концовок.',
+      'Схождение всех сил Свода, Белые Печи Серафимов, испытание памятью и последний счёт.',
     preset: {
       harmony: 42,
       rank: 3,
