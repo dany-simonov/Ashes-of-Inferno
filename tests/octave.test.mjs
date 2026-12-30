@@ -443,3 +443,89 @@ test('seventh octave: Ch V jumps cleanly, completes hub, triggers reverse flashb
   assert.equal(s.variablesState.ch5_tier6_route, 'cherub_seal');
   assert.equal(s.variablesState.level_num, 6);
 });
+
+test('seventh octave: Ch VI jumps cleanly, visits Old Company & Throne anchor, reveals Nafanael wing, resolves Vow Bite #4, meets Ezrael, and exits to Ch VII', () => {
+  const s = new Story(compiled);
+  s.variablesState.has_cherub_ash_seal = true;
+  s.variablesState.has_original_first_page = true;
+  s.variablesState.has_dome_blueprint = true;
+  s.variablesState.debt_arch = 1;
+  s.variablesState.debt_bell = 1;
+  s.variablesState.debt_tainted = 1;
+  s.variablesState.taint = 2;
+  s.variablesState.rank = 3;
+  s.variablesState.harmony = 40;
+  s.variablesState.ch5_tier6_route = 'cherub_seal';
+  s.ChoosePathString('oct_ch06_opening');
+  const first = stepStory(s);
+  assert.equal(first.tags.chapter, 'Мост Престолов');
+
+  let steps = 0;
+  let reachedSummary = false;
+  let visitedShutter = false;
+  let visitedFomaLoad = false;
+  while (steps < 180) {
+    steps++;
+    const cur = stepStory(s);
+    if (cur.lines.some((l) => l.includes('Мост Престолов») пройдена') || l.includes('Глава VI («Мост Престолов»)'))) {
+      reachedSummary = true;
+      break;
+    }
+    const find = (sub) => cur.choices.find((c) => c.text.includes(sub));
+    const pick =
+      find('Ступить глубже на пролёт') ||
+      find('Свернуть налево к сторожке Старой Роты') ||
+      find('Поздороваться со старшим смены') ||
+      find('я видел схему купола') ||
+      (!visitedShutter && find('Попросить приоткрыть ставень')) ||
+      find('вернуться на развилку') ||
+      find('Вернуться на развилку') ||
+      find('Войти внутрь бронзового якоря') ||
+      find('Войти в тёмный проём полого якоря') ||
+      find('Подняться по изогнутым ступеням') ||
+      (!visitedFomaLoad && find('Спросить прямо: выдержит ли бронзовая тяга')) ||
+      find('Выйти обратно на развилку') ||
+      find('Перейти прямо к северному устою') ||
+      find('Идти вперёд по мосту') ||
+      find('Подойти к северному устою') ||
+      find('почему у тебя только одно крыло') ||
+      find('Поблагодарить Вестника') ||
+      find('Подняться к широким ступеням') ||
+      find('Выслушать окончательное требование Канцелярии') ||
+      find('Показать Печать Пепла Херувимов') ||
+      find('Спуститься на две ступени к мастеру Фоме') ||
+      find('Присягнуть, что не дашь перетянуть') ||
+      find('Подойти к Исаие у холодной колонны') ||
+      find('Смыть соль насухо') ||
+      find('Переступить порог Каменного клироса') ||
+      find('Подняться на Каменный клирос') ||
+      find('Пройти мимо пюпитра на Каменный клирос') ||
+      find('Пройти дальше на Каменный клирос') ||
+      find('Подняться на светлый круг Каменного клироса') ||
+      find('Постучать костяшками в низкую дверцу кельи') ||
+      find('Спросить прямо: зачем сто лет назад') ||
+      find('Перейти к трём главным вопросам') ||
+      find('я хочу найти меру') ||
+      find('Выйти из кельи прямо к Вратам') ||
+      find('Выйти к Вратам Седьмого Звона') ||
+      find('Встать перед печами с петлёй Мирона') ||
+      find('Перевести дыхание перед Вратами') ||
+      find('Подвести итоги Главы VI') ||
+      cur.choices[0];
+    if (pick?.text.includes('Попросить приоткрыть ставень')) visitedShutter = true;
+    if (pick?.text.includes('выдержит ли бронзовая тяга')) visitedFomaLoad = true;
+    assert.ok(pick, `Dead end in Ch VI at step ${steps}`);
+    s.ChooseChoiceIndex(pick.index);
+  }
+
+  assert.equal(reachedSummary, true);
+  assert.equal(s.variablesState.ch6_visited_old_company, true);
+  assert.equal(s.variablesState.ch6_visited_anchor, true);
+  assert.equal(s.variablesState.has_outside_memory_token, true);
+  assert.equal(s.variablesState.ch6_nafanael_wing_revealed, true);
+  assert.equal(s.variablesState.has_nafanael_feather_seal, true);
+  assert.equal(s.variablesState.ch6_bite_four_done, true);
+  assert.equal(s.variablesState.ch6_ezrael_met, true);
+  assert.equal(s.variablesState.has_ezrael_black_quill, true);
+  assert.equal(s.variablesState.level_num, 7);
+});

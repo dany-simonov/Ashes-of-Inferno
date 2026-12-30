@@ -102,6 +102,46 @@ const chapterFiles = [
   'story/books/seventh-octave/chapters/ch05/06_cherub_verdict.ink',
   'story/books/seventh-octave/chapters/ch05/06b_bridge_threshold_exit.ink',
   'story/books/seventh-octave/chapters/ch05/06c_bridge_vigil_before_act3.ink',
+  'story/books/seventh-octave/chapters/ch06/01_bridge_arrival.ink',
+  'story/books/seventh-octave/chapters/ch06/01b_bridge_first_ring_memorial.ink',
+  'story/books/seventh-octave/chapters/ch06/02_hub_bridge.ink',
+  'story/books/seventh-octave/chapters/ch06/02b_old_company_post.ink',
+  'story/books/seventh-octave/chapters/ch06/02c_miron_outside_memory.ink',
+  'story/books/seventh-octave/chapters/ch06/02d_outer_wall_shutter.ink',
+  'story/books/seventh-octave/chapters/ch06/02e_old_soldiers_roll.ink',
+  'story/books/seventh-octave/chapters/ch06/02f_miron_young_soldier.ink',
+  'story/books/seventh-octave/chapters/ch06/02g_old_company_hearth.ink',
+  'story/books/seventh-octave/chapters/ch06/03_throne_anchor.ink',
+  'story/books/seventh-octave/chapters/ch06/03b_foma_last_bell.ink',
+  'story/books/seventh-octave/chapters/ch06/03c_throne_resonance.ink',
+  'story/books/seventh-octave/chapters/ch06/03d_anchor_weights.ink',
+  'story/books/seventh-octave/chapters/ch06/03e_foma_apprentices_letter.ink',
+  'story/books/seventh-octave/chapters/ch06/03f_anchor_bronze_scribe.ink',
+  'story/books/seventh-octave/chapters/ch06/04_side_ledge.ink',
+  'story/books/seventh-octave/chapters/ch06/04b_isaiah_and_naomi.ink',
+  'story/books/seventh-octave/chapters/ch06/04c_erased_names_stone.ink',
+  'story/books/seventh-octave/chapters/ch06/04d_isaiah_before_fall.ink',
+  'story/books/seventh-octave/chapters/ch06/04e_ledge_wind_chime.ink',
+  'story/books/seventh-octave/chapters/ch06/05_nafanael_meeting.ink',
+  'story/books/seventh-octave/chapters/ch06/05b_nafanael_wing_truth.ink',
+  'story/books/seventh-octave/chapters/ch06/05c_nafanael_choice.ink',
+  'story/books/seventh-octave/chapters/ch06/05d_nafanael_threshold_memories.ink',
+  'story/books/seventh-octave/chapters/ch06/06_vow_bite_four.ink',
+  'story/books/seventh-octave/chapters/ch06/06b_bite_chancery.ink',
+  'story/books/seventh-octave/chapters/ch06/06c_bite_bells.ink',
+  'story/books/seventh-octave/chapters/ch06/06d_bite_tainted.ink',
+  'story/books/seventh-octave/chapters/ch06/06e_bite_akim_last_plea.ink',
+  'story/books/seventh-octave/chapters/ch06/07_stone_choir.ink',
+  'story/books/seventh-octave/chapters/ch06/07b_ezrael_study.ink',
+  'story/books/seventh-octave/chapters/ch06/07c_ezrael_first_cut.ink',
+  'story/books/seventh-octave/chapters/ch06/07d_ezrael_questions.ink',
+  'story/books/seventh-octave/chapters/ch06/07e_ezrael_three_ledgers.ink',
+  'story/books/seventh-octave/chapters/ch06/07f_ezrael_allies_tally.ink',
+  'story/books/seventh-octave/chapters/ch06/07g_choir_lecterns.ink',
+  'story/books/seventh-octave/chapters/ch06/07h_ezrael_farewell_note.ink',
+  'story/books/seventh-octave/chapters/ch06/08_seventh_door_camp.ink',
+  'story/books/seventh-octave/chapters/ch06/08b_vigil_and_summary.ink',
+  'story/books/seventh-octave/chapters/ch06/08c_vigil_final_names.ink',
 ];
 
 const manifest = JSON.parse(
@@ -234,7 +274,7 @@ for (const m of loreSource.matchAll(/varName:\s*'([^']+)'/g)) {
   }
 }
 
-console.log('=== SEVENTH OCTAVE GRAPH AUDIT (CH I–V) ===');
+console.log('=== SEVENTH OCTAVE GRAPH AUDIT (CH I–VI) ===');
 console.log(`Files scanned: ${chapterFiles.length}`);
 console.log(`Total knots: ${knots.size} (${choiceKnots} with multi-choice, ${totalOptions} total options)`);
 console.log(`Prose volume: ${totalWords} words / ${totalChars} chars`);
