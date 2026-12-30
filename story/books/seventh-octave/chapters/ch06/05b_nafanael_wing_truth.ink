@@ -5,7 +5,7 @@
 === oct_ch06_nafanael_wing_truth ===
 ~ ch6_nafanael_wing_revealed = true
 # format: dialogue
-# bg: octave_bridge_threshold
+# bg: octave_thrones_bridge
 # music: octave_cello
 # portrait: octave_nafanael
 # speaker: Вестник Нафанаил
@@ -33,7 +33,7 @@
 === oct_ch06_nafanael_duty ===
 ~ ch6_nafanael_wing_revealed = true
 # format: dialogue
-# bg: octave_bridge_threshold
+# bg: octave_thrones_bridge
 # music: octave_cello
 # portrait: octave_nafanael
 # speaker: Вестник Нафанаил

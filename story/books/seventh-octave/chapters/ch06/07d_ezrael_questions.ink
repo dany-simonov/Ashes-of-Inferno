@@ -5,8 +5,9 @@
 === oct_ch06_ezrael_questions ===
 ~ location_name = "Выбор перед Эзраелом"
 # format: choice
-# bg: octave_reverse_memory
+# bg: octave_ezrael_study
 # music: octave_organ
+# portrait: octave_ezrael
 # speaker: Эзраел Чёрного Пера
 
 Эзраел медленно поднялся из-за кривого стола и протянул ко мне старое чёрное перо — то самое, с затупленным стальным кончиком и потемневшим от вековой работы древком.
@@ -30,8 +31,9 @@
 ~ harmony = harmony + 1
 ~ clamp_harmony()
 # format: dialogue
-# bg: octave_reverse_memory
+# bg: octave_ezrael_study
 # music: octave_polyphony
+# portrait: octave_ezrael
 # speaker: Эзраел Чёрного Пера
 # speaker_role: Бывший Архангел Пера · Третий из редких падших
 # toast: Получено Чёрное перо Эзраела
@@ -49,8 +51,9 @@
 ~ harmony = harmony - 6
 ~ clamp_harmony()
 # format: dialogue
-# bg: octave_reverse_memory
+# bg: octave_ezrael_study
 # music: octave_cello
+# portrait: octave_ezrael
 # speaker: Эзраел Чёрного Пера
 # speaker_role: Бывший Архангел Пера · Третий из редких падших
 # toast: Получено Чёрное перо Эзраела · Решительный путь
@@ -67,8 +70,9 @@
 ~ harmony = harmony + 6
 ~ clamp_harmony()
 # format: dialogue
-# bg: octave_reverse_memory
+# bg: octave_ezrael_study
 # music: octave_organ
+# portrait: octave_ezrael
 # speaker: Эзраел Чёрного Пера
 # speaker_role: Бывший Архангел Пера · Третий из редких падших
 # toast: Получено Чёрное перо Эзраела · Тяжёлое согласие
@@ -88,8 +92,9 @@
 ~ harmony = harmony - 5
 ~ clamp_harmony()
 # format: dialogue
-# bg: octave_reverse_memory
+# bg: octave_ezrael_study
 # music: octave_cello
+# portrait: octave_ezrael
 # speaker: Эзраел Чёрного Пера
 # speaker_role: Бывший Архангел Пера · Третий из редких падших
 # toast: Получено Чёрное перо Эзраела · Скверна +1
@@ -107,8 +112,9 @@
 ~ harmony = harmony - 4
 ~ clamp_harmony()
 # format: dialogue
-# bg: octave_reverse_memory
+# bg: octave_ezrael_study
 # music: octave_chant
+# portrait: octave_ezrael
 # speaker: Эзраел Чёрного Пера
 # speaker_role: Бывший Архангел Пера · Третий из редких падших
 # toast: Получено Чёрное перо Эзраела · Память об открытом ветре

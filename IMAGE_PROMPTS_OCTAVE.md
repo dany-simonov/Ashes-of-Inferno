@@ -6,7 +6,7 @@
 
 ---
 
-## Уже сгенерированы и встроены (50 / 50 — 100% Глав I–V + обложка)
+## Уже сгенерированы и встроены (74 / 74 — 100% ВСЕЙ книги I–VII + обложка + 4 бонусных портрета!)
 - ✅ `public/assets/places/cover_octave.jpg` (обложка на полке Story Vault)
 - ✅ `public/assets/places/octave_hero.jpg` (главный двор собора / меню и разворот Главы I)
 - ✅ `public/assets/places/octave_scriptorium.jpg` (скриптория Нижнего Притвора)
@@ -57,6 +57,30 @@
 - ✅ `public/assets/places/octave_reverse_memory.jpg` (Обратный ход памяти — CF `flux-2-klein-9b`)
 - ✅ `public/assets/places/octave_bridge_threshold.jpg` (Мостовой порог Шестого звона — CF `flux-2-klein-9b`)
 - ✅ `public/assets/portraits/octave_cherub.jpg` (Слепой Чтец / Херувим Архива — CF `flux-2-klein-9b`)
+- ✅ `public/assets/places/octave_thrones_bridge.jpg` (Мост Престолов)
+- ✅ `public/assets/places/octave_old_company_post.jpg` (Пост Старой Роты Врат)
+- ✅ `public/assets/places/octave_throne_anchor.jpg` (Бронзовый якорь Престола)
+- ✅ `public/assets/places/octave_stone_choir.jpg` (Каменный клирос)
+- ✅ `public/assets/places/octave_ezrael_study.jpg` (Келья Эзраела Чёрного Пера)
+- ✅ `public/assets/places/octave_seventh_door.jpg` (Врата Седьмого Звона)
+- ✅ `public/assets/portraits/octave_miron.jpg` (Сотник Мирон)
+- ✅ `public/assets/portraits/octave_ezrael.jpg` (Эзраел Чёрного Пера)
+- ✅ `public/assets/places/octave_upper_choir.jpg` (Преддверие Верхнего Хора)
+- ✅ `public/assets/places/octave_seraphim_furnace.jpg` (Камера Белых Печей Серафимов)
+- ✅ `public/assets/places/octave_choir_clock.jpg` (Водяные часы семи звонов)
+- ✅ `public/assets/places/octave_wax_gallery.jpg` (Полка изъятых свечей)
+- ✅ `public/assets/places/octave_council_gallery.jpg` (Круглая Галерея Хора)
+- ✅ `public/assets/places/octave_ending_measure.jpg` (Концовка I · «Неровная Мера»)
+- ✅ `public/assets/places/octave_ending_choir.jpg` (Концовка II · «Ровный Строй»)
+- ✅ `public/assets/places/octave_ending_powers.jpg` (Концовка III · «Железное Небо»)
+- ✅ `public/assets/places/octave_ending_college.jpg` (Концовка IV · «Тайный Пересчёт»)
+- ✅ `public/assets/places/octave_ending_tainted.jpg` (Концовка V · «Пепел Чёрной Соли»)
+- ✅ `public/assets/places/octave_ending_exodus.jpg` (Концовка VI · «Ветер Снаружи»)
+- ✅ `public/assets/places/octave_ending_personal.jpg` (Концовка VII · «Последняя Строка»)
+- ✅ `public/assets/portraits/octave_ignatiy.jpg` (бонус · Писец Игнатий)
+- ✅ `public/assets/portraits/octave_lukian.jpg` (бонус · Архивариус Лукиан)
+- ✅ `public/assets/portraits/octave_nikanor.jpg` (бонус · Старик Никанор)
+- ✅ `public/assets/portraits/octave_aleksey.jpg` (бонус · Часовой Алексей)
 
 ---
 
@@ -301,29 +325,5 @@ Subject: Head-and-shoulders to mid-torso portrait of a strikingly tall, still, u
 ---
 
 ## Подключение после генерации
-Просто положи файлы с теми же именами в `public/assets/places/` или `public/assets/portraits/`, оптимизируй до `1280px` (places) / `640px` (portraits), добавь ключи портретов в `public/assets/manifest.json` (`# portrait:` уже проставлены в `.ink`-файлах Главы I!), прогони `npm test` и закоммить патч-версией `v2.0.x`.
+Все **74 / 74** ассетов «Седьмой Октавы» (включая все фоны и портреты Глав I–VII и 7 уникальных фонов концовок) сгенерированы, визуально проверены, оптимизированы (`ffmpeg`, без вшитых фильтров) и зарегистрированы в `public/assets/manifest.json`.
 
----
-
-## Очередь генерации Главы VI «Мост Престолов» (8 ассетов — после сброса Cloudflare `10 000 Neurons` в `00:00 UTC` / `03:00 МСК`)
-
-> Использовать `node scripts/generate-art.mjs --model flux-2-klein-9b --steps 4 --optimize place|portrait` (портреты: `--width 768 --height 1024`, локации: `--width 1280 --height 720`). После генерации прогнать `ffmpeg` (автоматически через `--optimize`), зарегистрировать ключи в `public/assets/manifest.json`, заменить временные `# bg:` в `story/books/seventh-octave/chapters/ch06/*.ink` и добавить `# portrait: octave_ezrael` / `# portrait: octave_miron`.
-
-1. `public/assets/places/octave_thrones_bridge.jpg` (16:9) — узкий известняковый мост над молочной мглой сквозь гигантские неподвижные кольца из камня и потемневшей бронзы (Престолы), железные тяги, редкий воздух.
-2. `public/assets/places/octave_old_company_post.jpg` (16:9) — маленькая каменная сторожка у бока кольца: жестяная печурка, овчинные плащи, медная фляга, деревянный ящик без замка, ставень на двойной ржавой скобе.
-3. `public/assets/places/octave_throne_anchor.jpg` (16:9) — изогнутая внутренняя галерея полого бронзового кольца: литые рёбра, свинцовые болты, натянутые басовые тяги, каменные противовесы.
-4. `public/assets/places/octave_stone_choir.jpg` (16:9) — полукруглая амфитеатральная чаша из выбеленного известняка с пустыми каменными аналоями и поцарапанными свинцовыми нотными пластинами перед высокими створками.
-5. `public/assets/places/octave_ezrael_study.jpg` (16:9) — узкая аскетичная келья с прорезью в белую мглу, кривой дубовый стол, чёрная каменная чернильница, обрезки пергамента, три старые книги.
-6. `public/assets/places/octave_seventh_door.jpg` (16:9) — монументальные двустворчатые ворота из матового алебастра и тёмного свинца с ровным сухим теплом в вертикальной щели (без неоновых свечений и без нимбов).
-7. `public/assets/portraits/octave_miron.jpg` (3:4) — Сотник Мирон: пожилой ветеран внешних ворот, седая щетина, обветренное лицо, тяжёлый выцветший суконный плащ с тусклой бронзовой застёжкой.
-8. `public/assets/portraits/octave_ezrael.jpg` (3:4) — Эзраел Чёрного Пера (третий редкий падший): худощавый невысокий бывший Архангел Пера с пепельными волосами, чёрными от железистых чернил пальцами, выцветшей грифельной рясой со штопаными солёными плечевыми гнёздами (без крыльев, без рогов, без нимбов).
-
----
-
-## Очередь генерации Главы VII «Седьмой Звон» (5 ключевых локаций + финалы — после сброса Cloudflare)
-
-1. `public/assets/places/octave_upper_choir.jpg` (16:9) — круглая восьмигранная прихожая Верхнего Хора из сухого известняка с матовыми перегородками и огромным чугунным валом под потолком.
-2. `public/assets/places/octave_seraphim_furnace.jpg` (16:9) — абсолютно круглая камера из выбеленного кирпича; по центру высокий цилиндр с тремя ровными медными заслонками и матовым сухим жаром без пламени, дыма и неоновых огней.
-3. `public/assets/places/octave_choir_clock.jpg` (16:9) — гигантское бронзовое колесо водяных часов без цифр с семью чашами по ободу над узкой чугунной решёткой.
-4. `public/assets/places/octave_ending_measure.jpg` (16:9) — утренний двор Нижнего Притвора после лёгкого дождя, жёлтые кривые свечи на скамье, неяркое живое тепло и спокойный свет.
-5. `public/assets/places/octave_ending_exodus.jpg` (16:9) — открытые массивные ворота Ограды, за ними сырая кривая дорога, мокрый лес и свободный дождь без белых стен.

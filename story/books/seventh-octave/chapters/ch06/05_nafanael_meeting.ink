@@ -5,7 +5,7 @@
 === oct_ch06_nafanael_entry ===
 ~ location_name = "Северный устой Моста · Вестник Нафанаил"
 # format: spread
-# bg: octave_bridge_threshold
+# bg: octave_thrones_bridge
 # music: octave_chant
 # chapter: Одно крыло
 # subtitle: Шестой звон · Вестник Порога без печати
@@ -22,7 +22,7 @@
 
 === oct_ch06_nafanael_talk ===
 # format: dialogue
-# bg: octave_bridge_threshold
+# bg: octave_thrones_bridge
 # music: octave_chant
 # portrait: octave_nafanael
 # speaker: Вестник Нафанаил

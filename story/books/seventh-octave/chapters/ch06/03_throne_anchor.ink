@@ -10,7 +10,7 @@
 }
 ~ location_name = "Внутри якоря Престола"
 # format: narrative
-# bg: octave_blind_chamber
+# bg: octave_throne_anchor
 # music: octave_organ
 # unlock_codex: oct_place_throne_anchor
 

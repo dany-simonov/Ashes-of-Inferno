@@ -5,7 +5,7 @@
 === oct_ch07_del_akim ===
 ~ rep_college = rep_college + 1
 # format: dialogue
-# bg: octave_raphael_hall
+# bg: octave_council_gallery
 # music: octave_organ
 # portrait: octave_akim
 # speaker: Брат Аким

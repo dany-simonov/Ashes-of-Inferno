@@ -5,8 +5,9 @@
 === oct_ch06_ezrael_allies_tally ===
 ~ location_name = "Счёт имён в келье Эзраела"
 # format: dialogue
-# bg: octave_reverse_memory
+# bg: octave_ezrael_study
 # music: octave_cello
+# portrait: octave_ezrael
 # speaker: Эзраел Чёрного Пера
 # speaker_role: Бывший Архангел Пера · Третий из редких падших
 

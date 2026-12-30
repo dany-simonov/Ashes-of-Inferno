@@ -23,6 +23,7 @@
 # format: dialogue
 # bg: octave_judicial_galleries
 # music: octave_organ
+# portrait: octave_nikanor
 # speaker: Старик Никанор
 # speaker_role: Приёмщик описей Судных галерей
 

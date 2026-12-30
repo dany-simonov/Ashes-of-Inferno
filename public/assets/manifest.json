@@ -33,6 +33,24 @@
     "octave_blind_chamber": "./assets/places/octave_blind_chamber.jpg",
     "octave_reverse_memory": "./assets/places/octave_reverse_memory.jpg",
     "octave_bridge_threshold": "./assets/places/octave_bridge_threshold.jpg",
+    "octave_thrones_bridge": "./assets/places/octave_thrones_bridge.jpg",
+    "octave_old_company_post": "./assets/places/octave_old_company_post.jpg",
+    "octave_throne_anchor": "./assets/places/octave_throne_anchor.jpg",
+    "octave_stone_choir": "./assets/places/octave_stone_choir.jpg",
+    "octave_ezrael_study": "./assets/places/octave_ezrael_study.jpg",
+    "octave_seventh_door": "./assets/places/octave_seventh_door.jpg",
+    "octave_upper_choir": "./assets/places/octave_upper_choir.jpg",
+    "octave_seraphim_furnace": "./assets/places/octave_seraphim_furnace.jpg",
+    "octave_choir_clock": "./assets/places/octave_choir_clock.jpg",
+    "octave_wax_gallery": "./assets/places/octave_wax_gallery.jpg",
+    "octave_council_gallery": "./assets/places/octave_council_gallery.jpg",
+    "octave_ending_measure": "./assets/places/octave_ending_measure.jpg",
+    "octave_ending_choir": "./assets/places/octave_ending_choir.jpg",
+    "octave_ending_powers": "./assets/places/octave_ending_powers.jpg",
+    "octave_ending_college": "./assets/places/octave_ending_college.jpg",
+    "octave_ending_tainted": "./assets/places/octave_ending_tainted.jpg",
+    "octave_ending_exodus": "./assets/places/octave_ending_exodus.jpg",
+    "octave_ending_personal": "./assets/places/octave_ending_personal.jpg",
     "menu_hero": "./assets/places/menu_hero.jpg",
     "ruins_mist": "./assets/places/ruins_mist.jpg",
     "tunnel_light": "./assets/places/tunnel_light.jpg",
@@ -257,6 +275,36 @@
       "src": "./assets/portraits/octave_cherub.jpg",
       "name": "Слепой Чтец (Херувим Архива)",
       "role": "Высшая Триада · Хранитель тёплого пергамента"
+    },
+    "octave_miron": {
+      "src": "./assets/portraits/octave_miron.jpg",
+      "name": "Сотник Мирон",
+      "role": "Командир поста Старой Роты Врат"
+    },
+    "octave_ezrael": {
+      "src": "./assets/portraits/octave_ezrael.jpg",
+      "name": "Эзраел Чёрного Пера",
+      "role": "Бывший Архангел Пера · Третий из редких падших"
+    },
+    "octave_ignatiy": {
+      "src": "./assets/portraits/octave_ignatiy.jpg",
+      "name": "Писец Игнатий",
+      "role": "Бывший протоколист Судных галерей"
+    },
+    "octave_lukian": {
+      "src": "./assets/portraits/octave_lukian.jpg",
+      "name": "Архивариус Лукиан",
+      "role": "Младший хранитель Архива Тёплого Пергамента"
+    },
+    "octave_nikanor": {
+      "src": "./assets/portraits/octave_nikanor.jpg",
+      "name": "Старик Никанор",
+      "role": "Приёмщик описей Судных галерей"
+    },
+    "octave_aleksey": {
+      "src": "./assets/portraits/octave_aleksey.jpg",
+      "name": "Часовой Алексей",
+      "role": "Новобранец поста Старой Роты Врат"
     }
   },
   "music": {

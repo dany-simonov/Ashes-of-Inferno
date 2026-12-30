@@ -6,7 +6,7 @@
 ~ harmony = harmony - 1
 ~ clamp_harmony()
 # format: narrative
-# bg: octave_bridge_threshold
+# bg: octave_ezrael_study
 # music: octave_cello
 
 Я встал на нижней ступени полукруга и приложил ладонь к холодному каменному аналою. Пыль здесь лежала тонким, нетронутым слоем — клирос не собирал живых голосов уже много лет. Наверху давно научились петь без споров и без фальши, просто пропуская человеческую память сквозь белые печи за алебастровыми створками.
@@ -21,8 +21,9 @@
 ~ ch6_ezrael_met = true
 ~ location_name = "Келья Эзраела Чёрного Пера"
 # format: dialogue
-# bg: octave_reverse_memory
+# bg: octave_ezrael_study
 # music: octave_cello
+# portrait: octave_ezrael
 # speaker: Эзраел Чёрного Пера
 # speaker_role: Бывший Архангел Пера · Третий из редких падших
 # unlock_codex: oct_char_ezrael

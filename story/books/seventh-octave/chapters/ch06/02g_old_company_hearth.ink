@@ -5,8 +5,9 @@
 === oct_ch06_old_company_hearth ===
 ~ location_name = "У печурки Старой Роты"
 # format: dialogue
-# bg: octave_judicial_galleries
+# bg: octave_old_company_post
 # music: octave_organ
+# portrait: octave_aleksey
 # speaker: Часовой Алексей
 # speaker_role: Новобранец поста Старой Роты Врат
 
@@ -34,7 +35,7 @@
 ~ harmony = harmony - 1
 ~ clamp_harmony()
 # format: narrative
-# bg: octave_judicial_galleries
+# bg: octave_old_company_post
 # music: octave_cello
 
 Я молча кивнул и протянул ему ладонь. Рукопожатие у молодого часового оказалось сухим и неожиданно крепким — рука человека, который впервые в жизни сам решил, какую строку оставить в отчёте, а какую придержать за зубами.

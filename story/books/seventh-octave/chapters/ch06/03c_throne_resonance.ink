@@ -6,7 +6,7 @@
 ~ harmony = harmony - 2
 ~ clamp_harmony()
 # format: narrative
-# bg: octave_blind_chamber
+# bg: octave_throne_anchor
 # music: octave_cello
 # unlock_codex: oct_lore_thrones_memory
 
@@ -25,7 +25,7 @@
 === oct_ch06_foma_debt_talk ===
 ~ rep_bells = rep_bells + 1
 # format: dialogue
-# bg: octave_blind_chamber
+# bg: octave_throne_anchor
 # music: octave_bells
 # portrait: octave_foma
 # speaker: Фома Клин
@@ -47,7 +47,7 @@
 ~ harmony = harmony - 2
 ~ clamp_harmony()
 # format: dialogue
-# bg: octave_blind_chamber
+# bg: octave_throne_anchor
 # music: octave_organ
 # portrait: octave_foma
 # speaker: Фома Клин

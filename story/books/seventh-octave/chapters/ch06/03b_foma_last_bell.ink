@@ -6,7 +6,7 @@
 ~ ch6_foma_last_met = true
 ~ location_name = "Верхнее ребро якоря · Фома Клин"
 # format: dialogue
-# bg: octave_blind_chamber
+# bg: octave_throne_anchor
 # music: octave_bells
 # portrait: octave_foma
 # speaker: Фома Клин

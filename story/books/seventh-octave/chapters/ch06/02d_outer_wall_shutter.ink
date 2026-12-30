@@ -7,7 +7,7 @@
 ~ harmony = harmony - 2
 ~ clamp_harmony()
 # format: narrative
-# bg: octave_bridge_threshold
+# bg: octave_old_company_post
 # music: octave_cello
 # toast: Получена петля внешних ворот (память о «снаружи»)
 

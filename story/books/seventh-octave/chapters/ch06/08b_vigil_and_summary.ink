@@ -5,7 +5,7 @@
 === oct_ch06_vigil ===
 ~ location_name = "Последняя тишина перед Седьмым звоном"
 # format: narrative
-# bg: octave_bridge_threshold
+# bg: octave_seventh_door
 # music: octave_cello
 
 Глухой удар далёкого колокола дошёл сюда не воздухом, а прямо подошвами — один долгий ровный толчок через бронзовые кольца Престолов. Шестой звон закрывался.
@@ -23,7 +23,7 @@
 ~ chapter_title = "Глава VI завершена"
 ~ location_name = "Врата Седьмого Звона"
 # format: spread
-# bg: octave_bridge_threshold
+# bg: octave_seventh_door
 # music: octave_polyphony
 # chapter: Мост Престолов
 # subtitle: Итоги Главы VI · Впереди финал «Седьмой Октавы»

@@ -7,7 +7,7 @@
 ~ harmony = harmony + 1
 ~ clamp_harmony()
 # format: dialogue
-# bg: octave_bridge_threshold
+# bg: octave_thrones_bridge
 # music: octave_cello
 # portrait: octave_nafanael
 # speaker: Вестник Нафанаил

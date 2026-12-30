@@ -8,7 +8,7 @@
 ~ ch7_book_complete = true
 ~ location_name = "Концовка III · Железное Небо"
 # format: spread
-# bg: octave_light_foundry
+# bg: octave_ending_powers
 # music: octave_frescobaldi
 # chapter: Железное Небо
 # subtitle: Концовка III из VII · Честная машина без жертв
@@ -23,7 +23,7 @@
 
 === oct_ch07_end_powers_after ===
 # format: narrative
-# bg: octave_light_foundry
+# bg: octave_ending_powers
 # music: octave_frescobaldi
 
 Что стало с миром:
@@ -39,7 +39,7 @@
 
 === oct_ch07_end_powers_coda ===
 # format: narrative
-# bg: octave_light_foundry
+# bg: octave_ending_powers
 # music: octave_frescobaldi
 
 Ночная смена в Цехе Дневного Света начинается с грохота заслонок, ругани механиков и резкого запаха горячего машинного масла. Под потолком больше не висит гладкое белое кольцо — вместо него качаются три закопчённых керосиновых фонаря на стальных цепях, отбрасывая длинные живые тени на чугунные баки.

@@ -7,8 +7,9 @@
 ~ harmony = harmony - 2
 ~ clamp_harmony()
 # format: dialogue
-# bg: octave_reverse_memory
+# bg: octave_ezrael_study
 # music: octave_cello
+# portrait: octave_ezrael
 # speaker: Эзраел Чёрного Пера
 # speaker_role: Бывший Архангел Пера · Третий из редких падших
 # unlock_codex: oct_lore_first_cut_full

@@ -10,7 +10,7 @@
 }
 ~ location_name = "Пост Старой Роты Врат"
 # format: narrative
-# bg: octave_judicial_galleries
+# bg: octave_old_company_post
 # music: octave_cello
 # unlock_codex: oct_place_old_company_post
 
@@ -29,8 +29,9 @@
 ~ ch6_miron_spoke = true
 ~ location_name = "Сотник Мирон"
 # format: dialogue
-# bg: octave_judicial_galleries
+# bg: octave_old_company_post
 # music: octave_cello
+# portrait: octave_miron
 # speaker: Сотник Мирон
 # speaker_role: Командир поста Старой Роты Врат
 # unlock_codex: oct_char_miron

@@ -5,7 +5,7 @@
 === oct_ch06_stone_choir ===
 ~ location_name = "Каменный клирос"
 # format: spread
-# bg: octave_bridge_threshold
+# bg: octave_stone_choir
 # music: octave_polyphony
 # chapter: Каменный клирос
 # subtitle: Перед вратами Верхнего Хора · Жар белых печей

@@ -8,7 +8,7 @@
 ~ ch7_book_complete = true
 ~ location_name = "Концовка I · Неровная Мера"
 # format: spread
-# bg: octave_bridge_threshold
+# bg: octave_ending_measure
 # music: octave_polyphony
 # chapter: Неровная Мера
 # subtitle: Концовка I из VII · Тепло без беспамятства
@@ -23,7 +23,7 @@
 
 === oct_ch07_end_measure_after ===
 # format: narrative
-# bg: octave_hero
+# bg: octave_ending_measure
 # music: octave_cello
 
 Что стало с миром:
@@ -39,7 +39,7 @@
 
 === oct_ch07_end_measure_coda ===
 # format: narrative
-# bg: octave_hero
+# bg: octave_ending_measure
 # music: octave_cello
 
 Прошлой весной я спустился на нижний двор ровно на рассвете, когда в воздухе ещё держался серый пар от ночного дождя и мокрого камня. Никто не вставал по стойке и не прятал глаза в стыки плит. У крыльца скриптория мать Агафья раскладывала на грубой скамье тёплые жёлтые свечи — кривые, разного веса, пахнущие настоящим пчелиным воском, — и тихо спорила с приходской бабкой, кому из больных отдать лишний пучок.

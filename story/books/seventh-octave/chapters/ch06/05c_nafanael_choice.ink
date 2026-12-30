@@ -9,7 +9,7 @@
 ~ harmony = harmony + 2
 ~ clamp_harmony()
 # format: dialogue
-# bg: octave_bridge_threshold
+# bg: octave_thrones_bridge
 # music: octave_chant
 # portrait: octave_nafanael
 # speaker: Вестник Нафанаил
@@ -32,7 +32,7 @@
 ~ harmony = harmony - 3
 ~ clamp_harmony()
 # format: dialogue
-# bg: octave_bridge_threshold
+# bg: octave_thrones_bridge
 # music: octave_organ
 # portrait: octave_nafanael
 # speaker: Вестник Нафанаил

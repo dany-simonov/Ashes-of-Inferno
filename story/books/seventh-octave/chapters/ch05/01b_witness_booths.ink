@@ -25,6 +25,7 @@
 # format: dialogue
 # bg: octave_judicial_galleries
 # music: octave_cello
+# portrait: octave_ignatiy
 # speaker: Писец Игнатий
 # speaker_role: Бывший протоколист Судных галерей
 
@@ -49,6 +50,7 @@
 # format: dialogue
 # bg: octave_judicial_galleries
 # music: octave_cello
+# portrait: octave_ignatiy
 # speaker: Писец Игнатий
 # speaker_role: Бывший протоколист Судных галерей
 

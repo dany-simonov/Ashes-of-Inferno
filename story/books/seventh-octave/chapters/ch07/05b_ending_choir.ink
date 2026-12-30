@@ -8,7 +8,7 @@
 ~ ch7_book_complete = true
 ~ location_name = "Концовка II · Ровный Строй"
 # format: spread
-# bg: octave_judicial_galleries
+# bg: octave_ending_choir
 # music: octave_organ
 # chapter: Ровный Строй
 # subtitle: Концовка II из VII · Тепло ценой памяти
@@ -23,7 +23,7 @@
 
 === oct_ch07_end_choir_after ===
 # format: narrative
-# bg: octave_judicial_galleries
+# bg: octave_ending_choir
 # music: octave_organ
 
 Что стало с миром:
@@ -39,7 +39,7 @@
 
 === oct_ch07_end_choir_coda ===
 # format: narrative
-# bg: octave_judicial_galleries
+# bg: octave_ending_choir
 # music: octave_organ
 
 Мой рабочий стол стоит у самого высокого окна Судных галерей. Поверхность всегда вытерта до матового блеска: одна чистая чернильница, свинцовое пресс-папье, аккуратная стопка белых листов без единого загнутого угла. Весь вечер снизу поднимается тихое, изумительно ровное пение вечернего клироса — ни одной фальшивой ноты, ни одного лишнего вдоха между фразами.

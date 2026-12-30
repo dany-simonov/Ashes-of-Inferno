@@ -7,7 +7,7 @@
 ~ location_name = "Мост Престолов"
 ~ level_num = 6
 # format: spread
-# bg: octave_bridge_threshold
+# bg: octave_thrones_bridge
 # music: octave_polyphony
 # chapter: Мост Престолов
 # subtitle: Шестой звон · Акт III · Последний переход перед Хором
@@ -25,7 +25,7 @@
 
 === oct_ch06_arrival_route ===
 # format: narrative
-# bg: octave_bridge_threshold
+# bg: octave_thrones_bridge
 # music: octave_polyphony
 
 {ch5_tier6_route == "cherub_seal":

@@ -5,7 +5,7 @@
 === oct_ch07_foma_rope ===
 ~ rep_bells = rep_bells + 1
 # format: dialogue
-# bg: octave_light_foundry
+# bg: octave_choir_clock
 # music: octave_bells
 # portrait: octave_foma
 # speaker: Фома Клин

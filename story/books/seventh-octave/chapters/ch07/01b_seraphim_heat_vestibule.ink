@@ -5,7 +5,7 @@
 === oct_ch07_seraphim_vestibule ===
 ~ location_name = "Преддверие Белых Печей"
 # format: narrative
-# bg: octave_blind_chamber
+# bg: octave_seraphim_furnace
 # music: octave_chant
 # unlock_codex: oct_lore_seraphim_furnaces
 

@@ -7,7 +7,7 @@
 ~ location_name = "Порог Верхнего Хора"
 ~ level_num = 7
 # format: spread
-# bg: octave_bridge_threshold
+# bg: octave_upper_choir
 # music: octave_polyphony
 # chapter: Седьмой Звон
 # subtitle: Финал книги · Печи Серафимов и последний счёт
@@ -25,7 +25,7 @@
 
 === oct_ch07_entry_reaction ===
 # format: narrative
-# bg: octave_bridge_threshold
+# bg: octave_upper_choir
 # music: octave_organ
 
 {ch6_choir_entry == "harmony_balance":

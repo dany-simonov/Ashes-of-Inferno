@@ -8,7 +8,7 @@
 ~ ch7_book_complete = true
 ~ location_name = "Концовка IV · Тайный Пересчёт"
 # format: spread
-# bg: octave_raphael_hall
+# bg: octave_ending_college
 # music: octave_organ
 # chapter: Тайный Пересчёт
 # subtitle: Концовка IV из VII · Осторожная реформа за закрытой дверью
@@ -21,7 +21,7 @@
 
 === oct_ch07_end_college_after ===
 # format: narrative
-# bg: octave_raphael_hall
+# bg: octave_ending_college
 # music: octave_organ
 
 Что стало с миром:
@@ -37,7 +37,7 @@
 
 === oct_ch07_end_college_coda ===
 # format: narrative
-# bg: octave_raphael_hall
+# bg: octave_ending_college
 # music: octave_organ
 
 По вторникам мы с братом Акимом и архиепископом Саввой сидим в длинной комнате без окон и медленно вычёркиваем лишние штрафы из старых уставных книг. Это тяжёлая, мелкая, незаметная работа: тут выторговать вдовам две лишних свечи, там перевести молодого звонаря не в тихую келью, а просто в нижний приход, здесь придержать горячий донос, чтобы не дошёл до стола Никодима.

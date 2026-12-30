@@ -7,6 +7,7 @@
 # format: dialogue
 # bg: octave_warm_vault
 # music: octave_cello
+# portrait: octave_lukian
 # speaker: Архивариус Лукиан
 # speaker_role: Младший хранитель Архива Тёплого Пергамента
 
@@ -36,6 +37,7 @@
 # format: dialogue
 # bg: octave_warm_vault
 # music: octave_chant
+# portrait: octave_lukian
 # speaker: Архивариус Лукиан
 # speaker_role: Младший хранитель Архива Тёплого Пергамента
 

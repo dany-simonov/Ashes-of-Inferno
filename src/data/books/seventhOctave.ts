@@ -1076,7 +1076,7 @@ export const OCTAVE_CHAPTERS: ChapterDefinition[] = [
     subtitle: 'Шестой звон · Акт III',
     levelLabel: 'Уступ VI',
     knot: 'oct_ch06_opening',
-    bgKey: 'octave_bridge_threshold',
+    bgKey: 'octave_thrones_bridge',
     teaser:
       'Пост Старой Роты Врат, бронзовый якорь Престола, правда единственного крыла Нафанаила, Укус Обетов № 4 и встреча с Эзраелом Чёрного Пера.',
     preset: {
@@ -1163,7 +1163,7 @@ export const OCTAVE_CHAPTERS: ChapterDefinition[] = [
     subtitle: 'Финал · Верхний Хор',
     levelLabel: 'Уступ VII',
     knot: 'oct_ch07_opening',
-    bgKey: 'octave_hero',
+    bgKey: 'octave_upper_choir',
     teaser:
       'Схождение всех сил Свода, Белые Печи Серафимов, испытание памятью и последний счёт.',
     preset: {

@@ -6,7 +6,7 @@
 ~ ch6_camp_done = true
 ~ location_name = "Порог Седьмого Звона"
 # format: camp
-# bg: octave_bridge_threshold
+# bg: octave_seventh_door
 # music: octave_polyphony
 # unlock_codex: oct_place_seventh_door
 
@@ -34,7 +34,7 @@
 ~ ch6_choir_entry = "harmony_balance"
 ~ level_num = 7
 # format: narrative
-# bg: octave_bridge_threshold
+# bg: octave_seventh_door
 # music: octave_polyphony
 
 Я поправил ремень сумки, пересчитал на память все сохранённые имена и положил обе ладони прямо на тёплый алебастр створок. Впереди ждал последний звон и самое трудное равновесие.
@@ -45,7 +45,7 @@
 ~ ch6_choir_entry = "choir_submit"
 ~ level_num = 7
 # format: narrative
-# bg: octave_bridge_threshold
+# bg: octave_seventh_door
 # music: octave_organ
 
 Ровная тяжесть чина легла на плечи. Я выпрямился, сжал холодное свинцовое клеймо и приготовился войти туда, где тишина стоит дороже человеческих лиц.
@@ -56,7 +56,7 @@
 ~ ch6_choir_entry = "powers_revolt"
 ~ level_num = 7
 # format: narrative
-# bg: octave_bridge_threshold
+# bg: octave_seventh_door
 # music: octave_frescobaldi
 
 Пальцы нащупали край жёлтой схемы Наоми. Внизу гудела четвёртая труба, а впереди стояли печи, которые больше нельзя было чинить одной лишь слепой тишиной.
@@ -67,7 +67,7 @@
 ~ ch6_choir_entry = "tainted_ascend"
 ~ level_num = 7
 # format: narrative
-# bg: octave_echo_passage
+# bg: octave_seventh_door
 # music: octave_cello
 
 На рукавах всё ещё держался горький запах чёрной соли Исаии. Если печи Серафимов выжгут всё лишнее — им придётся впервые встретиться с тем, кого выскоблили из книг.
@@ -78,7 +78,7 @@
 ~ ch6_choir_entry = "fallen_exodus"
 ~ level_num = 7
 # format: narrative
-# bg: octave_bridge_threshold
+# bg: octave_seventh_door
 # music: octave_chant
 
 Рыжая от настоящего дождя железная петля Мирона жгла ладонь холоднее любого ключа. По ту сторону камня всё ещё шумел живой лес — и я нёс сюда само слово «снаружи».

@@ -7,8 +7,9 @@
 ~ harmony = harmony - 3
 ~ clamp_harmony()
 # format: dialogue
-# bg: octave_judicial_galleries
+# bg: octave_old_company_post
 # music: octave_cello
+# portrait: octave_miron
 # speaker: Сотник Мирон
 # speaker_role: Командир поста Старой Роты Врат
 
@@ -33,8 +34,9 @@
 ~ harmony = harmony + 1
 ~ clamp_harmony()
 # format: dialogue
-# bg: octave_judicial_galleries
+# bg: octave_old_company_post
 # music: octave_organ
+# portrait: octave_miron
 # speaker: Сотник Мирон
 # speaker_role: Командир поста Старой Роты Врат
 

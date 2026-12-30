@@ -8,7 +8,7 @@
 ~ ch7_book_complete = true
 ~ location_name = "Концовка V · Пепел Чёрной Соли"
 # format: spread
-# bg: octave_echo_passage
+# bg: octave_ending_tainted
 # music: octave_cello
 # chapter: Пепел Чёрной Соли
 # subtitle: Концовка V из VII · Горькая свобода вычеркнутых имён
@@ -23,7 +23,7 @@
 
 === oct_ch07_end_tainted_after ===
 # format: narrative
-# bg: octave_echo_passage
+# bg: octave_ending_tainted
 # music: octave_cello
 
 Что стало с миром:
@@ -39,7 +39,7 @@
 
 === oct_ch07_end_tainted_coda ===
 # format: narrative
-# bg: octave_echo_passage
+# bg: octave_ending_tainted
 # music: octave_cello
 
 Стены Нижнего Притвора до сих пор пахнут пережжённым орехом и сырой гарью после каждого дождя. Белила так и не легли обратно на проступившую чёрную копоть — кто-то пытался смыть их щёлоком, а потом бросил, и теперь поверх старых казённых плит тянутся длинные, кривые, неровные ряды имён, которые весь город читает вслух по дороге на рынок.

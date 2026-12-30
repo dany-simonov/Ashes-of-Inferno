@@ -61,7 +61,7 @@
 ~ ch6_naomi_signal_seen = true
 ~ location_name = "Ответный свет Четвёртой башни"
 # format: narrative
-# bg: octave_bridge_threshold
+# bg: octave_thrones_bridge
 # music: octave_frescobaldi
 
 Я встал на самом краю ниши, придержался за ржавый страховочный прут и всмотрелся вниз, сквозь плотную белую вату тумана.

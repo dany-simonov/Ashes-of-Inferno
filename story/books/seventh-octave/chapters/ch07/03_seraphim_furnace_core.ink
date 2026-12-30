@@ -5,7 +5,7 @@
 === oct_ch07_furnace_core ===
 ~ location_name = "Камера Белых Печей"
 # format: spread
-# bg: octave_bridge_threshold
+# bg: octave_seraphim_furnace
 # music: octave_chant
 # chapter: Белые Печи
 # subtitle: Высшая Триада · Тишина, которая сжигает боль

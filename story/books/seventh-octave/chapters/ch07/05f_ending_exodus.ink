@@ -8,7 +8,7 @@
 ~ ch7_book_complete = true
 ~ location_name = "Концовка VI · Ветер Снаружи"
 # format: spread
-# bg: octave_bridge_threshold
+# bg: octave_ending_exodus
 # music: octave_chant
 # chapter: Ветер Снаружи
 # subtitle: Концовка VI из VII · Открытая дорога за Оградой
@@ -23,7 +23,7 @@
 
 === oct_ch07_end_exodus_after ===
 # format: narrative
-# bg: octave_bridge_threshold
+# bg: octave_ending_exodus
 # music: octave_cello
 
 Что стало с миром:
@@ -39,7 +39,7 @@
 
 === oct_ch07_end_exodus_coda ===
 # format: narrative
-# bg: octave_bridge_threshold
+# bg: octave_ending_exodus
 # music: octave_chant
 
 Новая дорога к югу от каменных колец не похожа ни на одну галерею Свода. Она кривая, разбитая тележными колёсами, полна луж и корней — и по ней не ходит ни один писец со свинцовой линейкой. Наш первый дом получился косоватым, с кривой печной трубой и щелями в двери, но когда пошёл первый большой летний дождь, мы все вышли на крыльцо и просто стояли, подставляя лица бесплатной воде с настоящего неба.

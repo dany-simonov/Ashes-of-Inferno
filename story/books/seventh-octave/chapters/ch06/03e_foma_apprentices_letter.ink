@@ -7,7 +7,7 @@
 ~ harmony = harmony - 2
 ~ clamp_harmony()
 # format: dialogue
-# bg: octave_blind_chamber
+# bg: octave_throne_anchor
 # music: octave_bells
 # portrait: octave_foma
 # speaker: Фома Клин

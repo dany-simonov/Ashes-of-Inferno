@@ -8,7 +8,7 @@
 ~ ch7_book_complete = true
 ~ location_name = "Концовка VII · Последняя Строка"
 # format: spread
-# bg: octave_reverse_memory
+# bg: octave_ending_personal
 # music: octave_cello
 # chapter: Последняя Строка
 # subtitle: Концовка VII из VII · Отказ от власти и чужой меры
@@ -23,7 +23,7 @@
 
 === oct_ch07_end_personal_after ===
 # format: narrative
-# bg: octave_scriptorium
+# bg: octave_ending_personal
 # music: octave_cello
 
 Что стало с миром:
@@ -39,7 +39,7 @@
 
 === oct_ch07_end_personal_coda ===
 # format: narrative
-# bg: octave_scriptorium
+# bg: octave_ending_personal
 # music: octave_cello
 
 Моя старая келья пахнет всё так же: мокрой известью, старым деревом и остывшим воском. Узкое окно всё так же выходит в глухой колодец двора, и по утрам всё так же слышен далёкий стук сапог послушников. Только теперь никто не присылает мне ночной бумаги с тремя несовместимыми печатями.
