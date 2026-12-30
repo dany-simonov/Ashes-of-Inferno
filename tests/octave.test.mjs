@@ -373,3 +373,73 @@ test('seventh octave: Ch IV jumps cleanly, saves Deaf, meets Naomi with tainted 
   assert.equal(s.variablesState.ch4_tier5_route, 'naomi_blueprint_path');
   assert.equal(s.variablesState.level_num, 5);
 });
+
+test('seventh octave: Ch V jumps cleanly, completes hub, triggers reverse flashback and Vow Bite #3, earns Cherub ash seal, and exits to Ch VI', () => {
+  const s = new Story(compiled);
+  s.variablesState.has_dome_blueprint = true;
+  s.variablesState.has_three_seal_doc = true;
+  s.variablesState.has_tainted_ink = true;
+  s.variablesState.has_black_salt = true;
+  s.variablesState.debt_arch = 1;
+  s.variablesState.debt_bell = 1;
+  s.variablesState.debt_tainted = 1;
+  s.variablesState.taint = 2;
+  s.variablesState.rank = 3;
+  s.variablesState.harmony = 42;
+  s.variablesState.ch4_tier5_route = 'naomi_blueprint_path';
+  s.ChoosePathString('oct_ch05_opening');
+  const first = stepStory(s);
+  assert.equal(first.tags.chapter, 'Заседание без Свидетелей');
+
+  let steps = 0;
+  let reachedSummary = false;
+  while (steps < 160) {
+    steps++;
+    const cur = stepStory(s);
+    if (cur.lines.some((l) => l.includes('Глава V («Заседание без Свидетелей») пройдена'))) {
+      reachedSummary = true;
+      break;
+    }
+    const find = (sub) => cur.choices.find((c) => c.text.includes(sub));
+    const pick =
+      find('Войти в Архив Тёплого Пергамента') ||
+      find('Подняться по железной лестнице') ||
+      find('Взять подлинную') ||
+      find('Забрать') ||
+      find('Вернуться к бронзовым вратам') ||
+      find('Вернуться к переходу') ||
+      find('Спуститься в Слуховой коридор') ||
+      find('Подойти к рогожной шторе') ||
+      find('Отказаться от подмены ради правды') ||
+      find('Отказать Исаии') ||
+      find('Подойти к бронзовым вратам') ||
+      find('Перейти прямо к закрытым вратам') ||
+      find('Подойти к круглому сланцевому столу') ||
+      find('Не отдёргивать руку') ||
+      find('Всмотреться в первый разрыв') ||
+      find('Собрать дыхание и вырваться обратно') ||
+      find('Выложить подлинную Первую страницу') ||
+      find('Положить на стол схему купола') ||
+      find('Выслушать допрос о тепле') ||
+      find('Признаться честно') ||
+      find('Дождаться, когда откроется дверь') ||
+      find('Ответить жёстко') ||
+      find('Выслушать итоговое решение') ||
+      find('Потребовать Печать Пепла Херувимов') ||
+      find('Выйти из Слепой Палаты на порог') ||
+      find('Шагнуть прямо к месту привала') ||
+      find('Идти с Печатью Пепла Херувимов') ||
+      find('Подвести итоги Главы V') ||
+      cur.choices[0];
+    assert.ok(pick, `Dead end in Ch V at step ${steps}`);
+    s.ChooseChoiceIndex(pick.index);
+  }
+
+  assert.equal(reachedSummary, true);
+  assert.equal(s.variablesState.ch5_reverse_seen, true);
+  assert.equal(s.variablesState.ch5_visited_vault, true);
+  assert.equal(s.variablesState.ch5_visited_echo_corridor, true);
+  assert.equal(s.variablesState.has_cherub_ash_seal, true);
+  assert.equal(s.variablesState.ch5_tier6_route, 'cherub_seal');
+  assert.equal(s.variablesState.level_num, 6);
+});

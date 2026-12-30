@@ -71,6 +71,37 @@ const chapterFiles = [
   'story/books/seventh-octave/chapters/ch04/06_vow_bite_two.ink',
   'story/books/seventh-octave/chapters/ch04/06c_fourth_bell_aftermath.ink',
   'story/books/seventh-octave/chapters/ch04/06b_fourth_bell_and_exit.ink',
+  'story/books/seventh-octave/chapters/ch05/01_judicial_arrival.ink',
+  'story/books/seventh-octave/chapters/ch05/01b_witness_booths.ink',
+  'story/books/seventh-octave/chapters/ch05/01c_gedeon_cell.ink',
+  'story/books/seventh-octave/chapters/ch05/01d_judicial_clerk_registry.ink',
+  'story/books/seventh-octave/chapters/ch05/01e_empty_hall_echo.ink',
+  'story/books/seventh-octave/chapters/ch05/01f_witness_booth_notes.ink',
+  'story/books/seventh-octave/chapters/ch05/02_hub_judicial.ink',
+  'story/books/seventh-octave/chapters/ch05/02b_warm_vault.ink',
+  'story/books/seventh-octave/chapters/ch05/02c_ezrael_margin.ink',
+  'story/books/seventh-octave/chapters/ch05/02d_vault_ash_drawers.ink',
+  'story/books/seventh-octave/chapters/ch05/02e_vault_scribe_ghost.ink',
+  'story/books/seventh-octave/chapters/ch05/02f_vault_burned_index.ink',
+  'story/books/seventh-octave/chapters/ch05/03_echo_passage.ink',
+  'story/books/seventh-octave/chapters/ch05/03b_tainted_swap_bite.ink',
+  'story/books/seventh-octave/chapters/ch05/03c_isaiah_quiet_word.ink',
+  'story/books/seventh-octave/chapters/ch05/03d_echo_tainted_ledger.ink',
+  'story/books/seventh-octave/chapters/ch05/03e_echo_black_salt_rite.ink',
+  'story/books/seventh-octave/chapters/ch05/04_blind_chamber_entry.ink',
+  'story/books/seventh-octave/chapters/ch05/04b_reverse_break.ink',
+  'story/books/seventh-octave/chapters/ch05/04c_reverse_morning.ink',
+  'story/books/seventh-octave/chapters/ch05/04d_reverse_varnava.ink',
+  'story/books/seventh-octave/chapters/ch05/04e_reverse_ezrael.ink',
+  'story/books/seventh-octave/chapters/ch05/04f_reverse_agafia_night.ink',
+  'story/books/seventh-octave/chapters/ch05/04g_reverse_naomi_crack.ink',
+  'story/books/seventh-octave/chapters/ch05/05_papers_on_slate.ink',
+  'story/books/seventh-octave/chapters/ch05/05b_akim_final_tally.ink',
+  'story/books/seventh-octave/chapters/ch05/05c_cherub_heat_debate.ink',
+  'story/books/seventh-octave/chapters/ch05/05d_raphael_private_word.ink',
+  'story/books/seventh-octave/chapters/ch05/06_cherub_verdict.ink',
+  'story/books/seventh-octave/chapters/ch05/06b_bridge_threshold_exit.ink',
+  'story/books/seventh-octave/chapters/ch05/06c_bridge_vigil_before_act3.ink',
 ];
 
 const manifest = JSON.parse(
@@ -203,7 +234,7 @@ for (const m of loreSource.matchAll(/varName:\s*'([^']+)'/g)) {
   }
 }
 
-console.log('=== SEVENTH OCTAVE GRAPH AUDIT (CH I–IV) ===');
+console.log('=== SEVENTH OCTAVE GRAPH AUDIT (CH I–V) ===');
 console.log(`Files scanned: ${chapterFiles.length}`);
 console.log(`Total knots: ${knots.size} (${choiceKnots} with multi-choice, ${totalOptions} total options)`);
 console.log(`Prose volume: ${totalWords} words / ${totalChars} chars`);

@@ -6,7 +6,7 @@
 
 ---
 
-## Уже сгенерированы и встроены (43 / 43 — 100% Глав I–IV + обложка)
+## Уже сгенерированы и встроены (50 / 50 — 100% Глав I–V + обложка)
 - ✅ `public/assets/places/cover_octave.jpg` (обложка на полке Story Vault)
 - ✅ `public/assets/places/octave_hero.jpg` (главный двор собора / меню и разворот Главы I)
 - ✅ `public/assets/places/octave_scriptorium.jpg` (скриптория Нижнего Притвора)
@@ -50,6 +50,13 @@
 - ✅ `public/assets/portraits/octave_naomi.jpg` (Сестра Наоми / «Безголосая»)
 - ✅ `public/assets/portraits/octave_avram.jpg` (Мастер Авраам)
 - ✅ `public/assets/portraits/octave_verona.jpg` (Верона, Община Глухих)
+- ✅ `public/assets/places/octave_judicial_galleries.jpg` (Судные галереи Пятого звона — CF `flux-2-klein-9b`)
+- ✅ `public/assets/places/octave_warm_vault.jpg` (Архив Тёплого Пергамента — CF `flux-2-klein-9b`)
+- ✅ `public/assets/places/octave_echo_passage.jpg` (Слуховой коридор под Палатой — CF `flux-2-klein-9b`)
+- ✅ `public/assets/places/octave_blind_chamber.jpg` (Слепая Палата Херувимов — CF `flux-2-klein-9b`)
+- ✅ `public/assets/places/octave_reverse_memory.jpg` (Обратный ход памяти — CF `flux-2-klein-9b`)
+- ✅ `public/assets/places/octave_bridge_threshold.jpg` (Мостовой порог Шестого звона — CF `flux-2-klein-9b`)
+- ✅ `public/assets/portraits/octave_cherub.jpg` (Слепой Чтец / Херувим Архива — CF `flux-2-klein-9b`)
 
 ---
 

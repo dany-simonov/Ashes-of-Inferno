@@ -333,7 +333,7 @@ export function ReaderView({
                 ))}
               </div>
 
-              {singleContinue && (
+              {singleContinue ? (
                 <button
                   type="button"
                   onMouseEnter={() => audioEngine.playSfx('hover')}
@@ -350,6 +350,22 @@ export function ReaderView({
                   <span>{singleContinue.text}</span>
                   <ArrowRight className="h-4 w-4 text-[#d89054] transition-transform group-hover:translate-x-1" />
                 </button>
+              ) : (
+                <div className="mt-9 flex w-full max-w-[640px] flex-col gap-2.5 text-left">
+                  {scene.choices.map((c) => {
+                    const num = c.lockedReason ? undefined : ++unlockedCounter;
+                    return (
+                      <ChoiceCard
+                        key={c.index}
+                        choice={c}
+                        shortcutNum={num}
+                        glyphs={book.labels.choiceGlyphs}
+                        lockGlyph={lockGlyph}
+                        onSelect={onChoose}
+                      />
+                    );
+                  })}
+                </div>
               )}
             </div>
           )}

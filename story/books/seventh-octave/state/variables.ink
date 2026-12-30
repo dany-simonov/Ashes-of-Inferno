@@ -153,6 +153,30 @@ VAR ch4_resolution = ""
 VAR ch4_tier5_route = ""
 VAR ch4_camp_done = false
 
+// Глава V «Заседание без Свидетелей»
+VAR rep_cherubs = 0
+VAR ch5_hub_count = 0
+VAR ch5_hub_first = ""
+VAR ch5_visited_vault = false
+VAR ch5_visited_witness_hall = false
+VAR ch5_visited_echo_corridor = false
+VAR ch5_visited_gedeon_cell = false
+VAR ch5_reverse_seen = false
+VAR ch5_reverse_memory_choice = ""
+VAR ch5_cherub_heat = ""
+VAR ch5_papers_placed = ""
+VAR ch5_papers_hidden = ""
+VAR ch5_tainted_swap_offered = false
+VAR ch5_tainted_swap_outcome = ""
+VAR ch5_akim_final_stance = ""
+VAR has_cherub_ash_seal = false
+VAR has_original_first_page = false
+VAR has_forged_protocol = false
+VAR has_ezrael_margin_note = false
+VAR ch5_verdict = ""
+VAR ch5_tier6_route = ""
+VAR ch5_camp_done = false
+
 === function clamp_harmony() ===
 { harmony < 0:
     ~ harmony = 0

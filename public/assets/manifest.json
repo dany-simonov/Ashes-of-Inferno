@@ -27,6 +27,12 @@
     "octave_naomi_alcove": "./assets/places/octave_naomi_alcove.jpg",
     "octave_fourth_tower_shaft": "./assets/places/octave_fourth_tower_shaft.jpg",
     "octave_foundry_exit_court": "./assets/places/octave_foundry_exit_court.jpg",
+    "octave_judicial_galleries": "./assets/places/octave_judicial_galleries.jpg",
+    "octave_warm_vault": "./assets/places/octave_warm_vault.jpg",
+    "octave_echo_passage": "./assets/places/octave_echo_passage.jpg",
+    "octave_blind_chamber": "./assets/places/octave_blind_chamber.jpg",
+    "octave_reverse_memory": "./assets/places/octave_reverse_memory.jpg",
+    "octave_bridge_threshold": "./assets/places/octave_bridge_threshold.jpg",
     "menu_hero": "./assets/places/menu_hero.jpg",
     "ruins_mist": "./assets/places/ruins_mist.jpg",
     "tunnel_light": "./assets/places/tunnel_light.jpg",
@@ -246,6 +252,11 @@
       "src": "./assets/portraits/octave_verona.jpg",
       "name": "Верона",
       "role": "Слушательница труб · Община Глухих"
+    },
+    "octave_cherub": {
+      "src": "./assets/portraits/octave_cherub.jpg",
+      "name": "Слепой Чтец (Херувим Архива)",
+      "role": "Высшая Триада · Хранитель тёплого пергамента"
     }
   },
   "music": {
