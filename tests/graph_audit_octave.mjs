@@ -142,6 +142,43 @@ const chapterFiles = [
   'story/books/seventh-octave/chapters/ch06/08_seventh_door_camp.ink',
   'story/books/seventh-octave/chapters/ch06/08b_vigil_and_summary.ink',
   'story/books/seventh-octave/chapters/ch06/08c_vigil_final_names.ink',
+  'story/books/seventh-octave/chapters/ch07/01_upper_choir_entry.ink',
+  'story/books/seventh-octave/chapters/ch07/01b_seraphim_heat_vestibule.ink',
+  'story/books/seventh-octave/chapters/ch07/01c_final_bell_vibration.ink',
+  'story/books/seventh-octave/chapters/ch07/01d_choir_wax_gallery.ink',
+  'story/books/seventh-octave/chapters/ch07/01e_seraphim_ash_ledger.ink',
+  'story/books/seventh-octave/chapters/ch07/01f_upper_choir_clock.ink',
+  'story/books/seventh-octave/chapters/ch07/01g_upper_choir_silent_window.ink',
+  'story/books/seventh-octave/chapters/ch07/02_council_gathering.ink',
+  'story/books/seventh-octave/chapters/ch07/02b_delegation_college.ink',
+  'story/books/seventh-octave/chapters/ch07/02c_delegation_powers.ink',
+  'story/books/seventh-octave/chapters/ch07/02d_delegation_cherub.ink',
+  'story/books/seventh-octave/chapters/ch07/02e_lower_voices_echo.ink',
+  'story/books/seventh-octave/chapters/ch07/02f_del_isaiah_final.ink',
+  'story/books/seventh-octave/chapters/ch07/02g_del_naomi_final.ink',
+  'story/books/seventh-octave/chapters/ch07/02h_del_akim_final.ink',
+  'story/books/seventh-octave/chapters/ch07/02i_del_foma_bell_cord.ink',
+  'story/books/seventh-octave/chapters/ch07/02j_del_gedeon_memory.ink',
+  'story/books/seventh-octave/chapters/ch07/02k_del_agafia_parcel.ink',
+  'story/books/seventh-octave/chapters/ch07/02l_del_verona_tap.ink',
+  'story/books/seventh-octave/chapters/ch07/02m_del_savva_last_bread.ink',
+  'story/books/seventh-octave/chapters/ch07/02n_del_raphael_last_margin.ink',
+  'story/books/seventh-octave/chapters/ch07/03_seraphim_furnace_core.ink',
+  'story/books/seventh-octave/chapters/ch07/03b_seraphim_memory_test.ink',
+  'story/books/seventh-octave/chapters/ch07/03c_final_debts_reckoning.ink',
+  'story/books/seventh-octave/chapters/ch07/03d_seraphim_voices_three.ink',
+  'story/books/seventh-octave/chapters/ch07/03e_seraphim_silence_walk.ink',
+  'story/books/seventh-octave/chapters/ch07/03f_seraphim_old_name.ink',
+  'story/books/seventh-octave/chapters/ch07/04_last_choice.ink',
+  'story/books/seventh-octave/chapters/ch07/04b_last_breath_at_bell.ink',
+  'story/books/seventh-octave/chapters/ch07/05a_ending_measure.ink',
+  'story/books/seventh-octave/chapters/ch07/05b_ending_choir.ink',
+  'story/books/seventh-octave/chapters/ch07/05c_ending_powers.ink',
+  'story/books/seventh-octave/chapters/ch07/05d_ending_college.ink',
+  'story/books/seventh-octave/chapters/ch07/05e_ending_tainted.ink',
+  'story/books/seventh-octave/chapters/ch07/05f_ending_exodus.ink',
+  'story/books/seventh-octave/chapters/ch07/05g_ending_personal.ink',
+  'story/books/seventh-octave/chapters/ch07/06_book_finale_credits.ink',
 ];
 
 const manifest = JSON.parse(
@@ -274,7 +311,7 @@ for (const m of loreSource.matchAll(/varName:\s*'([^']+)'/g)) {
   }
 }
 
-console.log('=== SEVENTH OCTAVE GRAPH AUDIT (CH I–VI) ===');
+console.log('=== SEVENTH OCTAVE GRAPH AUDIT (CH I–VII) ===');
 console.log(`Files scanned: ${chapterFiles.length}`);
 console.log(`Total knots: ${knots.size} (${choiceKnots} with multi-choice, ${totalOptions} total options)`);
 console.log(`Prose volume: ${totalWords} words / ${totalChars} chars`);

@@ -140,7 +140,7 @@ async function run() {
     await page.locator('button', { hasText: 'Настройки' }).click();
     await page.waitForTimeout(250);
     const settingsBody = await page.innerText('body');
-    assert.ok(settingsBody.includes('v2.5.0'), 'Settings must show unified version v2.5.0');
+    assert.ok(settingsBody.includes('v2.6.0'), 'Settings must show unified version v2.6.0');
     assert.ok(settingsBody.includes('Не во гнев сказано'), 'Octave settings sample must render');
     await page.keyboard.press('Escape');
     await page.waitForTimeout(200);
@@ -149,7 +149,7 @@ async function run() {
     await page.locator('button', { hasText: 'Выбор главы' }).click();
     await page.waitForTimeout(250);
     const chModalBody = await page.innerText('body');
-    assert.ok(chModalBody.includes('Прыжок к началу любой главы (I–VI)'), 'Octave ChaptersModal must show (I–VI)');
+    assert.ok(chModalBody.includes('Прыжок к началу любой главы (I–VII)'), 'Octave ChaptersModal must show (I–VII)');
     await page.keyboard.press('Escape');
     await page.waitForTimeout(200);
 

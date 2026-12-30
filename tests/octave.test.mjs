@@ -529,3 +529,46 @@ test('seventh octave: Ch VI jumps cleanly, visits Old Company & Throne anchor, r
   assert.equal(s.variablesState.has_ezrael_black_quill, true);
   assert.equal(s.variablesState.level_num, 7);
 });
+
+test('seventh octave: Ch VII unlocks and completes ALL 7 ENDINGS cleanly via finale replay', () => {
+  const endings = [
+    ['I · «Неровная Мера»', 'harmony_measure'],
+    ['II · «Ровный Строй»', 'choir_silence'],
+    ['III · «Железное Небо»', 'powers_rebuild'],
+    ['IV · «Тайный Пересчёт»', 'college_secret'],
+    ['V · «Пепел Чёрной Соли»', 'tainted_reckoning'],
+    ['VI · «Ветер Снаружи»', 'open_gate_exodus'],
+    ['VII · «Последняя Строка»', 'personal_departure'],
+  ];
+
+  for (const [label, expectedId] of endings) {
+    const s = new Story(compiled);
+    s.variablesState.ch7_memory_kept = 2;
+    s.variablesState.has_ezrael_black_quill = true;
+    s.variablesState.has_dome_blueprint = true;
+    s.variablesState.has_outside_memory_token = true;
+    s.variablesState.ch6_miron_spoke = true;
+    s.variablesState.rank = 3;
+    s.variablesState.taint = 3;
+    s.variablesState.rep_tainted = 4;
+    s.variablesState.debt_arch = 0;
+    s.variablesState.debt_bell = 0;
+    s.variablesState.debt_tainted = 0;
+    s.ChoosePathString('oct_ch07_last_choice');
+
+    let reachedCredits = false;
+    for (let step = 0; step < 20; step++) {
+      const cur = stepStory(s);
+      if (cur.lines.some((l) => l.includes('Вы завершили «Седьмую Октаву»'))) {
+        reachedCredits = true;
+        break;
+      }
+      const pick = cur.choices.find((c) => c.text.includes(label)) || cur.choices[0];
+      assert.ok(pick, `Missing choice for ending ${expectedId}`);
+      s.ChooseChoiceIndex(pick.index);
+    }
+    assert.equal(reachedCredits, true, `Did not reach credits for ${expectedId}`);
+    assert.equal(s.variablesState.ch7_book_complete, true);
+    assert.equal(s.variablesState.ch7_ending, expectedId);
+  }
+});
