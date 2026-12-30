@@ -310,3 +310,66 @@ test('seventh octave: Ch III jumps cleanly, tracks visit order, combos Varnava c
   assert.equal(s.variablesState.ch3_tier4_route, 'tainted_pipe');
   assert.equal(s.variablesState.level_num, 4);
 });
+
+test('seventh octave: Ch IV jumps cleanly, saves Deaf, meets Naomi with tainted ink trade, takes Vow Bite #2, and reaches Ch IV summary', () => {
+  const s = new Story(compiled);
+  s.variablesState.seal_taint_script = 1;
+  s.variablesState.seal_deaf_ear = 1;
+  s.variablesState.has_tainted_cipher_key = true;
+  s.variablesState.has_agafia_parcel = true;
+  s.variablesState.debt_arch = 1;
+  s.variablesState.debt_tainted = 1;
+  s.variablesState.taint = 1;
+  s.variablesState.ch1_agafia_action = 'trusted';
+  s.variablesState.ch3_tier4_route = 'mirrors_mandate';
+  s.ChoosePathString('oct_ch04_opening');
+  const first = stepStory(s);
+  assert.equal(first.tags.chapter, 'Цех Дневного Света');
+
+  let steps = 0;
+  let reachedSummary = false;
+  while (steps < 140) {
+    steps++;
+    const cur = stepStory(s);
+    if (cur.lines.some((l) => l.includes('Глава IV («Цех Дневного Света») пройдена'))) {
+      reachedSummary = true;
+      break;
+    }
+    const find = (sub) => cur.choices.find((c) => c.text.includes(sub));
+    const pick =
+      find('Перевести дыхание') ||
+      find('Дождаться старшего механика') ||
+      find('Перейти сразу к узлу трёх линий') ||
+      find('Спуститься в Свинцовые цистерны') ||
+      find('Поговорить с Вероной') ||
+      find('Пройти к переборке и попытаться спасти') ||
+      find('Налечь на левый маховик') ||
+      find('Войти в зал Водонапорного органа') ||
+      find('Подняться в Шахту Четвёртой зеркальной башни') ||
+      find('Решить, что делать с аварийной трещиной') ||
+      find('Честно переписать замеры прогиба') ||
+      find('Проскользнуть по линии № 4 к слепой камере') ||
+      find('Показать Наоми след Осквернённых') ||
+      find('Капнуть Чёрной примочкой на сгиб схемы') ||
+      find('Отдать запас масла') ||
+      find('Удержать договор с Наоми') ||
+      find('Подняться скрытым «ходом старых свидетелей»') ||
+      find('Подвести итоги Главы IV') ||
+      cur.choices[0];
+    assert.ok(pick, `Dead end in Ch IV at step ${steps}`);
+    s.ChooseChoiceIndex(pick.index);
+  }
+
+  assert.equal(reachedSummary, true);
+  assert.equal(s.variablesState.ch4_hub_first, 'cisterns');
+  assert.equal(s.variablesState.ch4_hub_count, 3);
+  assert.equal(s.variablesState.ch4_deaf_saved, true);
+  assert.equal(s.variablesState.ch4_naomi_met, true);
+  assert.equal(s.variablesState.ch4_naomi_stance, 'tainted_pact');
+  assert.equal(s.variablesState.has_dome_blueprint, true);
+  assert.equal(s.variablesState.ch4_bite_done, true);
+  assert.equal(s.variablesState.ch4_bite_paid, 'oil');
+  assert.equal(s.variablesState.ch4_resolution, 'naomi_pact');
+  assert.equal(s.variablesState.ch4_tier5_route, 'naomi_blueprint_path');
+  assert.equal(s.variablesState.level_num, 5);
+});

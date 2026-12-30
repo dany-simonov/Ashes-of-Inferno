@@ -6,7 +6,7 @@
 
 ---
 
-## Уже сгенерированы и встроены (34 / 34 — 100% Глав I–III + обложка)
+## Уже сгенерированы и встроены (40 / 43 — 100% I–III, 6/6 локаций IV + обложка)
 - ✅ `public/assets/places/cover_octave.jpg` (обложка на полке Story Vault)
 - ✅ `public/assets/places/octave_hero.jpg` (главный двор собора / меню и разворот Главы I)
 - ✅ `public/assets/places/octave_scriptorium.jpg` (скриптория Нижнего Притвора)
@@ -41,6 +41,37 @@
 - ✅ `public/assets/portraits/octave_savva.jpg` (Архиепископ Савва)
 - ✅ `public/assets/portraits/octave_kassiy.jpg` (Архиепископ Кассий)
 - ✅ `public/assets/portraits/octave_raphael.jpg` (Архангел Пера Рафаил)
+- ✅ `public/assets/places/octave_light_foundry.jpg` (Главный зал Цеха Дневного Света)
+- ✅ `public/assets/places/octave_lead_cisterns.jpg` (Свинцовые цистерны под башней)
+- ✅ `public/assets/places/octave_water_organ.jpg` (Водонапорный орган Сил)
+- ✅ `public/assets/places/octave_naomi_alcove.jpg` (Слепой карман линии № 4)
+- ✅ `public/assets/places/octave_fourth_tower_shaft.jpg` (Шахта Четвёртой зеркальной башни)
+- ✅ `public/assets/places/octave_foundry_exit_court.jpg` (Нижние весы и порог Судных Галерей)
+
+---
+
+## Ожидает сброса квоты (3 портрета Главы IV, сброс ~4ч36м → около 17:01 МСК 30.12.2026)
+
+### 30. `public/assets/portraits/octave_naomi.jpg` (3:4 — Сестра Наоми / «Безголосая»)
+```
+Generate a single 3:4 matte analog editorial portrait photograph for the dark sacred literary book "Седьмая Октава".
+Style: 35mm film portrait, dim cold diffused side light inside a narrow hidden limestone chamber, desaturated slate-grey, pale ash, weathered leather, and dull oil-stain tones, subtle film grain. NO horns, NO red skin, NO glowing halos, NO shiny golden armor, NO bright CGI white wings, NO text, NO letters, NO numbers, NO watermarks, NO borders, NO frames.
+Subject: Head-and-shoulders to mid-torso portrait of Sister Naomi ("The Voiceless"), a rare fallen engineer from the Powers around age forty-five. Gaunt determined weathered face, calm exhausted pale-grey eyes, short dark hair with a single silver streak. Worn plain dark brown-grey leather work vest over an undyed coarse ash-grey wool robe with zero insignia. Faint old dark linseed-oil stain near her collarbone; one weathered hand slightly near chest height showing pale chalky healed burn crusts on her fingertips. Barely hinted behind her shoulders are two stern flat ash-dusted remnants of severed wing-service — sober, heavy, understated, zero glow.
+```
+
+### 31. `public/assets/portraits/octave_avram.jpg` (3:4 — Мастер Авраам, Цех Сил)
+```
+Generate a single 3:4 matte analog editorial portrait photograph for the dark sacred literary book "Седьмая Октава".
+Style: 35mm film portrait, dim overcast foundry skylight mixed with faint warm oil haze, desaturated slate-grey, aged iron, and dark leather tones, subtle film grain. NO CGI gloss, NO text, NO letters, NO numbers, NO watermarks, NO borders, NO frames.
+Subject: Head-and-shoulders portrait of a stocky weathered master mechanic in his early sixties wearing a stiff oil-stained leather work apron over a plain dark grey wool cassock with zero ornament. Thin tarnished tin monocle-loupe band pushed up on his brow, short grizzled stubble, tired pragmatic eyes, faint lead dust across his knuckles and jaw.
+```
+
+### 32. `public/assets/portraits/octave_verona.jpg` (3:4 — Верона, Община Глухих)
+```
+Generate a single 3:4 matte analog editorial portrait photograph for the dark sacred literary book "Седьмая Октава".
+Style: 35mm film portrait, cold damp underground cistern light against chalky limestone stone, muted slate, pale wool, and dull copper tones, subtle film grain. NO CGI gloss, NO text, NO letters, NO numbers, NO watermarks, NO borders, NO frames.
+Subject: Head-and-shoulders portrait of a lean, focused young woman in her early thirties from the Deaf community. Dark hair tied back tightly with a rough grey cloth scarf, faint fading bruise along her cheekbone, calm attentive dark eyes reading lips. Tucked discreetly in her right ear is a small dark felt-and-wax plug; a dull thin copper vibration plate hangs from her dark work belt.
+```
 
 ---
 

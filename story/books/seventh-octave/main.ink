@@ -46,5 +46,26 @@ INCLUDE chapters/ch03/05b_tainted_parable.ink
 INCLUDE chapters/ch03/06_raphael_session.ink
 INCLUDE chapters/ch03/06c_vow_echoes_and_akim.ink
 INCLUDE chapters/ch03/06b_gallery_camp_and_exit.ink
+INCLUDE chapters/ch04/01_foundry_arrival.ink
+INCLUDE chapters/ch04/01b_shift_canteen.ink
+INCLUDE chapters/ch04/01c_valve_gallery.ink
+INCLUDE chapters/ch04/01d_oil_scale_court.ink
+INCLUDE chapters/ch04/02_hub_three_lines.ink
+INCLUDE chapters/ch04/02b_lead_cisterns.ink
+INCLUDE chapters/ch04/02c_deaf_valve_choice.ink
+INCLUDE chapters/ch04/02d_cistern_widows.ink
+INCLUDE chapters/ch04/03_water_organ.ink
+INCLUDE chapters/ch04/03b_organ_memory_pipe.ink
+INCLUDE chapters/ch04/03c_organ_maintenance.ink
+INCLUDE chapters/ch04/04_tower_shaft.ink
+INCLUDE chapters/ch04/04b_coverup_or_alarm.ink
+INCLUDE chapters/ch04/04c_tower_catwalk_memory.ink
+INCLUDE chapters/ch04/05_naomi_alcove.ink
+INCLUDE chapters/ch04/05b_naomi_dome_truth.ink
+INCLUDE chapters/ch04/05c_naomi_taint_trade.ink
+INCLUDE chapters/ch04/05d_naomi_past.ink
+INCLUDE chapters/ch04/06_vow_bite_two.ink
+INCLUDE chapters/ch04/06c_fourth_bell_aftermath.ink
+INCLUDE chapters/ch04/06b_fourth_bell_and_exit.ink
 
 -> oct_ch01_opening

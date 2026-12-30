@@ -50,6 +50,27 @@ const chapterFiles = [
   'story/books/seventh-octave/chapters/ch03/06_raphael_session.ink',
   'story/books/seventh-octave/chapters/ch03/06c_vow_echoes_and_akim.ink',
   'story/books/seventh-octave/chapters/ch03/06b_gallery_camp_and_exit.ink',
+  'story/books/seventh-octave/chapters/ch04/01_foundry_arrival.ink',
+  'story/books/seventh-octave/chapters/ch04/01b_shift_canteen.ink',
+  'story/books/seventh-octave/chapters/ch04/01c_valve_gallery.ink',
+  'story/books/seventh-octave/chapters/ch04/01d_oil_scale_court.ink',
+  'story/books/seventh-octave/chapters/ch04/02_hub_three_lines.ink',
+  'story/books/seventh-octave/chapters/ch04/02b_lead_cisterns.ink',
+  'story/books/seventh-octave/chapters/ch04/02c_deaf_valve_choice.ink',
+  'story/books/seventh-octave/chapters/ch04/02d_cistern_widows.ink',
+  'story/books/seventh-octave/chapters/ch04/03_water_organ.ink',
+  'story/books/seventh-octave/chapters/ch04/03b_organ_memory_pipe.ink',
+  'story/books/seventh-octave/chapters/ch04/03c_organ_maintenance.ink',
+  'story/books/seventh-octave/chapters/ch04/04_tower_shaft.ink',
+  'story/books/seventh-octave/chapters/ch04/04b_coverup_or_alarm.ink',
+  'story/books/seventh-octave/chapters/ch04/04c_tower_catwalk_memory.ink',
+  'story/books/seventh-octave/chapters/ch04/05_naomi_alcove.ink',
+  'story/books/seventh-octave/chapters/ch04/05b_naomi_dome_truth.ink',
+  'story/books/seventh-octave/chapters/ch04/05c_naomi_taint_trade.ink',
+  'story/books/seventh-octave/chapters/ch04/05d_naomi_past.ink',
+  'story/books/seventh-octave/chapters/ch04/06_vow_bite_two.ink',
+  'story/books/seventh-octave/chapters/ch04/06c_fourth_bell_aftermath.ink',
+  'story/books/seventh-octave/chapters/ch04/06b_fourth_bell_and_exit.ink',
 ];
 
 const manifest = JSON.parse(
@@ -60,6 +81,8 @@ const loreSource = fs.readFileSync(
   'utf8'
 );
 const codexIds = new Set([...loreSource.matchAll(/id:\s*'(oct_[^']+)'/g)].map((m) => m[1]));
+
+const PENDING_PORTRAITS = new Set(['octave_naomi', 'octave_avram', 'octave_verona']);
 
 const knots = new Map();
 const refs = new Set(['oct_ch01_opening']);
@@ -102,8 +125,10 @@ for (const rel of chapterFiles) {
       }
     }
     for (const m of body.matchAll(/#\s*portrait:\s*([a-zA-Z0-9_]+)/g)) {
-      if (!manifest.portraits[m[1]]) {
+      if (!manifest.portraits[m[1]] && !PENDING_PORTRAITS.has(m[1])) {
         errors.push(`Unknown portrait "${m[1]}" in knot "${name}" (${rel})`);
+      } else if (!manifest.portraits[m[1]] && PENDING_PORTRAITS.has(m[1])) {
+        warnings.push(`Pending portrait (awaiting quota): "${m[1]}" in "${name}" (${rel})`);
       }
     }
     for (const m of body.matchAll(/#\s*music:\s*([a-zA-Z0-9_]+)/g)) {
@@ -182,7 +207,7 @@ for (const m of loreSource.matchAll(/varName:\s*'([^']+)'/g)) {
   }
 }
 
-console.log('=== SEVENTH OCTAVE GRAPH AUDIT (CH I–III) ===');
+console.log('=== SEVENTH OCTAVE GRAPH AUDIT (CH I–IV) ===');
 console.log(`Files scanned: ${chapterFiles.length}`);
 console.log(`Total knots: ${knots.size} (${choiceKnots} with multi-choice, ${totalOptions} total options)`);
 console.log(`Prose volume: ${totalWords} words / ${totalChars} chars`);

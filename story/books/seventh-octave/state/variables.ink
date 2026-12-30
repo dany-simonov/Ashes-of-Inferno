@@ -127,6 +127,32 @@ VAR ch3_tier4_route = ""
 VAR ch3_camp_done = false
 VAR ch3_gedeon_fate = ""
 
+// Глава IV «Цех Дневного Света»
+VAR rep_powers = 0
+VAR rep_naomi = 0
+VAR ch4_hub_count = 0
+VAR ch4_hub_first = ""
+VAR ch4_visited_cisterns = false
+VAR ch4_visited_organ = false
+VAR ch4_visited_shaft = false
+VAR ch4_visited_canteen = false
+VAR ch4_visited_valve = false
+VAR ch4_deaf_saved = false
+VAR ch4_powers_covered = false
+VAR ch4_reported_powers = false
+VAR ch4_naomi_met = false
+VAR ch4_naomi_stance = ""
+VAR ch4_bite_done = false
+VAR ch4_bite_paid = ""
+VAR has_dome_blueprint = false
+VAR has_lead_valve_key = false
+VAR has_oil_sample = false
+VAR has_naomi_note = false
+VAR has_tower_fracture_log = false
+VAR ch4_resolution = ""
+VAR ch4_tier5_route = ""
+VAR ch4_camp_done = false
+
 === function clamp_harmony() ===
 { harmony < 0:
     ~ harmony = 0
