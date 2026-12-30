@@ -63,7 +63,7 @@ export function ChaptersModal({
           </button>
         </div>
 
-        <div className="custom-scroll grid flex-1 grid-cols-1 gap-3.5 overflow-y-auto px-7 py-6 sm:grid-cols-2">
+        <div className="custom-scroll grid flex-1 auto-rows-max grid-cols-1 gap-3.5 overflow-y-auto px-7 py-6 sm:grid-cols-2">
           {book.chapters.map((ch) => {
             const thumb =
               manifest?.places[ch.bgKey] ??
@@ -79,11 +79,11 @@ export function ChaptersModal({
                   audioEngine.playSfx('turn');
                   onSelectChapter(ch);
                 }}
-                className="group stone-inset relative flex flex-col overflow-hidden text-left transition duration-300 hover:border-[#c47a44]/55"
+                className="group stone-inset relative flex shrink-0 flex-col overflow-hidden text-left transition duration-300 hover:border-[#c47a44]/55"
               >
                 <StoneButtonCorners />
 
-                <div className="relative h-28 w-full overflow-hidden border-b border-white/10 bg-[#07080a]">
+                <div className="relative h-28 w-full shrink-0 overflow-hidden border-b border-white/10 bg-[#07080a]">
                   <img
                     src={thumb}
                     alt=""
