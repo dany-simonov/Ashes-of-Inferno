@@ -1,0 +1,48 @@
+# Очередь генерации свежей 35мм-графики — «Первый спуск» (27 ассетов)
+
+> **Статус API на момент сборки (`2026-12-31 15:46 МСК`):** Cloudflare Workers AI вернул `HTTP 429` (`code: 4006` — суточные `10 000 Neurons` исчерпаны, сброс в `00:00 UTC` / `03:00 МСК`).
+> Сейчас все **27** ключей `descent_*` зарегистрированы в `public/assets/manifest.json` с временными ссылками на существующие файлы, чтобы книга полностью работала и проходила все E2E-тесты без битых картинок. После сброса квоты запусти генерацию через:
+> `node scripts/generate-art.mjs --model flux-2-klein-9b --steps 4 --optimize place|portrait --out ... --prompt "..."`
+> *(Локации: `--width 1280 --height 720`, портреты: `--width 768 --height 1024`. Затем прописать новые пути `./assets/places/descent_*.jpg` и `./assets/portraits/descent_*.jpg` в `manifest.json`.)*
+
+---
+
+## Глава I — «Первый фонарь: Устье» (8 шт.)
+
+1. **`descent_gate_surface.jpg` (16:9)** — `35mm matte analog expedition photograph, crisp overcast autumn morning BEFORE the ash, dry dark grass and cold stone ravine, heavy timber hoist over an iron-framed shaft entrance, brass lantern hanging on a post, subtle film grain, NO ash, NO fire, NO text, NO CGI gloss, calm darker lower third.`
+2. **`descent_aqueduct_clean.jpg` (16:9)** — `35mm matte analog photograph, massive mossy limestone aqueduct carrying clear cold flowing river water, autumn mist over hills, zero soot, zero corpses, moody dark overcast sky, natural film grain, NO text, NO CGI gloss.`
+3. **`descent_first_well.jpg` (16:9)** — `35mm matte analog interior photograph, deep vertical stone mine shaft with heavy oak cage suspended on thick iron chains, warm amber kerosene lantern hanging off the timber brace, damp slate walls, copper signal wires disappearing downward, film grain, NO text, NO magic glow.`
+4. **`descent_camp_cleft.jpg` (16:9)** — `35mm matte analog photograph, sheltered dry stone ledge beside a ravine, small tin brazier, coiled climbing ropes, three glowing brass oil lanterns lined up on a flat boulder, wool bedrolls, warm amber light vs cold blue dusk, film grain, NO text.`
+5. **`descent_seal_arch.jpg` (16:9)** — `35mm matte analog photograph, narrow iron-riveted boundary archway deep inside a mine tunnel with an angular forged iron bracing mark (proto-rune), faint cold gray mist seeping across wet flagstones beyond, warm lantern pool in foreground, film grain, NO text, NO glowing magic.`
+6. **`descent_korvus_young.jpg` (3:4)** — `35mm matte analog portrait, young Korvus in his early thirties before the ash, short dark hair, light stubble, zero scars, zero gray beard, stubborn responsible dark eyes, heavy damp dark brown-grey wool coat, leather strap across chest holding a brass oil lantern, warm lantern side light on wet slate wall, film grain, NO text, NO CGI gloss.`
+7. **`descent_eva.jpg` (3:4)** — `35mm matte analog portrait, young woman cartographer in her mid-twenties, braided dark hair tucked under wool collar, sharp curious watchful eyes, leather map satchel strap, small worn copper medallion on cord, soft warm lantern light against cool damp limestone, film grain, NO text, NO CGI gloss.`
+8. **`descent_oswin.jpg` (3:4)** — `35mm matte analog portrait, broad-shouldered master blacksmith in his late forties, thick scorched leather apron, warm tired weathered eyes, soot smudges on forearms, short iron-grey beard, amber forge glow from below, film grain, NO text, NO CGI gloss.`
+
+---
+
+## Глава II — «Второй фонарь: Город под небом» (9 шт.)
+
+9. **`descent_city_living.jpg` (16:9)** — `35mm matte analog photograph, massive underground stone cavern town BEFORE fire and ash, warm yellow bakery & workshop windows, timber balconies, drying linen ropes, clean stone pavement, tall vertical daylight shafts pouring pale daylight from above, lived-in human warmth, film grain, NO horror, NO text.`
+10. **`descent_coal_foundry.jpg` (16:9)** — `35mm matte analog photograph, active underground blacksmith yard, two tall stone brick forges glowing dull warm orange-amber, stacks of iron braces and anchor chains, heavy wooden workbench with hammers and tongs, warm smoky air, film grain, NO text, NO fantasy lava.`
+11. **`descent_census_hall.jpg` (16:9)** — `35mm matte analog photograph, orderly vaulted limestone record hall, long dark wood shelves filled with tied linen ledger bundles and copper shift tags, brass weighing scale and clean oil lamp on oak desk, cool slate shadows, film grain, NO text.`
+12. **`descent_tavern_frame.jpg` (16:9)** — `35mm matte analog photograph, half-built stone tavern walls rising above an iron-grated ventilation shaft in a cavern town, fresh pale spruce scaffolding, sawdust on flagstones, carpenter mallet and lantern resting on stone sill, film grain, NO text.`
+13. **`descent_crack_gallery.jpg` (16:9)** — `35mm matte analog photograph, narrow cracked drainage stone tunnel, dry gray ash drifting gently upward from a dark floor fissure for the first time, bent brass pressure pipe, single trembling warm oil lantern pool, tense claustrophobic stillness, film grain, NO text, NO monsters.`
+14. **`descent_hekata_young.jpg` (3:4)** — `35mm matte analog portrait, stern composed engineer-woman in her late thirties — young Hekata as human Keeper of Mirror Fire — iron-grey wool cloak, dark hair pulled back tightly, calm unyielding pale eyes, holding a cool glass oil lamp, zero cult hood, zero magic glow, film grain, NO text.`
+15. **`descent_darren_young.jpg` (3:4)** — `35mm matte analog portrait, lean young blacksmith apprentice around nineteen years old, soot smudges across cheek and brow, singed coarse linen sleeve, nervous determined eyes, dull orange forge side light, film grain, NO text.`
+16. **`descent_counter_sighted.jpg` (3:4)** — `35mm matte analog portrait, alert young record clerk in his late twenties — future Blind Chronicler STILL SIGHTED — thin tarnished brass spectacles, clear sharp tired eyes, dark wool vest, small bundle of copper worker tags hanging from collar button, dim warm desk lamp, film grain, NO text.`
+17. **`descent_zakariya_young.jpg` (3:4)** — `35mm matte analog portrait, neat quiet middle-aged census & infirmary keeper in plain dark wool robe, zero hood, zero cult symbols, carefully trimmed beard, anxious controlled eyes clutching a folded linen bandage roll, cold window slit light, film grain, NO text.`
+
+---
+
+## Глава III — «Третий фонарь: Цена ключа» (10 шт.)
+
+18. **`descent_mirror_water.jpg` (16:9)** — `35mm matte analog photograph, vast dark subterranean lake of still black mirror water, massive rough stone pillars disappearing into darkness above, single worn wooden rowboat with zero oars resting by damp steps, reflection of one pale cool glass lantern, absolute silence, film grain, NO text.`
+19. **`descent_names_hall_first.jpg` (16:9)** — `35mm matte analog photograph, immense damp cavern vault over black water, first dozen thin copper wires stretched between stone columns holding freshly hung plain hammered copper name plates, warm work lantern on a crate below, quiet solemn craft, film grain, NO text.`
+20. **`descent_third_door_unsealed.jpg` (16:9)** — `35mm matte analog photograph, monumental blank black basalt monolith slab carved deep into raw rock with three fresh empty recessed sockets (triangle, diamond, crossed circle), heavy iron scaffolding chains still attached, trembling amber light vs cold gray mist leaking from bottom seam, film grain, NO text, NO neon glow.`
+21. **`descent_ash_fall.jpg` (16:9)** — `35mm matte analog photograph, first heavy gray ash falling across timber rooftops and shuttered windows of the underground town, faint amber lanterns struggling in dense smoke-ash air, abandoned handcart in street, solemn end of an era, film grain, NO text.`
+22. **`descent_helda_young.jpg` (3:4)** — `35mm matte analog portrait, sturdy practical young woman around twenty-two with braided reddish hair, faint limestone dust on cheek, thick canvas builder apron, resting hand on wooden mallet handle, steady warm determined eyes, dim evening lantern light, film grain, NO text.`
+23. **`descent_end_sold_keys.jpg` (16:9)** — `35mm matte analog photograph, lonely damp ash-covered ravine at cold gray dawn, cracked iron arch behind, three freshly extinguished blackened glass lanterns lying on a wet basalt boulder beside an open torn leather notebook, sparse pale ash drifting, somber canon finale, film grain, NO text.`
+24. **`descent_end_buried_eva.jpg` (16:9)** — `35mm matte analog photograph, fresh dark basalt sealed slab dusted with quiet cold frost, single tiny copper medallion resting peacefully on the stone step beside a folded wool scarf, faint steady pale blue reflection, solemn dignity, film grain, NO text.`
+25. **`descent_end_mirror_pact.jpg` (16:9)** — `35mm matte analog photograph, solitary hooded iron-grey silhouette standing knee-deep near still black mirror water holding one cool pale glass lantern guarding a stone doorway, distant cold mist, silent endless vigil, film grain, NO text.`
+26. **`descent_end_coal_wall.jpg` (16:9)** — `35mm matte analog photograph, massive newly bricked iron-and-slag barricade glowing faintly dull ember-red at the floor seams sealing a cavern street, tired darkened houses behind, soot rising slowly under vaulted ceiling, grim survival, film grain, NO text.`
+27. **`descent_end_quiet_watch.jpg` (16:9)** — `35mm matte analog photograph, three warm brass oil lanterns burning low on a scarred wooden table overlooking a dark ravine through a barred iron window, first thin thread of pale gray ash creeping along the window sill, quiet fragile pause, film grain, NO text.`
