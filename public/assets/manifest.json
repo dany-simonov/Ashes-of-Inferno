@@ -1,367 +1,367 @@
 {
   "places": {
-    "library_hero": "./assets/places/library_hero.jpg",
-    "cover_ashes": "./assets/places/cover_ashes.jpg",
-    "cover_first_descent": "./assets/places/cover_first_descent.jpg",
-    "cover_octave": "./assets/places/cover_octave.jpg",
-    "octave_hero": "./assets/places/octave_hero.jpg",
-    "octave_scriptorium": "./assets/places/octave_scriptorium.jpg",
-    "octave_wax_yard": "./assets/places/octave_wax_yard.jpg",
-    "octave_bell_tower": "./assets/places/octave_bell_tower.jpg",
-    "octave_tainted_crypt": "./assets/places/octave_tainted_crypt.jpg",
-    "octave_gate_stair": "./assets/places/octave_gate_stair.jpg",
-    "octave_ward_gate": "./assets/places/octave_ward_gate.jpg",
-    "octave_deaf_undercroft": "./assets/places/octave_deaf_undercroft.jpg",
-    "octave_forgers_loft": "./assets/places/octave_forgers_loft.jpg",
-    "octave_longin_hall": "./assets/places/octave_longin_hall.jpg",
-    "octave_tier2_arch": "./assets/places/octave_tier2_arch.jpg",
-    "octave_college_gallery": "./assets/places/octave_college_gallery.jpg",
-    "octave_scribe_refectory": "./assets/places/octave_scribe_refectory.jpg",
-    "octave_nikodim_hall": "./assets/places/octave_nikodim_hall.jpg",
-    "octave_savva_hall": "./assets/places/octave_savva_hall.jpg",
-    "octave_kassiy_hall": "./assets/places/octave_kassiy_hall.jpg",
-    "octave_raphael_hall": "./assets/places/octave_raphael_hall.jpg",
-    "octave_light_foundry": "./assets/places/octave_light_foundry.jpg",
-    "octave_lead_cisterns": "./assets/places/octave_lead_cisterns.jpg",
-    "octave_water_organ": "./assets/places/octave_water_organ.jpg",
-    "octave_naomi_alcove": "./assets/places/octave_naomi_alcove.jpg",
-    "octave_fourth_tower_shaft": "./assets/places/octave_fourth_tower_shaft.jpg",
-    "octave_foundry_exit_court": "./assets/places/octave_foundry_exit_court.jpg",
-    "octave_judicial_galleries": "./assets/places/octave_judicial_galleries.jpg",
-    "octave_warm_vault": "./assets/places/octave_warm_vault.jpg",
-    "octave_echo_passage": "./assets/places/octave_echo_passage.jpg",
-    "octave_blind_chamber": "./assets/places/octave_blind_chamber.jpg",
-    "octave_reverse_memory": "./assets/places/octave_reverse_memory.jpg",
-    "octave_bridge_threshold": "./assets/places/octave_bridge_threshold.jpg",
-    "octave_thrones_bridge": "./assets/places/octave_thrones_bridge.jpg",
-    "octave_old_company_post": "./assets/places/octave_old_company_post.jpg",
-    "octave_throne_anchor": "./assets/places/octave_throne_anchor.jpg",
-    "octave_stone_choir": "./assets/places/octave_stone_choir.jpg",
-    "octave_ezrael_study": "./assets/places/octave_ezrael_study.jpg",
-    "octave_seventh_door": "./assets/places/octave_seventh_door.jpg",
-    "octave_upper_choir": "./assets/places/octave_upper_choir.jpg",
-    "octave_seraphim_furnace": "./assets/places/octave_seraphim_furnace.jpg",
-    "octave_choir_clock": "./assets/places/octave_choir_clock.jpg",
-    "octave_wax_gallery": "./assets/places/octave_wax_gallery.jpg",
-    "octave_council_gallery": "./assets/places/octave_council_gallery.jpg",
-    "octave_ending_measure": "./assets/places/octave_ending_measure.jpg",
-    "octave_ending_choir": "./assets/places/octave_ending_choir.jpg",
-    "octave_ending_powers": "./assets/places/octave_ending_powers.jpg",
-    "octave_ending_college": "./assets/places/octave_ending_college.jpg",
-    "octave_ending_tainted": "./assets/places/octave_ending_tainted.jpg",
-    "octave_ending_exodus": "./assets/places/octave_ending_exodus.jpg",
-    "octave_ending_personal": "./assets/places/octave_ending_personal.jpg",
-    "menu_hero": "./assets/places/menu_hero.jpg",
-    "ruins_mist": "./assets/places/ruins_mist.jpg",
-    "tunnel_light": "./assets/places/tunnel_light.jpg",
-    "kriptos_city": "./assets/places/kriptos_city.webp",
-    "tavern_ext": "./assets/places/tavern_ext.jpg",
-    "tavern_int": "./assets/places/tavern_int.jpg",
-    "campfire_rest": "./assets/places/campfire_rest.jpg",
-    "rain_quarter": "./assets/places/rain_quarter.jpg",
-    "ash_cemetery": "./assets/places/ash_cemetery.jpg",
-    "lower_crossing": "./assets/places/lower_crossing.jpg",
-    "ash_horizon": "./assets/places/ash_horizon.jpg",
-    "cave_gate": "./assets/places/cave_gate.png",
-    "flash_memory": "./assets/places/flash_memory.jpg",
-    "wastes_road": "./assets/places/wastes_road.jpg",
-    "wastes_citadel": "./assets/places/wastes_citadel.jpg",
-    "truce_table": "./assets/places/truce_table.jpg",
-    "river_crossing": "./assets/places/river_crossing.jpg",
-    "hall_of_names": "./assets/places/hall_of_names.jpg",
-    "third_door": "./assets/places/third_door.jpg",
-    "ending_ash_seal": "./assets/places/ending_ash_seal.jpg",
-    "ending_throne": "./assets/places/ending_throne.jpg",
-    "ending_ember": "./assets/places/ending_ember.jpg",
-    "ending_vulture": "./assets/places/ending_vulture.jpg",
-    "ending_true_name": "./assets/places/ending_true_name.jpg",
-    "helda_kitchen": "./assets/places/helda_kitchen.jpg",
-    "burning_shrine": "./assets/places/burning_shrine.jpg",
-    "chimney_shaft": "./assets/places/chimney_shaft.jpg",
-    "submerged_bell": "./assets/places/submerged_bell.jpg",
-    "nav_roots_bank": "./assets/places/nav_roots_bank.jpg",
-    "dead_lantern_pier": "./assets/places/dead_lantern_pier.jpg",
-    "coal_yard": "./assets/places/coal_yard.jpg",
-    "famir_vault": "./assets/places/famir_vault.jpg",
-    "bone_bridge": "./assets/places/bone_bridge.jpg",
-    "descent_gate_surface": "./assets/places/cave_gate.png",
-    "descent_aqueduct_clean": "./assets/places/rain_quarter.jpg",
-    "descent_first_well": "./assets/places/chimney_shaft.jpg",
-    "descent_camp_cleft": "./assets/places/campfire_rest.jpg",
-    "descent_seal_arch": "./assets/places/tunnel_light.jpg",
-    "descent_city_living": "./assets/places/kriptos_city.webp",
-    "descent_coal_foundry": "./assets/places/coal_yard.jpg",
-    "descent_census_hall": "./assets/places/helda_kitchen.jpg",
-    "descent_tavern_frame": "./assets/places/tavern_ext.jpg",
-    "descent_crack_gallery": "./assets/places/lower_crossing.jpg",
-    "descent_mirror_water": "./assets/places/river_crossing.jpg",
-    "descent_names_hall_first": "./assets/places/hall_of_names.jpg",
-    "descent_third_door_unsealed": "./assets/places/third_door.jpg",
-    "descent_ash_fall": "./assets/places/burning_shrine.jpg",
-    "descent_end_sold_keys": "./assets/places/ending_vulture.jpg",
-    "descent_end_buried_eva": "./assets/places/ending_ash_seal.jpg",
-    "descent_end_mirror_pact": "./assets/places/submerged_bell.jpg",
-    "descent_end_coal_wall": "./assets/places/ending_ember.jpg",
-    "descent_end_quiet_watch": "./assets/places/dead_lantern_pier.jpg"
+    "library_hero": "./assets/shared/library_hero.jpg",
+    "cover_ashes": "./assets/shared/cover_ashes.jpg",
+    "cover_first_descent": "./assets/shared/cover_first_descent.jpg",
+    "cover_octave": "./assets/shared/cover_octave.jpg",
+    "octave_hero": "./assets/books/seventh-octave/places/octave_hero.jpg",
+    "octave_scriptorium": "./assets/books/seventh-octave/places/octave_scriptorium.jpg",
+    "octave_wax_yard": "./assets/books/seventh-octave/places/octave_wax_yard.jpg",
+    "octave_bell_tower": "./assets/books/seventh-octave/places/octave_bell_tower.jpg",
+    "octave_tainted_crypt": "./assets/books/seventh-octave/places/octave_tainted_crypt.jpg",
+    "octave_gate_stair": "./assets/books/seventh-octave/places/octave_gate_stair.jpg",
+    "octave_ward_gate": "./assets/books/seventh-octave/places/octave_ward_gate.jpg",
+    "octave_deaf_undercroft": "./assets/books/seventh-octave/places/octave_deaf_undercroft.jpg",
+    "octave_forgers_loft": "./assets/books/seventh-octave/places/octave_forgers_loft.jpg",
+    "octave_longin_hall": "./assets/books/seventh-octave/places/octave_longin_hall.jpg",
+    "octave_tier2_arch": "./assets/books/seventh-octave/places/octave_tier2_arch.jpg",
+    "octave_college_gallery": "./assets/books/seventh-octave/places/octave_college_gallery.jpg",
+    "octave_scribe_refectory": "./assets/books/seventh-octave/places/octave_scribe_refectory.jpg",
+    "octave_nikodim_hall": "./assets/books/seventh-octave/places/octave_nikodim_hall.jpg",
+    "octave_savva_hall": "./assets/books/seventh-octave/places/octave_savva_hall.jpg",
+    "octave_kassiy_hall": "./assets/books/seventh-octave/places/octave_kassiy_hall.jpg",
+    "octave_raphael_hall": "./assets/books/seventh-octave/places/octave_raphael_hall.jpg",
+    "octave_light_foundry": "./assets/books/seventh-octave/places/octave_light_foundry.jpg",
+    "octave_lead_cisterns": "./assets/books/seventh-octave/places/octave_lead_cisterns.jpg",
+    "octave_water_organ": "./assets/books/seventh-octave/places/octave_water_organ.jpg",
+    "octave_naomi_alcove": "./assets/books/seventh-octave/places/octave_naomi_alcove.jpg",
+    "octave_fourth_tower_shaft": "./assets/books/seventh-octave/places/octave_fourth_tower_shaft.jpg",
+    "octave_foundry_exit_court": "./assets/books/seventh-octave/places/octave_foundry_exit_court.jpg",
+    "octave_judicial_galleries": "./assets/books/seventh-octave/places/octave_judicial_galleries.jpg",
+    "octave_warm_vault": "./assets/books/seventh-octave/places/octave_warm_vault.jpg",
+    "octave_echo_passage": "./assets/books/seventh-octave/places/octave_echo_passage.jpg",
+    "octave_blind_chamber": "./assets/books/seventh-octave/places/octave_blind_chamber.jpg",
+    "octave_reverse_memory": "./assets/books/seventh-octave/places/octave_reverse_memory.jpg",
+    "octave_bridge_threshold": "./assets/books/seventh-octave/places/octave_bridge_threshold.jpg",
+    "octave_thrones_bridge": "./assets/books/seventh-octave/places/octave_thrones_bridge.jpg",
+    "octave_old_company_post": "./assets/books/seventh-octave/places/octave_old_company_post.jpg",
+    "octave_throne_anchor": "./assets/books/seventh-octave/places/octave_throne_anchor.jpg",
+    "octave_stone_choir": "./assets/books/seventh-octave/places/octave_stone_choir.jpg",
+    "octave_ezrael_study": "./assets/books/seventh-octave/places/octave_ezrael_study.jpg",
+    "octave_seventh_door": "./assets/books/seventh-octave/places/octave_seventh_door.jpg",
+    "octave_upper_choir": "./assets/books/seventh-octave/places/octave_upper_choir.jpg",
+    "octave_seraphim_furnace": "./assets/books/seventh-octave/places/octave_seraphim_furnace.jpg",
+    "octave_choir_clock": "./assets/books/seventh-octave/places/octave_choir_clock.jpg",
+    "octave_wax_gallery": "./assets/books/seventh-octave/places/octave_wax_gallery.jpg",
+    "octave_council_gallery": "./assets/books/seventh-octave/places/octave_council_gallery.jpg",
+    "octave_ending_measure": "./assets/books/seventh-octave/places/octave_ending_measure.jpg",
+    "octave_ending_choir": "./assets/books/seventh-octave/places/octave_ending_choir.jpg",
+    "octave_ending_powers": "./assets/books/seventh-octave/places/octave_ending_powers.jpg",
+    "octave_ending_college": "./assets/books/seventh-octave/places/octave_ending_college.jpg",
+    "octave_ending_tainted": "./assets/books/seventh-octave/places/octave_ending_tainted.jpg",
+    "octave_ending_exodus": "./assets/books/seventh-octave/places/octave_ending_exodus.jpg",
+    "octave_ending_personal": "./assets/books/seventh-octave/places/octave_ending_personal.jpg",
+    "menu_hero": "./assets/books/ashes-of-inferno/places/menu_hero.jpg",
+    "ruins_mist": "./assets/books/ashes-of-inferno/places/ruins_mist.jpg",
+    "tunnel_light": "./assets/books/ashes-of-inferno/places/tunnel_light.jpg",
+    "kriptos_city": "./assets/books/ashes-of-inferno/places/kriptos_city.webp",
+    "tavern_ext": "./assets/books/ashes-of-inferno/places/tavern_ext.jpg",
+    "tavern_int": "./assets/books/ashes-of-inferno/places/tavern_int.jpg",
+    "campfire_rest": "./assets/books/ashes-of-inferno/places/campfire_rest.jpg",
+    "rain_quarter": "./assets/books/ashes-of-inferno/places/rain_quarter.jpg",
+    "ash_cemetery": "./assets/books/ashes-of-inferno/places/ash_cemetery.jpg",
+    "lower_crossing": "./assets/books/ashes-of-inferno/places/lower_crossing.jpg",
+    "ash_horizon": "./assets/books/ashes-of-inferno/places/ash_horizon.jpg",
+    "cave_gate": "./assets/books/ashes-of-inferno/places/cave_gate.png",
+    "flash_memory": "./assets/books/ashes-of-inferno/places/flash_memory.jpg",
+    "wastes_road": "./assets/books/ashes-of-inferno/places/wastes_road.jpg",
+    "wastes_citadel": "./assets/books/ashes-of-inferno/places/wastes_citadel.jpg",
+    "truce_table": "./assets/books/ashes-of-inferno/places/truce_table.jpg",
+    "river_crossing": "./assets/books/ashes-of-inferno/places/river_crossing.jpg",
+    "hall_of_names": "./assets/books/ashes-of-inferno/places/hall_of_names.jpg",
+    "third_door": "./assets/books/ashes-of-inferno/places/third_door.jpg",
+    "ending_ash_seal": "./assets/books/ashes-of-inferno/places/ending_ash_seal.jpg",
+    "ending_throne": "./assets/books/ashes-of-inferno/places/ending_throne.jpg",
+    "ending_ember": "./assets/books/ashes-of-inferno/places/ending_ember.jpg",
+    "ending_vulture": "./assets/books/ashes-of-inferno/places/ending_vulture.jpg",
+    "ending_true_name": "./assets/books/ashes-of-inferno/places/ending_true_name.jpg",
+    "helda_kitchen": "./assets/books/ashes-of-inferno/places/helda_kitchen.jpg",
+    "burning_shrine": "./assets/books/ashes-of-inferno/places/burning_shrine.jpg",
+    "chimney_shaft": "./assets/books/ashes-of-inferno/places/chimney_shaft.jpg",
+    "submerged_bell": "./assets/books/ashes-of-inferno/places/submerged_bell.jpg",
+    "nav_roots_bank": "./assets/books/ashes-of-inferno/places/nav_roots_bank.jpg",
+    "dead_lantern_pier": "./assets/books/ashes-of-inferno/places/dead_lantern_pier.jpg",
+    "coal_yard": "./assets/books/ashes-of-inferno/places/coal_yard.jpg",
+    "famir_vault": "./assets/books/ashes-of-inferno/places/famir_vault.jpg",
+    "bone_bridge": "./assets/books/ashes-of-inferno/places/bone_bridge.jpg",
+    "descent_gate_surface": "./assets/books/first-descent/places/descent_gate_surface.jpg",
+    "descent_aqueduct_clean": "./assets/books/first-descent/places/descent_aqueduct_clean.jpg",
+    "descent_first_well": "./assets/books/first-descent/places/descent_first_well.jpg",
+    "descent_camp_cleft": "./assets/books/first-descent/places/descent_camp_cleft.jpg",
+    "descent_seal_arch": "./assets/books/first-descent/places/descent_seal_arch.jpg",
+    "descent_city_living": "./assets/books/first-descent/places/descent_city_living.jpg",
+    "descent_coal_foundry": "./assets/books/first-descent/places/descent_coal_foundry.jpg",
+    "descent_census_hall": "./assets/books/first-descent/places/descent_census_hall.jpg",
+    "descent_tavern_frame": "./assets/books/first-descent/places/descent_tavern_frame.jpg",
+    "descent_crack_gallery": "./assets/books/first-descent/places/descent_crack_gallery.jpg",
+    "descent_mirror_water": "./assets/books/first-descent/places/descent_mirror_water.jpg",
+    "descent_names_hall_first": "./assets/books/first-descent/places/descent_names_hall_first.jpg",
+    "descent_third_door_unsealed": "./assets/books/first-descent/places/descent_third_door_unsealed.jpg",
+    "descent_ash_fall": "./assets/books/first-descent/places/descent_ash_fall.jpg",
+    "descent_end_sold_keys": "./assets/books/first-descent/places/descent_end_sold_keys.jpg",
+    "descent_end_buried_eva": "./assets/books/first-descent/places/descent_end_buried_eva.jpg",
+    "descent_end_mirror_pact": "./assets/books/first-descent/places/descent_end_mirror_pact.jpg",
+    "descent_end_coal_wall": "./assets/books/first-descent/places/descent_end_coal_wall.jpg",
+    "descent_end_quiet_watch": "./assets/books/first-descent/places/descent_end_quiet_watch.jpg"
   },
   "portraits": {
     "korvus": {
-      "src": "./assets/portraits/korvus.jpg",
+      "src": "./assets/books/ashes-of-inferno/portraits/korvus.jpg",
       "name": "Корвус",
       "role": "Путник-стервятник"
     },
     "hekata": {
-      "src": "./assets/portraits/hekata.jpg",
+      "src": "./assets/books/ashes-of-inferno/portraits/hekata.jpg",
       "name": "Геката",
       "role": "Богиня Чёрного Ангела"
     },
     "helda": {
-      "src": "./assets/portraits/helda.webp",
+      "src": "./assets/books/ashes-of-inferno/portraits/helda.webp",
       "name": "Хельда",
       "role": "Хозяйка «Ржавого Гвоздя»"
     },
     "ariel": {
-      "src": "./assets/portraits/ariel.png",
+      "src": "./assets/books/ashes-of-inferno/portraits/ariel.png",
       "name": "Ариэль",
       "role": "Спутница с двойным дном"
     },
     "zakaria": {
-      "src": "./assets/portraits/zakaria.jpg",
+      "src": "./assets/books/ashes-of-inferno/portraits/zakaria.jpg",
       "name": "Закария",
       "role": "Правая Рука Секты"
     },
     "famir": {
-      "src": "./assets/portraits/famir.jpg",
+      "src": "./assets/books/ashes-of-inferno/portraits/famir.jpg",
       "name": "Фамир",
       "role": "Маг фиолетового дыма"
     },
     "ayato": {
-      "src": "./assets/portraits/ayato.webp",
+      "src": "./assets/books/ashes-of-inferno/portraits/ayato.webp",
       "name": "Аято",
       "role": "Наёмный клинок"
     },
     "terizla": {
-      "src": "./assets/portraits/terizla.jpg",
+      "src": "./assets/books/ashes-of-inferno/portraits/terizla.jpg",
       "name": "Тэризла",
       "role": "Гончий наёмник"
     },
     "guardian": {
-      "src": "./assets/portraits/guardian.webp",
+      "src": "./assets/books/ashes-of-inferno/portraits/guardian.webp",
       "name": "Стражник",
       "role": "Врата Криптоса"
     },
     "troll": {
-      "src": "./assets/portraits/troll.jpg",
+      "src": "./assets/books/ashes-of-inferno/portraits/troll.jpg",
       "name": "Падальщик",
       "role": "Тварь Пепелища"
     },
     "traveler": {
-      "src": "./assets/portraits/traveler.jpg",
+      "src": "./assets/books/ashes-of-inferno/portraits/traveler.jpg",
       "name": "Безымянный",
       "role": "Носитель клейма"
     },
     "maska": {
-      "src": "./assets/portraits/maska.jpg",
+      "src": "./assets/books/ashes-of-inferno/portraits/maska.jpg",
       "name": "Маска",
       "role": "Странница Пустошей"
     },
     "pyro_elder": {
-      "src": "./assets/portraits/pyro_elder.jpg",
+      "src": "./assets/books/ashes-of-inferno/portraits/pyro_elder.jpg",
       "name": "Даррен Угленосец",
       "role": "Старший Ордена Угля"
     },
     "brann": {
-      "src": "./assets/portraits/brann.jpg",
+      "src": "./assets/books/ashes-of-inferno/portraits/brann.jpg",
       "name": "Бранн",
       "role": "Раненый разведчик"
     },
     "mark_guard": {
-      "src": "./assets/portraits/mark_guard.jpg",
+      "src": "./assets/books/ashes-of-inferno/portraits/mark_guard.jpg",
       "name": "Марк",
       "role": "Стражник заставы"
     },
     "blind_chronicler": {
-      "src": "./assets/portraits/blind_chronicler.jpg",
+      "src": "./assets/books/ashes-of-inferno/portraits/blind_chronicler.jpg",
       "name": "Слепой Счётчик",
       "role": "Летописец Криптоса"
     },
     "nav_echo": {
-      "src": "./assets/portraits/nav_echo.jpg",
+      "src": "./assets/books/ashes-of-inferno/portraits/nav_echo.jpg",
       "name": "Тень у корней",
       "role": "Отголосок Нави"
     },
     "courier": {
-      "src": "./assets/portraits/courier.jpg",
+      "src": "./assets/books/ashes-of-inferno/portraits/courier.jpg",
       "name": "Брошенный возница",
       "role": "Гонец Пустошей"
     },
     "octave_nafanael": {
-      "src": "./assets/portraits/octave_nafanael.jpg",
+      "src": "./assets/books/seventh-octave/portraits/octave_nafanael.jpg",
       "name": "Вестник Нафанаил",
       "role": "Ангел Порога"
     },
     "octave_akim": {
-      "src": "./assets/portraits/octave_akim.jpg",
+      "src": "./assets/books/seventh-octave/portraits/octave_akim.jpg",
       "name": "Брат Аким",
       "role": "Писец Канцелярии Власти и Суда"
     },
     "octave_gedeon": {
-      "src": "./assets/portraits/octave_gedeon.jpg",
+      "src": "./assets/books/seventh-octave/portraits/octave_gedeon.jpg",
       "name": "Отец Гедеон",
       "role": "Старший сверщик скриптория"
     },
     "octave_agafia": {
-      "src": "./assets/portraits/octave_agafia.jpg",
+      "src": "./assets/books/seventh-octave/portraits/octave_agafia.jpg",
       "name": "Мать Агафья",
       "role": "Старшая двора Огарков"
     },
     "octave_foma": {
-      "src": "./assets/portraits/octave_foma.jpg",
+      "src": "./assets/books/seventh-octave/portraits/octave_foma.jpg",
       "name": "Фома Клин",
       "role": "Старший смены Звонарей"
     },
     "octave_isaiah": {
-      "src": "./assets/portraits/octave_isaiah.jpg",
+      "src": "./assets/books/seventh-octave/portraits/octave_isaiah.jpg",
       "name": "Исаия Сорванный",
       "role": "Падший Вестник · Братство Осквернённых"
     },
     "octave_daniel": {
-      "src": "./assets/portraits/octave_daniel.jpg",
+      "src": "./assets/books/seventh-octave/portraits/octave_daniel.jpg",
       "name": "Отец Даниил",
       "role": "Исповедник Часовни Тихой Поправки"
     },
     "octave_timofey": {
-      "src": "./assets/portraits/octave_timofey.jpg",
+      "src": "./assets/books/seventh-octave/portraits/octave_timofey.jpg",
       "name": "Тимофей-каменщик",
       "role": "Старец Общины Глухих"
     },
     "octave_longin": {
-      "src": "./assets/portraits/octave_longin.jpg",
+      "src": "./assets/books/seventh-octave/portraits/octave_longin.jpg",
       "name": "Епископ Лонгин",
       "role": "Епископ Ограды Второго Уступа"
     },
     "octave_zakhar_forger": {
-      "src": "./assets/portraits/octave_zakhar_forger.jpg",
+      "src": "./assets/books/seventh-octave/portraits/octave_zakhar_forger.jpg",
       "name": "Мастер Захарий",
       "role": "Старший Подписчик"
     },
     "octave_varnava": {
-      "src": "./assets/portraits/octave_varnava.jpg",
+      "src": "./assets/books/seventh-octave/portraits/octave_varnava.jpg",
       "name": "Варнава-ключник",
       "role": "Хранитель сменных замков"
     },
     "octave_nikodim": {
-      "src": "./assets/portraits/octave_nikodim.jpg",
+      "src": "./assets/books/seventh-octave/portraits/octave_nikodim.jpg",
       "name": "Архиепископ Никодим",
       "role": "Глава Крыла Буквы"
     },
     "octave_savva": {
-      "src": "./assets/portraits/octave_savva.jpg",
+      "src": "./assets/books/seventh-octave/portraits/octave_savva.jpg",
       "name": "Архиепископ Савва",
       "role": "Глава Крыла Приходов"
     },
     "octave_kassiy": {
-      "src": "./assets/portraits/octave_kassiy.jpg",
+      "src": "./assets/books/seventh-octave/portraits/octave_kassiy.jpg",
       "name": "Архиепископ Кассий",
       "role": "Глава Крыла Зеркал"
     },
     "octave_raphael": {
-      "src": "./assets/portraits/octave_raphael.jpg",
+      "src": "./assets/books/seventh-octave/portraits/octave_raphael.jpg",
       "name": "Архангел Пера Рафаил",
       "role": "Канцелярия Меча и Пера"
     },
     "octave_dorofey": {
-      "src": "./assets/portraits/octave_dorofey.jpg",
+      "src": "./assets/books/seventh-octave/portraits/octave_dorofey.jpg",
       "name": "Брат Дорофей",
       "role": "Контролёр Канцелярии Власти и Суда"
     },
     "octave_naomi": {
-      "src": "./assets/portraits/octave_naomi.jpg",
+      "src": "./assets/books/seventh-octave/portraits/octave_naomi.jpg",
       "name": "Сестра Наоми («Безголосая»)",
       "role": "Бывшая из Сил · Вторая из редких падших"
     },
     "octave_avram": {
-      "src": "./assets/portraits/octave_avram.jpg",
+      "src": "./assets/books/seventh-octave/portraits/octave_avram.jpg",
       "name": "Мастер Авраам",
       "role": "Старший механик смены · Цех Сил"
     },
     "octave_verona": {
-      "src": "./assets/portraits/octave_verona.jpg",
+      "src": "./assets/books/seventh-octave/portraits/octave_verona.jpg",
       "name": "Верона",
       "role": "Слушательница труб · Община Глухих"
     },
     "octave_cherub": {
-      "src": "./assets/portraits/octave_cherub.jpg",
+      "src": "./assets/books/seventh-octave/portraits/octave_cherub.jpg",
       "name": "Слепой Чтец (Херувим Архива)",
       "role": "Высшая Триада · Хранитель тёплого пергамента"
     },
     "octave_miron": {
-      "src": "./assets/portraits/octave_miron.jpg",
+      "src": "./assets/books/seventh-octave/portraits/octave_miron.jpg",
       "name": "Сотник Мирон",
       "role": "Командир поста Старой Роты Врат"
     },
     "octave_ezrael": {
-      "src": "./assets/portraits/octave_ezrael.jpg",
+      "src": "./assets/books/seventh-octave/portraits/octave_ezrael.jpg",
       "name": "Эзраел Чёрного Пера",
       "role": "Бывший Архангел Пера · Третий из редких падших"
     },
     "octave_ignatiy": {
-      "src": "./assets/portraits/octave_ignatiy.jpg",
+      "src": "./assets/books/seventh-octave/portraits/octave_ignatiy.jpg",
       "name": "Писец Игнатий",
       "role": "Бывший протоколист Судных галерей"
     },
     "octave_lukian": {
-      "src": "./assets/portraits/octave_lukian.jpg",
+      "src": "./assets/books/seventh-octave/portraits/octave_lukian.jpg",
       "name": "Архивариус Лукиан",
       "role": "Младший хранитель Архива Тёплого Пергамента"
     },
     "octave_nikanor": {
-      "src": "./assets/portraits/octave_nikanor.jpg",
+      "src": "./assets/books/seventh-octave/portraits/octave_nikanor.jpg",
       "name": "Старик Никанор",
       "role": "Приёмщик описей Судных галерей"
     },
     "octave_aleksey": {
-      "src": "./assets/portraits/octave_aleksey.jpg",
+      "src": "./assets/books/seventh-octave/portraits/octave_aleksey.jpg",
       "name": "Часовой Алексей",
       "role": "Новобранец поста Старой Роты Врат"
     },
     "descent_korvus_young": {
-      "src": "./assets/portraits/korvus.jpg",
+      "src": "./assets/books/first-descent/portraits/descent_korvus_young.jpg",
       "name": "Молодой Корвус",
       "role": "Первый хранитель · Три живых фонаря"
     },
     "descent_eva": {
-      "src": "./assets/portraits/ariel.png",
+      "src": "./assets/books/first-descent/portraits/descent_eva.jpg",
       "name": "Эва",
       "role": "Младшая сестра и картограф экспедиции"
     },
     "descent_oswin": {
-      "src": "./assets/portraits/brann.jpg",
+      "src": "./assets/books/first-descent/portraits/descent_oswin.jpg",
       "name": "Освин Угленосец",
       "role": "Хранитель Угольного огня"
     },
     "descent_hekata_young": {
-      "src": "./assets/portraits/hekata.jpg",
+      "src": "./assets/books/first-descent/portraits/descent_hekata_young.jpg",
       "name": "Геката",
       "role": "Хранительница Зеркального огня"
     },
     "descent_darren_young": {
-      "src": "./assets/portraits/mark_guard.jpg",
+      "src": "./assets/books/first-descent/portraits/descent_darren_young.jpg",
       "name": "Юный Даррен",
       "role": "Подмастерье кузнечного двора Освина"
     },
     "descent_counter_sighted": {
-      "src": "./assets/portraits/blind_chronicler.jpg",
+      "src": "./assets/books/first-descent/portraits/descent_counter_sighted.jpg",
       "name": "Иеремия Счётчик",
       "role": "Ещё зрячий писец Первого колодца"
     },
     "descent_zakariya_young": {
-      "src": "./assets/portraits/zakaria.jpg",
+      "src": "./assets/books/first-descent/portraits/descent_zakariya_young.jpg",
       "name": "Закария",
       "role": "Смотритель переписи и лазарета"
     },
     "descent_helda_young": {
-      "src": "./assets/portraits/helda.webp",
+      "src": "./assets/books/first-descent/portraits/descent_helda_young.jpg",
       "name": "Юная Хельда",
       "role": "Дочь мастера-каменщика Бьорна"
     }
