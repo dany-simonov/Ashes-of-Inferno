@@ -19,6 +19,12 @@ const BOOKS = [
     entry: 'main.ink',
     outFile: path.join(rootDir, 'src', 'story', 'books', 'seventh_octave', 'compiled.json'),
   },
+  {
+    id: 'first-descent',
+    storyDir: path.join(rootDir, 'story', 'books', 'first-descent'),
+    entry: 'main.ink',
+    outFile: path.join(rootDir, 'src', 'story', 'books', 'first_descent', 'compiled.json'),
+  },
 ];
 
 function compileBook(book) {
