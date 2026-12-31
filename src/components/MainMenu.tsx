@@ -131,11 +131,12 @@ export function MainMenu({
   onOpenCodex,
   onOpenSettings,
 }: MainMenuProps) {
-  const tone = book.theme === 'octave' ? 'brass' : 'ember';
-  const accentText = book.theme === 'octave' ? 'text-[#c9b27a]' : 'text-[#c47a44]';
+  const tone = book.theme === 'inferno' ? 'ember' : 'brass';
+  const accentText =
+    book.theme === 'octave' ? 'text-[#c9b27a]' : book.theme === 'descent' ? 'text-[#d4a259]' : 'text-[#c47a44]';
   const [m0, m1, m2, m3, m4, m5] = book.labels.menuRunes;
   return (
-    <div className="relative z-20 flex h-full w-full flex-col justify-between px-10 py-6 md:px-16 md:py-8 lg:px-24 lg:py-10">
+    <div className="main-menu-shell relative z-20 flex h-full w-full flex-col justify-between px-10 py-6 md:px-16 md:py-8 lg:px-24 lg:py-10">
       <VerticalRuneRail side="right" glyphs={book.labels.railGlyphsRight} tone={tone} />
 
       {/* Верхняя тихая полоса */}
@@ -199,7 +200,7 @@ export function MainMenu({
         <RuneCrest glyphs={book.labels.crestGlyphs} tone={tone} className="mb-3" />
 
         <h1
-          className="font-display text-5xl font-medium tracking-[0.08em] text-[#f2ebe0] uppercase sm:text-6xl lg:text-[78px] lg:leading-[0.96]"
+          className="main-menu-title font-display text-5xl font-medium tracking-[0.08em] text-[#f2ebe0] uppercase sm:text-6xl lg:text-[78px] lg:leading-[0.96]"
           style={{
             textShadow: '0 2px 0 rgba(0,0,0,0.95), 0 10px 44px rgba(0, 0, 0, 0.9)',
           }}
@@ -211,14 +212,14 @@ export function MainMenu({
           ))}
         </h1>
 
-        <p className="mt-5 max-w-[420px] font-serif text-[15px] italic leading-relaxed text-[#b2a898]">
+        <p className="main-menu-sub mt-5 max-w-[420px] font-serif text-[15px] italic leading-relaxed text-[#b2a898]">
           {book.labels.menuSubtitle}
         </p>
 
         {/* Резной разделитель с вензелями и знаком */}
-        <OrnamentalDivider rune={book.labels.spreadRune} tone={tone} align="left" className="my-5 max-w-[360px]" />
+        <OrnamentalDivider rune={book.labels.spreadRune} tone={tone} align="left" className="main-menu-div my-5 max-w-[360px]" />
 
-        <nav className="flex flex-col gap-2" aria-label="Главное меню">
+        <nav className="main-menu-nav flex flex-col gap-2" aria-label="Главное меню">
           {latestSave && (
             <MenuButton
               label="Продолжить"

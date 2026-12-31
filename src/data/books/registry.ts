@@ -324,7 +324,7 @@ export const DESCENT_BOOK: BookConfig = {
     statSecondaryLabel: 'Масло и жар',
     marksShortLabel: 'ключ.',
     marksTitle: 'Ключи и улики',
-    marksEmptyText: 'Ещё не найдена в экспедиции.',
+    marksEmptyText: 'Ещё не найдено в экспедиции.',
     marksSectionLabel: 'Ключи и находки',
     factionsSectionLabel: 'Нити экспедиции',
     factionsEmptyText:

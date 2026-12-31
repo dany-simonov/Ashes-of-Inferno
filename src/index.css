@@ -1041,7 +1041,7 @@ textarea {
   filter: saturate(0.72) contrast(1.08) brightness(0.76) sepia(0.14);
 }
 .descent-theme .bg-stage-img-reading {
-  filter: saturate(0.62) contrast(1.06) brightness(0.58) sepia(0.16) blur(2.4px);
+  filter: saturate(0.70) contrast(1.06) brightness(0.74) sepia(0.12) blur(1.8px);
 }
 .descent-theme .bg-stage-img-inspect {
   filter: saturate(0.88) contrast(1.08) brightness(0.95) sepia(0.08);
@@ -1051,4 +1051,32 @@ textarea {
 }
 .descent-theme .custom-scroll::-webkit-scrollbar-thumb:hover {
   background: rgba(212, 162, 89, 0.45);
+}
+
+/* Компактное главное меню для ноутбуков (1280×720 и ниже) */
+@media (max-height: 780px) {
+  .main-menu-shell {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+  .main-menu-title {
+    font-size: clamp(2.5rem, 7.2vh, 3.85rem);
+    line-height: 0.96;
+  }
+  .main-menu-sub {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+  .main-menu-div {
+    margin-top: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .main-menu-nav {
+    gap: 0.375rem;
+  }
+  .main-menu-nav button {
+    padding-top: 0.52rem;
+    padding-bottom: 0.52rem;
+  }
 }
