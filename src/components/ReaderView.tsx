@@ -71,8 +71,9 @@ export function ReaderView({
 }: ReaderViewProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const isOctave = book.theme === 'octave';
-  const tone = isOctave ? 'brass' : 'ember';
-  const accentText = isOctave ? 'text-[#c9b27a]' : 'text-[#c47a44]';
+  const isDescent = book.theme === 'descent';
+  const tone = isOctave ? 'brass' : isDescent ? 'brass' : 'ember';
+  const accentText = isOctave ? 'text-[#c9b27a]' : isDescent ? 'text-[#d4a259]' : 'text-[#c47a44]';
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
@@ -99,14 +100,14 @@ export function ReaderView({
   };
 
   const portrait = scene.portraitKey ? manifest.portraits[scene.portraitKey] : undefined;
-  const bodyInfo = book.lore.bodyStages[scene.body] ?? book.lore.bodyStages[isOctave ? 1 : 4];
+  const bodyInfo = book.lore.bodyStages[scene.body] ?? book.lore.bodyStages[isOctave ? 1 : isDescent ? 3 : 4];
   const mindInfo = book.lore.getMindStage(scene.ashMind);
   const unlockedRunes = book.lore.runes.filter((r) => scene.runes[r.id]);
   const unlockedCodexCount = book.lore.codex.filter((e) =>
     scene.codexUnlocked.includes(e.id)
   ).length;
   const unlockedChoicesCount = scene.choices.filter((c) => !c.lockedReason).length;
-  const lockGlyph = isOctave ? '§' : 'ᛇ';
+  const lockGlyph = isOctave ? '§' : isDescent ? '⧖' : 'ᛇ';
   const speakerInitials = (scene.speaker || portrait?.name || 'С')
     .split(/\s+/)
     .slice(0, 2)

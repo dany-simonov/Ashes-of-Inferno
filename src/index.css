@@ -1026,3 +1026,29 @@ textarea {
   mix-blend-mode: screen;
   backdrop-filter: blur(0.6px);
 }
+
+/* ============================================================
+   Тема книги III (слот II): «Первый спуск» (.descent-theme)
+   Тёплый керосиновый свет фонаря + мокрый сланец + медь
+   ============================================================ */
+.descent-theme {
+  --color-accent: #d4a259;
+  --color-accent-dim: rgba(212, 162, 89, 0.28);
+  --surface-bg: #0c1011;
+}
+.descent-theme .bg-stage-img-menu,
+.descent-theme .bg-stage-img-spread {
+  filter: saturate(0.72) contrast(1.08) brightness(0.76) sepia(0.14);
+}
+.descent-theme .bg-stage-img-reading {
+  filter: saturate(0.62) contrast(1.06) brightness(0.58) sepia(0.16) blur(2.4px);
+}
+.descent-theme .bg-stage-img-inspect {
+  filter: saturate(0.88) contrast(1.08) brightness(0.95) sepia(0.08);
+}
+.descent-theme .stone-btn-primary::before {
+  background: linear-gradient(90deg, transparent, rgba(212, 162, 89, 0.42), transparent);
+}
+.descent-theme .custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 162, 89, 0.45);
+}

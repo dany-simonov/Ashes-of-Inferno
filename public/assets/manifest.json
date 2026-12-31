@@ -83,7 +83,26 @@
     "dead_lantern_pier": "./assets/places/dead_lantern_pier.jpg",
     "coal_yard": "./assets/places/coal_yard.jpg",
     "famir_vault": "./assets/places/famir_vault.jpg",
-    "bone_bridge": "./assets/places/bone_bridge.jpg"
+    "bone_bridge": "./assets/places/bone_bridge.jpg",
+    "descent_gate_surface": "./assets/places/cave_gate.png",
+    "descent_aqueduct_clean": "./assets/places/rain_quarter.jpg",
+    "descent_first_well": "./assets/places/chimney_shaft.jpg",
+    "descent_camp_cleft": "./assets/places/campfire_rest.jpg",
+    "descent_seal_arch": "./assets/places/tunnel_light.jpg",
+    "descent_city_living": "./assets/places/kriptos_city.webp",
+    "descent_coal_foundry": "./assets/places/coal_yard.jpg",
+    "descent_census_hall": "./assets/places/helda_kitchen.jpg",
+    "descent_tavern_frame": "./assets/places/tavern_ext.jpg",
+    "descent_crack_gallery": "./assets/places/lower_crossing.jpg",
+    "descent_mirror_water": "./assets/places/river_crossing.jpg",
+    "descent_names_hall_first": "./assets/places/hall_of_names.jpg",
+    "descent_third_door_unsealed": "./assets/places/third_door.jpg",
+    "descent_ash_fall": "./assets/places/burning_shrine.jpg",
+    "descent_end_sold_keys": "./assets/places/ending_vulture.jpg",
+    "descent_end_buried_eva": "./assets/places/ending_ash_seal.jpg",
+    "descent_end_mirror_pact": "./assets/places/submerged_bell.jpg",
+    "descent_end_coal_wall": "./assets/places/ending_ember.jpg",
+    "descent_end_quiet_watch": "./assets/places/dead_lantern_pier.jpg"
   },
   "portraits": {
     "korvus": {
@@ -305,6 +324,46 @@
       "src": "./assets/portraits/octave_aleksey.jpg",
       "name": "Часовой Алексей",
       "role": "Новобранец поста Старой Роты Врат"
+    },
+    "descent_korvus_young": {
+      "src": "./assets/portraits/korvus.jpg",
+      "name": "Молодой Корвус",
+      "role": "Первый хранитель · Три живых фонаря"
+    },
+    "descent_eva": {
+      "src": "./assets/portraits/ariel.png",
+      "name": "Эва",
+      "role": "Младшая сестра и картограф экспедиции"
+    },
+    "descent_oswin": {
+      "src": "./assets/portraits/brann.jpg",
+      "name": "Освин Угленосец",
+      "role": "Хранитель Угольного огня"
+    },
+    "descent_hekata_young": {
+      "src": "./assets/portraits/hekata.jpg",
+      "name": "Геката",
+      "role": "Хранительница Зеркального огня"
+    },
+    "descent_darren_young": {
+      "src": "./assets/portraits/mark_guard.jpg",
+      "name": "Юный Даррен",
+      "role": "Подмастерье кузнечного двора Освина"
+    },
+    "descent_counter_sighted": {
+      "src": "./assets/portraits/blind_chronicler.jpg",
+      "name": "Иеремия Счётчик",
+      "role": "Ещё зрячий писец Первого колодца"
+    },
+    "descent_zakariya_young": {
+      "src": "./assets/portraits/zakaria.jpg",
+      "name": "Закария",
+      "role": "Смотритель переписи и лазарета"
+    },
+    "descent_helda_young": {
+      "src": "./assets/portraits/helda.webp",
+      "name": "Юная Хельда",
+      "role": "Дочь мастера-каменщика Бьорна"
     }
   },
   "music": {

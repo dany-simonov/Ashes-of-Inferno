@@ -32,15 +32,16 @@ export const LIBRARY_BOOKS: BookDefinition[] = [
   {
     id: 'first-descent',
     title: 'Первый спуск',
-    genre: 'Приквел · Скоро',
-    status: 'upcoming',
-    statusLabel: 'В замысле',
+    genre: 'Приквел · Экспедиция',
+    status: 'ready',
+    statusLabel: 'Доступна',
     romanIndex: 'II',
-    meta: 'Скоро',
-    readTime: '~1 ч',
+    meta: 'Несколько концовок',
+    readTime: '~2–3 ч',
     description:
       'События задолго до начала «Пепла Инферно». История о тех, кто первым спустился вниз — и заплатил за это.',
     coverBgKey: 'cover_first_descent',
+    saveNamespace: 'first_descent_saves_v01',
   },
   {
     id: 'seventh-octave',

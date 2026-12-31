@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ASHES_BOOK,
+  DESCENT_BOOK,
   OCTAVE_BOOK,
   PLAYABLE_BOOKS,
   type BookConfig,
@@ -91,6 +92,7 @@ export function App() {
   const hasSaveByBook = useMemo(
     () => ({
       [ASHES_BOOK.id]: Boolean(getLatestSave(loadAllSaves(ASHES_BOOK.saveNamespace))),
+      [DESCENT_BOOK.id]: Boolean(getLatestSave(loadAllSaves(DESCENT_BOOK.saveNamespace))),
       [OCTAVE_BOOK.id]: Boolean(getLatestSave(loadAllSaves(OCTAVE_BOOK.saveNamespace))),
     }),
     // Re-evaluate when returning to library or changing saves

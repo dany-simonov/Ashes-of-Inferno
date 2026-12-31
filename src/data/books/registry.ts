@@ -10,6 +10,14 @@ import {
   getMindStage,
 } from '../lore';
 import {
+  DESCENT_CHAPTERS,
+  DESCENT_CODEX_ENTRIES,
+  DESCENT_FACTION_DEFINITIONS,
+  DESCENT_LANTERN_STAGES,
+  DESCENT_RELIC_DEFINITIONS,
+  getDescentOilStage,
+} from './firstDescent';
+import {
   OCTAVE_CHAPTERS,
   OCTAVE_CODEX_ENTRIES,
   OCTAVE_FACTION_DEFINITIONS,
@@ -64,7 +72,7 @@ export interface BookConfig {
   title: string;
   theme: BookTheme;
   themeClass: string;
-  particleVariant: 'ash' | 'incense';
+  particleVariant: 'ash' | 'incense' | 'lantern';
   saveNamespace: string;
   menuHeroKey: string;
   menuMusicKey: string;
@@ -261,7 +269,98 @@ export const OCTAVE_BOOK: BookConfig = {
   },
 };
 
+export const DESCENT_BOOK: BookConfig = {
+  id: 'first-descent',
+  title: 'Первый спуск',
+  theme: 'descent',
+  themeClass: 'descent-theme',
+  particleVariant: 'lantern',
+  saveNamespace: 'first_descent_saves_v01',
+  menuHeroKey: 'cover_first_descent',
+  menuMusicKey: 'ash_theme',
+  fallbackBgKey: 'descent_gate_surface',
+  engineSchema: {
+    defaultBg: 'descent_gate_surface',
+    defaultMusic: 'ash_theme',
+    defaultChapterTitle: 'Первый спуск',
+    bodyVar: 'lanterns',
+    bodyMin: 0,
+    bodyMax: 3,
+    bodyDefault: 3,
+    mindVar: 'oil',
+    mindMin: 0,
+    mindMax: 100,
+    mindDefault: 78,
+    runes: DESCENT_RELIC_DEFINITIONS,
+    factions: DESCENT_FACTION_DEFINITIONS,
+    extraIntVars: [{ key: 'guilt', defaultVal: 0, min: 0, max: 10 }],
+  },
+  loadCompiledStory: async () => {
+    const mod = await import('../../story/books/first_descent/compiled.json');
+    return mod.default as Record<string, unknown>;
+  },
+  chapters: DESCENT_CHAPTERS,
+  lore: {
+    bodyStages: DESCENT_LANTERN_STAGES,
+    getMindStage: getDescentOilStage,
+    runes: DESCENT_RELIC_DEFINITIONS,
+    factions: DESCENT_FACTION_DEFINITIONS,
+    codex: DESCENT_CODEX_ENTRIES,
+  },
+  labels: {
+    tagline: 'Первый спуск',
+    menuEyebrow: 'Интерактивная книга · Приквел',
+    menuSubtitle:
+      'Три живых фонаря, ещё чистая осень наверху и одна трещина, которую честный человек не смог запереть вовремя.',
+    menuTitleLines: ['Первый', 'спуск'],
+    newGameHint: 'Глава I · Первый фонарь: Устье',
+    chaptersHint: 'Главы I–III · Три фонаря',
+    codexHint: 'Экспедиция, люди до пепла и ключи',
+    codexSubtitle: 'Откроется в спуске',
+    codexLockedText:
+      'Страница залита маслом и сажей. Запись проявится после встречи, находки или выбора внутри колодца.',
+    levelPrefix: 'Фон.',
+    statPrimaryLabel: 'Фонари',
+    statSecondaryLabel: 'Масло и жар',
+    marksShortLabel: 'ключ.',
+    marksTitle: 'Ключи и улики',
+    marksEmptyText: 'Ещё не найдена в экспедиции.',
+    marksSectionLabel: 'Ключи и находки',
+    factionsSectionLabel: 'Нити экспедиции',
+    factionsEmptyText:
+      'Нити ещё не натянуты. Первые разговоры и жертвы на Устье свяжут тебя с людьми города.',
+    settingsSampleText:
+      'Не жалей масла у арки, Корвус. Погасишь первый фонарь слишком рано — потеряешь не дорогу, а того, кого обещал вынести наверх.',
+    particlesLabel: 'Искры фонаря',
+    particlesDesc: 'Редкие тёплые янтарные искры, поднимающиеся от масла над камнем.',
+    spreadRune: '△',
+    crestGlyphs: '△ ⟡ ⊕',
+    railGlyphsLeft: ['△', '⟡', '⊕', '◬', '⧖', '◈', '△'],
+    railGlyphsRight: ['△', '◈', '⧖', '◬', '⊕', '⟡', '△'],
+    choiceGlyphs: ['△', '⟡', '⊕', '◈'],
+    menuRunes: ['△', '⟡', '⊕', '◬', '⧖', '◈'],
+    portraitFallbackLabel: 'Тень',
+    dividerRunes: {
+      narrative: '△',
+      dialogue: '⟡',
+      choice: '⊕',
+      camp: '◬',
+      state: '⧖',
+      codex: '◈',
+    },
+    categoryLabels: {
+      all: 'Всё',
+      world: 'Мир',
+      faction: 'Люди',
+      place: 'Места',
+      rune: 'Ключи',
+    },
+    clearSavesDesc: 'Удалит автосохранение и все три ручных слота «Первого спуска» из браузера.',
+  },
+};
+
 export const PLAYABLE_BOOKS: Record<string, BookConfig> = {
   [ASHES_BOOK.id]: ASHES_BOOK,
+  [DESCENT_BOOK.id]: DESCENT_BOOK,
   [OCTAVE_BOOK.id]: OCTAVE_BOOK,
 };

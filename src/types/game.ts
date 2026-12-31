@@ -39,7 +39,7 @@ export interface StoryChoice {
   isContinue: boolean;
 }
 
-export type BookTheme = 'inferno' | 'octave';
+export type BookTheme = 'inferno' | 'octave' | 'descent';
 
 export type CodexCategory = 'world' | 'faction' | 'place' | 'rune';
 
