@@ -38,9 +38,9 @@ import { StateDrawer } from './components/StateDrawer';
 
 const FALLBACK_MANIFEST: AssetManifest = {
   places: {
-    library_hero: './assets/places/library_hero.jpg',
-    menu_hero: './assets/places/menu_hero.jpg',
-    ruins_mist: './assets/places/ruins_mist.jpg',
+    library_hero: './assets/shared/library_hero.jpg',
+    menu_hero: './assets/books/ashes-of-inferno/places/menu_hero.jpg',
+    ruins_mist: './assets/books/ashes-of-inferno/places/ruins_mist.jpg',
   },
   portraits: {},
   music: {

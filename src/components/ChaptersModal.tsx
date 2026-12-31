@@ -68,7 +68,7 @@ export function ChaptersModal({
             const thumb =
               manifest?.places[ch.bgKey] ??
               manifest?.places[book.fallbackBgKey] ??
-              './assets/places/ruins_mist.jpg';
+              './assets/books/ashes-of-inferno/places/ruins_mist.jpg';
 
             return (
               <button
