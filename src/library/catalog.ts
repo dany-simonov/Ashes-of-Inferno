@@ -65,7 +65,7 @@ export const LIBRARY_BOOKS: BookDefinition[] = [
     statusLabel: 'Доступна',
     romanIndex: 'IV',
     meta: '7 концовок',
-    readTime: '~1,5 ч',
+    readTime: '~2 ч',
     description:
       'Поздний X век, канун Осенних Дедов. На межевом камне сорвана треба, старый волхв исчез, и лес впервые не отвечает на зов.',
     coverBgKey: 'cover_mezh_navi',

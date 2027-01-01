@@ -35,4 +35,7 @@
 + {not ch3_visited_shrine} [Спуститься к старому капищу Велеса на берегу реки] -> nav_ch03_shrine_entry
 + {not ch3_visited_cell} [Постучать в келью греческого монаха Иоанна] -> nav_ch03_cell_entry
 + {not ch3_visited_barracks} [Зайти к десятнику Ратибору у южных ворот] -> nav_ch03_barracks_entry
++ [Пройти по торговому ряду смолокуров и купцов Словенска] -> nav_ch03_torg_entry
++ {ch3_visited_cell} [Заглянуть на вечернюю свечу в келью монаха Иоанна] -> nav_ch03_ioann_evening
++ {ch3_visited_barracks} [Посидеть у ночного костра дозора с Ратибором] -> nav_ch03_watch_entry
 + {ch3_hub_count >= 3} [Выйти на площадь под вечевое било — принять Укус Требы № 2] -> nav_ch03_bite2_entry

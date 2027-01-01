@@ -93,7 +93,8 @@ test('mezh-navi: full playthrough Ch I -> Ch II -> Ch III -> Ch IV -> Ch V -> Ch
     story.ChooseChoiceIndex(0); drain(story);
   }
   idx = story.currentChoices.findIndex((c) => c.text.includes('Лешему'));
-  story.ChooseChoiceIndex(idx); drain(story);
+  story.ChooseChoiceIndex(idx); drain(story); // camp
+  story.ChooseChoiceIndex(0); drain(story); // leshy
   story.ChooseChoiceIndex(0); drain(story); // salt bread -> mark_leshy
   assert.equal(story.variablesState.mark_leshy, true);
   story.ChooseChoiceIndex(0); drain(story); // summary
@@ -150,9 +151,10 @@ test('mezh-navi: full playthrough Ch I -> Ch II -> Ch III -> Ch IV -> Ch V -> Ch
   story.ChooseChoiceIndex(0); drain(story); // Ch VI!
   assert.equal(story.variablesState.level_num, 6);
 
-  // Ch VI: council -> oak + bite 4 (mark_perun) -> bridge -> summary -> Ch VII
-  story.ChooseChoiceIndex(0); drain(story);
-  story.ChooseChoiceIndex(0); drain(story);
+  // Ch VI: council -> camp -> oak + bite 4 (mark_perun) -> bridge -> summary -> Ch VII
+  story.ChooseChoiceIndex(0); drain(story); // council ally
+  story.ChooseChoiceIndex(0); drain(story); // camp
+  story.ChooseChoiceIndex(0); drain(story); // oak
   story.ChooseChoiceIndex(0); drain(story); // bite 4 blood -> mark_perun
   assert.equal(story.variablesState.mark_perun, true);
   story.ChooseChoiceIndex(0); drain(story); // bridge
@@ -161,8 +163,9 @@ test('mezh-navi: full playthrough Ch I -> Ch II -> Ch III -> Ch IV -> Ch V -> Ch
   story.ChooseChoiceIndex(0); drain(story); // Ch VII!
   assert.equal(story.variablesState.level_num, 7);
 
-  // Ch VII: reconcile -> choice hub -> verify ALL 7 endings reachable!
-  story.ChooseChoiceIndex(0); drain(story);
+  // Ch VII: reconcile -> Yaromir last talk -> choice hub -> verify majority of endings unlocked!
+  story.ChooseChoiceIndex(0); drain(story); // reconcile
+  story.ChooseChoiceIndex(0); drain(story); // last talk
   assert.ok(story.currentChoices.length >= 6, `Expected at least 6 endings unlocked, got ${story.currentChoices.length}`);
   story.ChooseChoiceIndex(0); drain(story); // border 1
   story.ChooseChoiceIndex(0); drain(story); // border 2
