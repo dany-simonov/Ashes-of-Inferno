@@ -39,7 +39,7 @@
 + {not ch3_visited_boat_check} [Осмотреть борт лодки без вёсел и сверить с картой Эвы] -> fd_ch03_boat_check
 + {not ch3_visited_jeremiya_farewell} [Поговорить с Иеремией и Гекатой о Зеркальном огне] -> fd_ch03_jeremiya_mirror
 + [Присесть с Гекатой и Освином на последнюю кружку горячей воды] -> fd_ch03_three_keepers_tea
-+ {ch3_visited_boat_check or ch3_visited_jeremiya_farewell} [Столкнуть лодку от ступеней и плыть к Залу отрезанных имён] -> fd_ch03_names_hall
++ {ch3_visited_boat_check or ch3_visited_jeremiya_farewell} [Столкнуть лодку от ступеней и плыть к Залу отрезанных имён] -> fd_ch03_river_crossing
 
 === fd_ch03_boat_check ===
 ~ ch3_visited_boat_check = true

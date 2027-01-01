@@ -37,7 +37,7 @@ export const LIBRARY_BOOKS: BookDefinition[] = [
     statusLabel: 'Доступна',
     romanIndex: 'II',
     meta: 'Несколько концовок',
-    readTime: '~2–3 ч',
+    readTime: '~1,5 ч',
     description:
       'События задолго до начала «Пепла Инферно». История о тех, кто первым спустился вниз — и заплатил за это.',
     coverBgKey: 'cover_first_descent',
