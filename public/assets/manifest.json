@@ -10,6 +10,27 @@
     "nav_ovyn": "./assets/books/mezh-navi/places/nav_ovyn.jpg",
     "nav_bathhouse": "./assets/books/mezh-navi/places/nav_bathhouse.jpg",
     "nav_boundary_stone": "./assets/books/mezh-navi/places/nav_boundary_stone.jpg",
+    "nav_deep_forest": "./assets/books/mezh-navi/places/nav_deep_forest.jpg",
+    "nav_swamp": "./assets/books/mezh-navi/places/nav_swamp.jpg",
+    "nav_leshy_clearing": "./assets/books/mezh-navi/places/nav_leshy_clearing.jpg",
+    "nav_posad": "./assets/books/mezh-navi/places/nav_posad.jpg",
+    "nav_veles_shrine": "./assets/books/mezh-navi/places/nav_veles_shrine.jpg",
+    "nav_monk_cell": "./assets/books/mezh-navi/places/nav_monk_cell.jpg",
+    "nav_mill_pond": "./assets/books/mezh-navi/places/nav_mill_pond.jpg",
+    "nav_water_edge": "./assets/books/mezh-navi/places/nav_water_edge.jpg",
+    "nav_yaga_hut": "./assets/books/mezh-navi/places/nav_yaga_hut.jpg",
+    "nav_spinning_room": "./assets/books/mezh-navi/places/nav_spinning_room.jpg",
+    "nav_perun_oak": "./assets/books/mezh-navi/places/nav_perun_oak.jpg",
+    "nav_kalinov_bridge": "./assets/books/mezh-navi/places/nav_kalinov_bridge.jpg",
+    "nav_smorodina_river": "./assets/books/mezh-navi/places/nav_smorodina_river.jpg",
+    "nav_kurgans_winter": "./assets/books/mezh-navi/places/nav_kurgans_winter.jpg",
+    "nav_end_border": "./assets/books/mezh-navi/places/nav_end_border.jpg",
+    "nav_end_forest": "./assets/books/mezh-navi/places/nav_end_forest.jpg",
+    "nav_end_cross": "./assets/books/mezh-navi/places/nav_end_cross.jpg",
+    "nav_end_oak": "./assets/books/mezh-navi/places/nav_end_oak.jpg",
+    "nav_end_veles": "./assets/books/mezh-navi/places/nav_end_veles.jpg",
+    "nav_end_bridge": "./assets/books/mezh-navi/places/nav_end_bridge.jpg",
+    "nav_end_root": "./assets/books/mezh-navi/places/nav_end_root.jpg",
     "octave_hero": "./assets/books/seventh-octave/places/octave_hero.jpg",
     "octave_scriptorium": "./assets/books/seventh-octave/places/octave_scriptorium.jpg",
     "octave_wax_yard": "./assets/books/seventh-octave/places/octave_wax_yard.jpg",
@@ -390,6 +411,51 @@
       "src": "./assets/books/mezh-navi/portraits/nav_milada.jpg",
       "name": "Бабка Милада",
       "role": "Старшая плакальщица верви"
+    },
+    "nav_vedana": {
+      "src": "./assets/books/mezh-navi/portraits/nav_vedana.jpg",
+      "name": "Знахарка Ведана",
+      "role": "Хранительница лесных трав"
+    },
+    "nav_leshy": {
+      "src": "./assets/books/mezh-navi/portraits/nav_leshy.jpg",
+      "name": "Хозяин Пущи (Леший)",
+      "role": "Сторож лесной межи"
+    },
+    "nav_vsevolod": {
+      "src": "./assets/books/mezh-navi/portraits/nav_vsevolod.jpg",
+      "name": "Тиун Всеволод",
+      "role": "Управитель княжьего посада"
+    },
+    "nav_ratibor": {
+      "src": "./assets/books/mezh-navi/portraits/nav_ratibor.jpg",
+      "name": "Десятник Ратибор",
+      "role": "Командир охраны волока"
+    },
+    "nav_ioann": {
+      "src": "./assets/books/mezh-navi/portraits/nav_ioann.jpg",
+      "name": "Монах Иоанн",
+      "role": "Книжник новой веры"
+    },
+    "nav_mlada": {
+      "src": "./assets/books/mezh-navi/portraits/nav_mlada.jpg",
+      "name": "Млада",
+      "role": "Неуспокоенная у запруды"
+    },
+    "nav_vodyanoy": {
+      "src": "./assets/books/mezh-navi/portraits/nav_vodyanoy.jpg",
+      "name": "Водяной",
+      "role": "Хозяин запруды и глубокой воды"
+    },
+    "nav_yaga": {
+      "src": "./assets/books/mezh-navi/portraits/nav_yaga.jpg",
+      "name": "Баба-Яга",
+      "role": "Привратница Межи"
+    },
+    "nav_likho": {
+      "src": "./assets/books/mezh-navi/portraits/nav_likho.jpg",
+      "name": "Лихо Одноглазое",
+      "role": "Несчастье у порога"
     }
   },
   "music": {
