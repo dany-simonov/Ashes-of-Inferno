@@ -6,7 +6,7 @@
 ~ location_name = "Свеча в келье Иоанна"
 # format: dialogue
 # bg: nav_monk_cell
-# music: ash_theme
+# music: nav_posad
 # portrait: nav_ioann
 # speaker: Монах Иоанн
 # speaker_role: Книжник новой веры
@@ -33,7 +33,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_monk_cell
-# music: ash_theme
+# music: nav_posad
 
 Иоанн осторожно принял щепоть соли и поклонился так, как кланяются равному учителю. На миг показалось, что старая вражда двух миров отступила хотя бы на ширину этой узкой двери.
 

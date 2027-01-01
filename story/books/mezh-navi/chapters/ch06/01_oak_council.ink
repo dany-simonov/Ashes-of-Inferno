@@ -8,7 +8,7 @@
 ~ level_num = 6
 # format: spread
 # bg: nav_perun_oak
-# music: ash_theme
+# music: nav_bridge
 # chapter: Дуб и Калинов мост
 # subtitle: Схождение сил перед зимним сломом
 # unlock_codex: nav_place_perun_oak,nav_god_perun,nav_place_smorodina
@@ -34,7 +34,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_perun_oak
-# music: ash_theme
+# music: nav_bridge
 
 Мужики Берёзового Бора сомкнули плечи вокруг дуба — с простыми топорами и горящими смоляными факелами. Добрыня кивнул коротко и твёрдо: «Вервь своего не бросает».
 
@@ -48,7 +48,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_perun_oak
-# music: ash_theme
+# music: nav_bridge
 
 Ведана и лесные старики ударили в сухие деревянные колотушки. Старый голос земли поднялся навстречу ветру — чистый, суровый, без страха.
 
@@ -61,7 +61,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_perun_oak
-# music: ash_theme
+# music: nav_bridge
 
 Десятник Ратибор шагнул вперёд со щитом; рядом тихо опустил голову монах Иоанн, сжимая в руке деревянный крест. Даже те, кто ещё вчера спорил, сегодня держали одну черту перед бездной.
 
@@ -74,7 +74,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_perun_oak
-# music: ash_theme
+# music: nav_bridge
 
 Тёмный ельник вздохнул разом, и вокруг холма поднялась густая стена инея. Леший вышел на шаг из тени — старый порядок пущи встал за моей спиной.
 

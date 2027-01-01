@@ -8,7 +8,7 @@
 ~ location_name = "Сарай дружины у южных ворот"
 # format: dialogue
 # bg: nav_posad
-# music: ash_theme
+# music: nav_posad
 # portrait: nav_ratibor
 # speaker: Десятник Ратибор
 # speaker_role: Командир охраны волока
@@ -31,7 +31,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_posad
-# music: ash_theme
+# music: nav_posad
 
 Ратибор хмыкнул и вытер ладонь о полу плаща.
 
@@ -45,7 +45,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_posad
-# music: ash_theme
+# music: nav_posad
 
 — Если до снегов не станет тихо, Всеволод поведёт дружину к самому кургану — рубить дуб и брать залог, — сухо ответил десятник. — Не доводи до этого, парень. Я не хочу рубить мужиков, которые пекут мне хлеб.
 

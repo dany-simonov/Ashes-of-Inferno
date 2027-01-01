@@ -11,7 +11,7 @@
 ~ location_name = "Старые курганы за погостом"
 # format: dialogue
 # bg: nav_boundary_stone
-# music: ash_theme
+# music: nav_autumn
 # portrait: nav_milada
 # speaker: Бабка Милада
 # speaker_role: Старшая плакальщица верви
@@ -42,7 +42,7 @@
 ~ clamp_prav()
 # format: dialogue
 # bg: nav_boundary_stone
-# music: ash_theme
+# music: nav_autumn
 # portrait: nav_milada
 # speaker: Бабка Милада
 # speaker_role: Старшая плакальщица верви
@@ -64,7 +64,7 @@
 ~ clamp_prav()
 # format: dialogue
 # bg: nav_boundary_stone
-# music: ash_theme
+# music: nav_autumn
 # portrait: nav_milada
 # speaker: Бабка Милада
 # speaker_role: Старшая плакальщица верви
@@ -85,7 +85,7 @@
 ~ clamp_prav()
 # format: dialogue
 # bg: nav_boundary_stone
-# music: ash_theme
+# music: nav_autumn
 # portrait: nav_milada
 # speaker: Бабка Милада
 # speaker_role: Старшая плакальщица верви

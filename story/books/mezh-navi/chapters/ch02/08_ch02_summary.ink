@@ -6,7 +6,7 @@
 ~ location_name = "Выход из пущи к посаду"
 # format: spread
 # bg: nav_posad
-# music: ash_theme
+# music: nav_posad
 # chapter: Итог Главы II
 # subtitle: Тропа Лешего пройдена — впереди Словенск
 

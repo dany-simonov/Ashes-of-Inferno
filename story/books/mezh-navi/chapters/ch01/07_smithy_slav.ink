@@ -11,7 +11,7 @@
 ~ location_name = "Кузница на краю погоста"
 # format: dialogue
 # bg: nav_village
-# music: ash_theme
+# music: nav_gusli
 # portrait: nav_slav
 # speaker: Кузнец Слав
 # speaker_role: Огненный мастер Берёзового Бора
@@ -42,7 +42,7 @@
 ~ clamp_prav()
 # format: dialogue
 # bg: nav_village
-# music: ash_theme
+# music: nav_gusli
 # portrait: nav_slav
 # speaker: Кузнец Слав
 # speaker_role: Огненный мастер Берёзового Бора
@@ -64,7 +64,7 @@
 ~ clamp_prav()
 # format: dialogue
 # bg: nav_village
-# music: ash_theme
+# music: nav_gusli
 # portrait: nav_slav
 # speaker: Кузнец Слав
 # speaker_role: Огненный мастер Берёзового Бора
@@ -82,7 +82,7 @@
 ~ clamp_prav()
 # format: dialogue
 # bg: nav_village
-# music: ash_theme
+# music: nav_gusli
 # portrait: nav_slav
 # speaker: Кузнец Слав
 # speaker_role: Огненный мастер Берёзового Бора

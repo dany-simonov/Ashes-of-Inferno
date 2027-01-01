@@ -375,11 +375,11 @@ export const NAV_BOOK: BookConfig = {
   particleVariant: 'forest',
   saveNamespace: 'mezh_navi_saves_v01',
   menuHeroKey: 'cover_mezh_navi',
-  menuMusicKey: 'ash_theme',
+  menuMusicKey: 'nav_gusli',
   fallbackBgKey: 'nav_village',
   engineSchema: {
     defaultBg: 'nav_village',
-    defaultMusic: 'ash_theme',
+    defaultMusic: 'nav_gusli',
     defaultChapterTitle: 'Межа Нави',
     bodyVar: 'dola',
     bodyMin: 1,

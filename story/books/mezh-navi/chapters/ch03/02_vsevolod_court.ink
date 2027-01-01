@@ -8,7 +8,7 @@
 ~ location_name = "Гридница тиуна Всеволода"
 # format: dialogue
 # bg: nav_izba_hearth
-# music: ash_theme
+# music: nav_posad
 # portrait: nav_vsevolod
 # speaker: Тиун Всеволод
 # speaker_role: Управитель княжьего посада
@@ -38,7 +38,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_izba_hearth
-# music: ash_theme
+# music: nav_posad
 
 Всеволод удовлетворённо кивнул и подвинул мне тяжёлый кожаный кошель.
 
@@ -55,7 +55,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_izba_hearth
-# music: ash_theme
+# music: nav_posad
 
 Тиун долго молчал, постукивая ногтем по восковой дощечке.
 
@@ -71,7 +71,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_izba_hearth
-# music: ash_theme
+# music: nav_posad
 
 — Я не продаю договор, которому триста лет, за два мешка серебра, — сказал я негромко.
 

@@ -72,9 +72,13 @@ try {
   await page.waitForTimeout(700);
   await page.screenshot({ path: path.join(outDir, '01_shelf_1440.png') });
 
-  // Open Mezh Navi
+  // Open Mezh Navi and check Slavic menu music
   await page.getByText('МЕЖА НАВИ').click();
   await page.waitForTimeout(700);
+  const menuAudio = await page.evaluate(() => window.__storyVaultAudio?.());
+  if (!menuAudio?.currentTrackSrc?.includes('nav_gusli')) {
+    errors.push(`Expected nav_gusli in menu, got: ${JSON.stringify(menuAudio)}`);
+  }
   await page.screenshot({ path: path.join(outDir, '02_menu_1440.png') });
 
   // Check 1280x720 menu fit
@@ -82,11 +86,15 @@ try {
   await page.waitForTimeout(400);
   await page.screenshot({ path: path.join(outDir, '03_menu_1280x720.png') });
 
-  // Back to 1440x900 and start reading
+  // Back to 1440x900 and start reading (should crossfade to nav_autumn!)
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.waitForTimeout(250);
   await page.getByRole('button', { name: /Начать чтение/i }).click();
   await page.waitForTimeout(800);
+  const ch1Audio = await page.evaluate(() => window.__storyVaultAudio?.());
+  if (!ch1Audio?.currentTrackSrc?.includes('nav_autumn')) {
+    errors.push(`Expected nav_autumn in Ch I opening, got: ${JSON.stringify(ch1Audio)}`);
+  }
   await page.screenshot({ path: path.join(outDir, '04_ch01_spread.png') });
 
   // Advance to izba

@@ -8,7 +8,7 @@
 ~ location_name = "Землянка травницы Веданы"
 # format: dialogue
 # bg: nav_izba_hearth
-# music: ash_theme
+# music: nav_gusli
 # portrait: nav_vedana
 # speaker: Знахарка Ведана
 # speaker_role: Хранительница лесных трав
@@ -39,7 +39,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_izba_hearth
-# music: ash_theme
+# music: nav_gusli
 
 Я достал из сумы ломоть чёрного хлеба из дома и молча положил на край деревянного корытца. Ведана коротко кивнула, разломила пополам и в ответ вложила мне в ладонь сухой кусочек горького корня аира, обвязанный крапивной нитью.
 
@@ -54,7 +54,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_izba_hearth
-# music: ash_theme
+# music: nav_gusli
 
 Ведана криво усмехнулась и бросила щепку в печь.
 
@@ -68,7 +68,7 @@
 ~ rep_volkhv = rep_volkhv + 1
 # format: narrative
 # bg: nav_izba_hearth
-# music: ash_theme
+# music: nav_gusli
 
 Ведана посмотрела на монетку и отодвинула её обратно ко мне.
 

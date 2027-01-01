@@ -8,7 +8,7 @@
 ~ level_num = 7
 # format: spread
 # bg: nav_kurgans_winter
-# music: ash_theme
+# music: nav_winter
 # chapter: Зимний Слом
 # subtitle: Курганы Предков · Встреча с Яромиром
 # unlock_codex: nav_place_kurgans_winter,nav_lore_kolyada
@@ -33,7 +33,7 @@
 ~ location_name = "Выбор Зимнего Слома"
 # format: choice
 # bg: nav_kurgans_winter
-# music: ash_theme
+# music: nav_winter
 
 Колядный огонь выровнялся до самого неба. По одну руку лежал тёмный ельник Нави, по другую — далёкие дымы Берёзового Бора и частокол Словенска. Какое слово закроет эту книгу?
 

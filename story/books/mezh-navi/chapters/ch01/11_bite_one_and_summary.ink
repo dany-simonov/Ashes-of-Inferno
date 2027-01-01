@@ -6,7 +6,7 @@
 ~ location_name = "Межа у ночного ельника"
 # format: dialogue
 # bg: nav_boundary_stone
-# music: ash_theme
+# music: nav_mourning
 # portrait: nav_yaromir
 # speaker: Голос волхва Яромира
 # speaker_role: Отзвук из-за Межи
@@ -41,7 +41,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_boundary_stone
-# music: ash_theme
+# music: nav_mourning
 
 Я сжал лезвие серпа и коротко черкнул по левой ладони. Несколько тёмных капель упало прямо на серый мох у знака Чура. Боль пришла острая, трезвая, сразу прогнав дремоту и холод.
 
@@ -60,7 +60,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_boundary_stone
-# music: ash_theme
+# music: nav_mourning
 
 — Я не знаю, кто вынул корень и кому я должен, — ответил я в темноту ровно и твёрдо. — Платить вслепую не стану. Сначала назову виновного.
 
@@ -79,7 +79,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_boundary_stone
-# music: ash_theme
+# music: nav_mourning
 
 Я зачерпнул две полные горсти горячей золы и рассыпал их ровной линией вдоль межевого камня, смешав с остатками соли.
 
@@ -93,7 +93,7 @@
 ~ location_name = "Рассвет над Берёзовым Бором"
 # format: spread
 # bg: nav_village
-# music: ash_theme
+# music: nav_mourning
 # chapter: Итог Главы I
 # subtitle: Осенние Деды миновали — Межа открыта
 

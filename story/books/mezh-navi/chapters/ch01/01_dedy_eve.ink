@@ -11,7 +11,7 @@
 ~ treba = 0
 # format: spread
 # bg: nav_village
-# music: ash_theme
+# music: nav_autumn
 # chapter: Осенние Деды
 # subtitle: Погост Берёзовый Бор · Поздний X век
 # unlock_codex: nav_place_berezovy_bor,nav_lore_autumn_dedy,nav_char_oles,nav_lore_yav_nav
@@ -32,7 +32,7 @@
 ~ location_name = "Изба волхва Яромира"
 # format: narrative
 # bg: nav_izba_hearth
-# music: ash_theme
+# music: nav_autumn
 # unlock_codex: nav_place_izba_hearth,nav_char_yaromir,nav_lore_dola
 
 В избе стояла чужая, неживая стужа. Заслонка глиняной печи была аккуратно прикрыта, но внутри осталась только сырая серая зола — даже подпечье, где обычно всю зиму теплились живые угли, отдавало ледяной сыростью. Под матицей тихо покачивались сухие пучки полыни, зверобоя и девясила; на полке ровно стояли глиняные корчаги с солью и льняным семенем; кованый серп лежал не у порога, как положено на ночь Дедов, а посреди дубового стола.

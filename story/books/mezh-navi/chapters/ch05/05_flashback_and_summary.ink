@@ -7,7 +7,7 @@
 ~ location_name = "Взгляд сквозь веретено · Канун Дедов"
 # format: spread
 # bg: nav_boundary_stone
-# music: ash_theme
+# music: nav_yaga
 # chapter: Обратный взгляд
 # subtitle: Ночь, когда Яромир перерезал красную нить
 # unlock_codex: nav_lore_yaga_gate
@@ -29,7 +29,7 @@
 ~ location_name = "Порог Нави у избы"
 # format: dialogue
 # bg: nav_yaga_hut
-# music: ash_theme
+# music: nav_yaga
 # portrait: nav_yaga
 # speaker: Баба-Яга
 # speaker_role: Привратница Межи
@@ -55,7 +55,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_yaga_hut
-# music: ash_theme
+# music: nav_yaga
 
 Я закрыл глаза и отдал в дым печи простое воспоминание — запах тёплой репы и первого снега, когда Яромир впервые научил меня резать бересту. Стало пусто и зябко в висках, зато тяжесть на плечах заметно отступила.
 
@@ -73,7 +73,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_yaga_hut
-# music: ash_theme
+# music: nav_yaga
 
 Я снял с рукава тонкий лоскут полотна и бросил в очаг. Яга кивнула уважительно и открыла заднюю дверь избы — оттуда уже тянуло сухим запахом грозового дуба и далёкого огненного ветра.
 
@@ -89,7 +89,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_yaga_hut
-# music: ash_theme
+# music: nav_yaga
 
 — Я не стану отдавать память ни одному веретену, — ответил я ровно.
 
@@ -101,7 +101,7 @@
 ~ location_name = "Тропа к Дубу Перуна"
 # format: spread
 # bg: nav_perun_oak
-# music: ash_theme
+# music: nav_yaga
 # chapter: Итог Главы V
 # subtitle: Правда Яромира открыта — впереди Калинов мост
 

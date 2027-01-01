@@ -6,7 +6,7 @@
 ~ location_name = "Поляна Лешего"
 # format: dialogue
 # bg: nav_leshy_clearing
-# music: ash_theme
+# music: nav_forest
 # portrait: nav_leshy
 # speaker: Хозяин Пущи (Леший)
 # speaker_role: Сторож лесной межи
@@ -36,7 +36,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_leshy_clearing
-# music: ash_theme
+# music: nav_forest
 
 Я положил на плоский камень край ржаного хлеба и высыпал остатки соли. Не кланялся в землю — просто наклонил голову так, как кланяется сосед соседу.
 
@@ -55,7 +55,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_leshy_clearing
-# music: ash_theme
+# music: nav_forest
 
 — Я не стану врать ни тебе, ни людям, — сказал я твёрдо. — Нить сорвали нашими руками. Зачем — узнаю у посада и у воды. Дай мне дорогу, чтобы вернуть порядок, не проливая крови.
 
@@ -76,7 +76,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_leshy_clearing
-# music: ash_theme
+# music: nav_forest
 
 Леший кивнул медленно и сухо.
 
@@ -94,7 +94,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_leshy_clearing
-# music: ash_theme
+# music: nav_forest
 
 Я чуть приподнял железный нож, не направляя на него, лишь показывая серый блеск.
 

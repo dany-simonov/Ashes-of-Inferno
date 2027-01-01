@@ -7,7 +7,7 @@
 ~ location_name = "Калинов мост"
 # format: narrative
 # bg: nav_kalinov_bridge
-# music: ash_theme
+# music: nav_bridge
 # unlock_codex: nav_place_kalinov_bridge,nav_spirit_zmei
 
 Калинов мост оказался не мраморной аркой из сказок — узкой, почерневшей от огня и мороза гатью из трёх сцепленных калиновых брёвен, висящей над кипящей чёрной Смородиной. Снизу поднимался густой горький жар, пахнущий рябиной, серой и старым пожарищем.
@@ -29,7 +29,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_kalinov_bridge
-# music: ash_theme
+# music: nav_bridge
 
 Белая искра сорвалась с кремня прямо в чёрную воду под мостом. Река взревела, пар ударил в небо, и огненный столб развалился надвое, открывая прямой узкий путь к зимнему берегу.
 
@@ -43,7 +43,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_kalinov_bridge
-# music: ash_theme
+# music: nav_bridge
 
 — Я помню Брячислава. Помню Младу. Помню старика Яромира, — сказал я громко сквозь жар. — Они не зовут нас в огонь — они ждут, что мы не забудем жить.
 
@@ -59,7 +59,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_kalinov_bridge
-# music: ash_theme
+# music: nav_bridge
 
 Я сжал за пазухой знаки, собранные от избы, пущи и омута, и просто шагнул вперёд ровным шагом. Жар обжигал брови, но не тронул кожу: огненный ветер расступался перед тем, кто не нёс внутри злобы.
 
@@ -69,7 +69,7 @@
 ~ location_name = "Зимний берег за Смородиной"
 # format: spread
 # bg: nav_kurgans_winter
-# music: ash_theme
+# music: nav_bridge
 # chapter: Итог Главы VI
 # subtitle: Калинов мост пройден — впереди курганы и выбор конца года
 

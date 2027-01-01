@@ -8,7 +8,7 @@
 ~ level_num = 3
 # format: spread
 # bg: nav_posad
-# music: ash_theme
+# music: nav_posad
 # chapter: Посад и Новая Вера
 # subtitle: Городище Словенск · Дружина, серебро и новая книга
 # unlock_codex: nav_place_posad,nav_lore_posad_era
@@ -27,7 +27,7 @@
 ~ location_name = "Торг Словенска"
 # format: choice
 # bg: nav_posad
-# music: ash_theme
+# music: nav_posad
 
 Куда направиться в Словенске? {ch3_hub_count >= 3:Над посадом ударило вечевое било — пора ответить за всё, что принесла с собой разорванная треба.|Четыре дороги открыты внутри частокола.}
 

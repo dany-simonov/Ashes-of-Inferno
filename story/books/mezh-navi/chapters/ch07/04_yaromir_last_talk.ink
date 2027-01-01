@@ -6,7 +6,7 @@
 ~ location_name = "У Колядного огня · Прощальная беседа"
 # format: dialogue
 # bg: nav_kurgans_winter
-# music: ash_theme
+# music: nav_winter
 # portrait: nav_yaromir
 # speaker: Волхв Яромир
 # speaker_role: Уходящий хранитель погоста

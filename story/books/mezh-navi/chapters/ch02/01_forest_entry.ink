@@ -8,7 +8,7 @@
 ~ level_num = 2
 # format: spread
 # bg: nav_deep_forest
-# music: ash_theme
+# music: nav_forest
 # chapter: Тропа Лешего
 # subtitle: За межевым камнем · Пуща и болота
 # unlock_codex: nav_place_deep_forest,nav_lore_auka,nav_lore_blud
@@ -34,7 +34,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_deep_forest
-# music: ash_theme
+# music: nav_forest
 
 Я быстро снял мокрую сермягу, вывернул её швами наружу и снова запахнул, потуже стянув ремень. Холодная подкладка обожгла плечи, но в воздухе сразу стало легче дышать: чужой голос в папоротнике сбился на сухой смех и рассыпался в мокром ельнике.
 
@@ -48,7 +48,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_deep_forest
-# music: ash_theme
+# music: nav_forest
 
 Я не произнёс ни слова. Просто перешагнул замшелый ствол левой ногой вперёд, прикусил край языка, чтобы не вздохнуть, и пошёл ровно дальше. Сзади ещё раз коротко аукнуло — уже тише и без злости — и стихло.
 
@@ -62,7 +62,7 @@
 ~ clamp_dola()
 # format: narrative
 # bg: nav_deep_forest
-# music: ash_theme
+# music: nav_forest
 
 Я метнул щепоть соли прямо в серый мох и крикнул хрипло:
 

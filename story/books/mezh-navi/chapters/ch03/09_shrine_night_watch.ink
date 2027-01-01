@@ -6,7 +6,7 @@
 ~ location_name = "Костёр дозора над рекой"
 # format: dialogue
 # bg: nav_posad
-# music: ash_theme
+# music: nav_posad
 # portrait: nav_ratibor
 # speaker: Десятник Ратибор
 # speaker_role: Командир охраны волока
@@ -34,7 +34,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_posad
-# music: ash_theme
+# music: nav_posad
 
 Я пожал тяжёлую, пропахшую железом руку десятника и пошёл обратно к площади.
 

@@ -8,7 +8,7 @@
 ~ location_name = "Сенцы избы на Меже"
 # format: dialogue
 # bg: nav_izba_hearth
-# music: ash_theme
+# music: nav_yaga
 # portrait: nav_likho
 # speaker: Лихо Одноглазое
 # speaker_role: Несчастье у порога
@@ -31,7 +31,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_izba_hearth
-# music: ash_theme
+# music: nav_yaga
 
 Я указал на расколотый дубовый брус у порога, куда Яга вставляла железный клин.
 
@@ -50,7 +50,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_izba_hearth
-# music: ash_theme
+# music: nav_yaga
 
 Я выдохнул и мысленно отпустил часть своего тепла — ровно на одну ступень Доли. Лихо проглотило невидимую прядь, сухо крякнуло и отвернулось к стене. Беда не исчезла, но на эту зиму в Берёзовый Бор не пойдёт.
 
@@ -64,7 +64,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_izba_hearth
-# music: ash_theme
+# music: nav_yaga
 
 Я обмотал сухую ветку на стене красной нитью Милады и затянул узел со словом Берегини. Лихо зло скривило рот, но переступить мареновую черту не посмело — осело в темноту за кадкой.
 

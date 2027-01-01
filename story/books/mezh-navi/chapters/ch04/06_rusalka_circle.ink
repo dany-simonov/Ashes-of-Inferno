@@ -6,7 +6,7 @@
 ~ location_name = "Плакучая ива за запрудой"
 # format: narrative
 # bg: nav_water_edge
-# music: ash_theme
+# music: nav_mourning
 # unlock_codex: nav_lore_rusalka_week
 
 Под низкой старой ивой, чьи ветви уже обледенели на кончиках, трава была примята ровным кольцом — там ещё с летней русальной недели не рос ни один сорняк.
@@ -27,7 +27,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_water_edge
-# music: ash_theme
+# music: nav_mourning
 
 Лента мягко качнулась в сыром воздухе. Пение над водой разом стихло — и с берега потянуло запахом сухого клевера и тёплой реки в июле. Ледяная вода у самых сапог больше не пугала.
 
@@ -40,7 +40,7 @@
 ~ clamp_dola()
 # format: narrative
 # bg: nav_water_edge
-# music: ash_theme
+# music: nav_mourning
 
 Одна из теней приблизилась слишком близко — от её мокрой косы дохнуло таким зимним холодом, что у меня заломило зубы.
 

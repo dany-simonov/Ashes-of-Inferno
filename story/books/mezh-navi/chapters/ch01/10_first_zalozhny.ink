@@ -6,7 +6,7 @@
 ~ location_name = "Край крады у оврага"
 # format: narrative
 # bg: nav_boundary_stone
-# music: ash_theme
+# music: nav_mourning
 # unlock_codex: nav_lore_zalozhny
 
 Двое парней Добрыни отступили на шаг, сжимая топоры перед грудью. Даже сам староста побелел под рыжей бородой и невольно прикоснулся к обережному ремню на вороте.
@@ -33,7 +33,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_boundary_stone
-# music: ash_theme
+# music: nav_mourning
 
 Я не стал хвататься ни за нож, ни за топор. Сделал шаг вперёд, отломил край поминального хлеба, прижал к нему щепоть соли и сказал громко, чтобы слышала вся темнота вокруг:
 
@@ -61,7 +61,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_boundary_stone
-# music: ash_theme
+# music: nav_mourning
 
 Я выхватил холодный четырёхгранный гвоздь Слава и, обойдя мертвеца по широкой дуге, с силой вбил железо обухом топора в старый осиновый кол на краю оврага — ровно туда, куда падала его кривая тень от крады.
 
@@ -81,7 +81,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_boundary_stone
-# music: ash_theme
+# music: nav_mourning
 
 Я выдернул из крады горящую берёзовую головню и пошёл прямо на мертвеца, не отводя глаз.
 

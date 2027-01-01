@@ -9,7 +9,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_izba_hearth
-# music: ash_theme
+# music: nav_gusli
 # unlock_codex: nav_lore_birchbark,nav_lore_krada
 
 Я провёл подушечкой большого пальца по свежей бороздке реза. Писало Яромира дрогнуло лишь на последнем слове — «корень». Старик не боялся ни медведя, ни княжьего меча. Значит, у межевого камня он увидел то, чего не ждал даже за тридцать лет учения.
@@ -26,7 +26,7 @@
 ~ rep_obshchina = rep_obshchina + 1
 # format: narrative
 # bg: nav_izba_hearth
-# music: ash_theme
+# music: nav_gusli
 
 Я опустился на колени у самого порога и прищурился в тусклом свете волокового окна. На выметенном добела полу темнели два отпечатка чужих лаптей — слишком узких, мокрых, облепленных рыжим болотным мхом, какой не растёт ближе трёх вёрст от деревни.
 
@@ -40,7 +40,7 @@
 ~ location_name = "Крыльцо избы волхва"
 # format: dialogue
 # bg: nav_village
-# music: ash_theme
+# music: nav_gusli
 # portrait: nav_dobrynya
 # speaker: Староста Добрыня
 # speaker_role: Глава верви Берёзового Бора
@@ -71,7 +71,7 @@
 ~ clamp_prav()
 # format: dialogue
 # bg: nav_village
-# music: ash_theme
+# music: nav_gusli
 # portrait: nav_dobrynya
 # speaker: Староста Добрыня
 # speaker_role: Глава верви Берёзового Бора
@@ -90,7 +90,7 @@
 ~ clamp_prav()
 # format: dialogue
 # bg: nav_village
-# music: ash_theme
+# music: nav_gusli
 # portrait: nav_dobrynya
 # speaker: Староста Добрыня
 # speaker_role: Глава верви Берёзового Бора
@@ -107,7 +107,7 @@
 ~ rep_predki = rep_predki + 1
 # format: dialogue
 # bg: nav_village
-# music: ash_theme
+# music: nav_gusli
 # portrait: nav_dobrynya
 # speaker: Староста Добрыня
 # speaker_role: Глава верви Берёзового Бора

@@ -6,7 +6,7 @@
 ~ location_name = "Чёрный омут"
 # format: dialogue
 # bg: nav_mill_pond
-# music: ash_theme
+# music: nav_mourning
 # portrait: nav_vodyanoy
 # speaker: Водяной
 # speaker_role: Хозяин запруды и глубокой воды
@@ -37,7 +37,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_mill_pond
-# music: ash_theme
+# music: nav_mourning
 
 Я опустил на воду целый край хлеба, перевязанный травяной нитью. Водяной тяжело кивнул, принял дар одной рукой и показал широким пальцем на западный берег, где между чёрными ольхами вилась узкая каменная тропа в туман.
 
@@ -55,7 +55,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_mill_pond
-# music: ash_theme
+# music: nav_mourning
 
 — Я знаю, что сделал Яромир, — сказал я негромко. — И не дам ему платить в одиночку.
 
@@ -75,7 +75,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_mill_pond
-# music: ash_theme
+# music: nav_mourning
 
 Я дёрнул засов бокового шлюза — вода с диким ревом хлынула вниз по руслу. Водяной зарычал низко и горько, опустившись в пену; омут обмелел, открывая дорогу, но новый долг ледяной водой лёг на мои плечи.
 
@@ -85,7 +85,7 @@
 ~ location_name = "Каменная тропа за запрудой"
 # format: spread
 # bg: nav_yaga_hut
-# music: ash_theme
+# music: nav_mourning
 # chapter: Итог Главы IV
 # subtitle: Тайна раскрыта — впереди изба Бабы-Яги
 

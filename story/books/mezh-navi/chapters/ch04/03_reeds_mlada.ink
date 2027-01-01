@@ -8,7 +8,7 @@
 ~ location_name = "Камышовый берег"
 # format: dialogue
 # bg: nav_water_edge
-# music: ash_theme
+# music: nav_mourning
 # portrait: nav_mlada
 # speaker: Млада
 # speaker_role: Неуспокоенная у запруды
@@ -40,7 +40,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_water_edge
-# music: ash_theme
+# music: nav_mourning
 
 Я опустился на мокрую глину, достал из сумы тонкий пучок сухого льна и аккуратно перевязал край её рубахи — так провожают тех, кому не дали сухой могилы. Млада улыбнулась слабо и ровно, сняла с груди тяжёлый медный гребень и вложила его в мою ладонь.
 
@@ -56,7 +56,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_water_edge
-# music: ash_theme
+# music: nav_mourning
 
 Я не стал трогать гребень. Просто прошептал над водой старое прощание и оставил на коряге чистый кусок бересты с её именем. Камыш зашумел тише и мягче.
 

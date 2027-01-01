@@ -6,7 +6,7 @@
 ~ location_name = "Очаг Веданы · Старый рассказ"
 # format: dialogue
 # bg: nav_izba_hearth
-# music: ash_theme
+# music: nav_gusli
 # portrait: nav_vedana
 # speaker: Знахарка Ведана
 # speaker_role: Хранительница лесных трав
@@ -36,7 +36,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_izba_hearth
-# music: ash_theme
+# music: nav_gusli
 
 Горькое тепло сразу разошлось по рукам и шее. Лесной воздух перестал колоть горло.
 

@@ -8,7 +8,7 @@
 ~ level_num = 5
 # format: spread
 # bg: nav_yaga_hut
-# music: ash_theme
+# music: nav_yaga
 # chapter: Изба на Меже
 # subtitle: Привратница Яга, Лихо и веретено Мокоши
 # unlock_codex: nav_place_yaga_hut,nav_char_yaga
@@ -39,7 +39,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_spinning_room
-# music: ash_theme
+# music: nav_yaga
 
 Яга криво улыбнулась одним углом губ — довольная.
 
@@ -54,7 +54,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_spinning_room
-# music: ash_theme
+# music: nav_yaga
 
 — Резкий ты, как гроза в мае, — проворчала старуха, но дверь открыла шире. — Не люблю торопливых, зато не люблю и трусов. Входи. Нить твоего учителя запутана в трёх углах избы.
 
@@ -67,7 +67,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_spinning_room
-# music: ash_theme
+# music: nav_yaga
 
 Яга посмотрела на белую горстку соли на чёрной доске и тихо кивнула.
 

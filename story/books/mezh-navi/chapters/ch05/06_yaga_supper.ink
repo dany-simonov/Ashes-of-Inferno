@@ -6,7 +6,7 @@
 ~ location_name = "Очаг привратницы"
 # format: dialogue
 # bg: nav_izba_hearth
-# music: ash_theme
+# music: nav_gusli
 # portrait: nav_yaga
 # speaker: Баба-Яга
 # speaker_role: Привратница Межи
@@ -34,7 +34,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_izba_hearth
-# music: ash_theme
+# music: nav_gusli
 
 Тепло разошлось по плечам; сонливость и тяжесть дальнего волока отпустили.
 

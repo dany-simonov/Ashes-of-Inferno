@@ -6,7 +6,7 @@
 ~ location_name = "Околица у пастушьей заставы"
 # format: dialogue
 # bg: nav_village
-# music: ash_theme
+# music: nav_autumn
 # portrait: nav_dobrynya
 # speaker: Пастух Микула
 # speaker_role: Сторож стада верви
@@ -35,7 +35,7 @@
 ~ clamp_prav()
 # format: narrative
 # bg: nav_village
-# music: ash_theme
+# music: nav_autumn
 
 — Береги краду до утра, отрок, — крикнул Микула мне вслед. — И не снимай пояса, пока солнце не выйдет над берёзами.
 
