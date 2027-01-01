@@ -116,7 +116,7 @@ export function LibraryScreen({
 
       {/* Центр: типографический двухстрочный логотип слева + полка изданий */}
       <main className="custom-scroll my-auto flex max-h-[calc(100vh-146px)] w-full flex-col justify-center overflow-y-auto py-4">
-        <div className="mx-auto w-full max-w-[1200px]">
+        <div className="mx-auto w-full max-w-[1340px]">
           <div className="mb-8 flex flex-col items-start justify-between gap-5 border-b border-white/[0.12] pb-6 md:flex-row md:items-end">
             <div>
               <h1
@@ -137,7 +137,7 @@ export function LibraryScreen({
           </div>
 
           {/* Редакционная полка книг */}
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {LIBRARY_BOOKS.map((book) => {
               const isReady = book.status === 'ready';
               const coverSrc = book.coverBgKey
@@ -174,6 +174,7 @@ export function LibraryScreen({
                           className={[
                             'h-full w-full object-cover transition duration-700',
                             book.id === 'seventh-octave' ? 'octave-cover-art' : '',
+                            book.id === 'mezh-navi' ? 'nav-cover-art' : '',
                             isReady
                               ? 'opacity-92 group-hover:scale-[1.03] group-hover:opacity-100'
                               : 'opacity-45 grayscale-[0.55]',
@@ -181,6 +182,9 @@ export function LibraryScreen({
                         />
                         {book.id === 'seventh-octave' && (
                           <div className="octave-cover-veil pointer-events-none absolute inset-0" />
+                        )}
+                        {book.id === 'mezh-navi' && (
+                          <div className="nav-cover-veil pointer-events-none absolute inset-0" />
                         )}
                         <div className="absolute inset-0 bg-gradient-to-t from-[#0d1015]/85 via-[#0d1015]/15 to-transparent" />
                       </>
@@ -243,19 +247,19 @@ export function LibraryScreen({
                       </p>
                     </div>
 
-                    <div className="flex items-center justify-between gap-3 border-t border-white/[0.09] pt-3 text-[11px] tracking-[0.08em]">
-                      <div className="flex items-center gap-3 text-[#9da6b3]">
-                        {book.meta && <span>{book.meta}</span>}
+                    <div className="flex items-end justify-between gap-2 border-t border-white/[0.09] pt-3 text-[10.5px] tracking-[0.06em]">
+                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[#9da6b3]">
+                        {book.meta && <span className="whitespace-nowrap">{book.meta}</span>}
                         {book.readTime && (
-                          <span className="inline-flex items-center gap-1 text-[#c9b796]">
-                            <Clock className="h-3 w-3" />
+                          <span className="inline-flex items-center gap-1 whitespace-nowrap text-[#c9b796]">
+                            <Clock className="h-3 w-3 shrink-0" />
                             {book.readTime}
                           </span>
                         )}
                       </div>
 
                       {isReady && (
-                        <span className="inline-flex shrink-0 items-center gap-1 text-[10.5px] font-medium tracking-[0.16em] text-[#e7d4b3] uppercase">
+                        <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[10px] font-medium tracking-[0.14em] text-[#e7d4b3] uppercase">
                           {showSaved ? 'Продолжить' : 'Открыть'}
                           <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                         </span>

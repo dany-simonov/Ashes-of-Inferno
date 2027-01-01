@@ -16,16 +16,24 @@ export function StateDrawer({ open, book = ASHES_BOOK, scene, onClose }: StateDr
 
   const isOctave = book.theme === 'octave';
   const isDescent = book.theme === 'descent';
-  const tone = isOctave ? 'brass' : isDescent ? 'brass' : 'ember';
-  const accentText = isOctave ? 'text-[#c9b27a]' : isDescent ? 'text-[#d4a259]' : 'text-[#c47a44]';
+  const isNav = book.theme === 'nav';
+  const tone = isOctave || isDescent || isNav ? 'brass' : 'ember';
+  const accentText = isOctave
+    ? 'text-[#c9b27a]'
+    : isDescent
+      ? 'text-[#d4a259]'
+      : isNav
+        ? 'text-[#c9a66b]'
+        : 'text-[#c47a44]';
   const bodyStages = book.lore.bodyStages;
   const runeDefs = book.lore.runes;
   const factionDefs = book.lore.factions;
-  const bodyInfo = bodyStages[scene.body] ?? bodyStages[isOctave ? 1 : isDescent ? 3 : 4];
+  const bodyInfo = bodyStages[scene.body] ?? bodyStages[isOctave ? 1 : isDescent || isNav ? 3 : 4];
   const mindInfo = book.lore.getMindStage(scene.ashMind);
   const activeRunes = runeDefs.filter((r) => scene.runes[r.id]).length;
   const taint = scene.extraStats?.taint ?? 0;
   const guilt = scene.extraStats?.guilt ?? 0;
+  const treba = scene.extraStats?.treba ?? 0;
   const bodySegments = isDescent ? [1, 2, 3] : [1, 2, 3, 4];
 
   return (
@@ -66,7 +74,13 @@ export function StateDrawer({ open, book = ASHES_BOOK, scene, onClose }: StateDr
           {/* Основная пара показателей */}
           <section className="space-y-4">
             <h3 className="text-[11px] tracking-[0.22em] text-[#8b8477] uppercase">
-              {isOctave ? 'Чин и согласие' : isDescent ? 'Фонари и масло' : 'Плоть и рассудок'}
+              {isOctave
+                ? 'Чин и согласие'
+                : isDescent
+                  ? 'Фонари и масло'
+                  : isNav
+                    ? 'Доля и граница'
+                    : 'Плоть и рассудок'}
             </h3>
 
             <div className="stone-inset p-4">
@@ -111,7 +125,9 @@ export function StateDrawer({ open, book = ASHES_BOOK, scene, onClose }: StateDr
                       ? 'h-full bg-gradient-to-r from-[#7e8f9e] via-[#c9b27a] to-[#e6ecf2] transition-all duration-500'
                       : isDescent
                         ? 'h-full bg-gradient-to-r from-[#69463c] via-[#c48942] to-[#e6b86a] transition-all duration-500'
-                        : 'h-full bg-gradient-to-r from-[#566b7c] to-[#a7bccd] transition-all duration-500'
+                        : isNav
+                          ? 'h-full bg-gradient-to-r from-[#384d3f] via-[#c9a66b] to-[#a13d3b] transition-all duration-500'
+                          : 'h-full bg-gradient-to-r from-[#566b7c] to-[#a7bccd] transition-all duration-500'
                   }
                   style={{ width: `${scene.ashMind}%` }}
                 />
@@ -120,6 +136,24 @@ export function StateDrawer({ open, book = ASHES_BOOK, scene, onClose }: StateDr
                 {mindInfo.hint}
               </p>
             </div>
+
+            {isNav && (
+              <div className="stone-inset p-4">
+                <div className="flex items-baseline justify-between">
+                  <span className="text-[13px] tracking-[0.06em] text-[#e7e0d3] uppercase">
+                    Требный долг
+                  </span>
+                  <span className="tabular-nums text-[13px] text-[#b85652]">
+                    {treba}
+                  </span>
+                </div>
+                <p className="mt-1.5 font-serif text-[12px] italic text-[#928a7d]">
+                  {treba > 0
+                    ? 'Сорванные или отложенные требы. Духи и предки помнят каждую.'
+                    : 'Перед межевым камнем пока чисто — ни одного невыплаченного зарока.'}
+                </p>
+              </div>
+            )}
 
             {isDescent && (
               <div className="stone-inset p-4">
@@ -190,7 +224,9 @@ export function StateDrawer({ open, book = ASHES_BOOK, scene, onClose }: StateDr
                             ? 'border-[#c9b27a]/65 bg-[#151a22] text-[#e3d0a0]'
                             : isDescent
                               ? 'border-[#d4a259]/65 bg-[#16130e] text-[#e6b86a]'
-                              : 'border-[#c47a44]/65 bg-[#1b1410] text-[#eaac76] rune-glow shadow-[inset_0_0_12px_rgba(196,122,68,0.22)]'
+                              : isNav
+                                ? 'border-[#a13d3b]/65 bg-[#121613] text-[#d9bd88]'
+                                : 'border-[#c47a44]/65 bg-[#1b1410] text-[#eaac76] rune-glow shadow-[inset_0_0_12px_rgba(196,122,68,0.22)]'
                           : 'border-white/10 text-[#575148] rune-carved',
                       ].join(' ')}
                     >
@@ -199,7 +235,7 @@ export function StateDrawer({ open, book = ASHES_BOOK, scene, onClose }: StateDr
                     <div className="min-w-0 flex-1">
                       <div className="flex items-baseline justify-between gap-2">
                         <span className="text-[13px] font-medium text-[#ede6d9]">
-                          {active ? rune.name : isDescent ? 'Не найдено' : 'Спящая печать'}
+                          {active ? rune.name : isDescent || isNav ? 'Не найдено' : 'Спящая печать'}
                         </span>
                         <span className="text-[10px] tracking-[0.1em] text-[#837b6f] uppercase">
                           {rune.origin}

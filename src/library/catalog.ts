@@ -57,4 +57,18 @@ export const LIBRARY_BOOKS: BookDefinition[] = [
     coverBgKey: 'cover_octave',
     saveNamespace: 'seventh_octave_saves_v01',
   },
+  {
+    id: 'mezh-navi',
+    title: 'Межа Нави',
+    genre: 'Славянский фольклор',
+    status: 'ready',
+    statusLabel: 'Доступна',
+    romanIndex: 'IV',
+    meta: '7 концовок',
+    readTime: '~1,5 ч',
+    description:
+      'Поздний X век, канун Осенних Дедов. На межевом камне сорвана треба, старый волхв исчез, и лес впервые не отвечает на зов.',
+    coverBgKey: 'cover_mezh_navi',
+    saveNamespace: 'mezh_navi_saves_v01',
+  },
 ];

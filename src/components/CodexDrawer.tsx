@@ -23,8 +23,15 @@ export function CodexDrawer({
   if (!open) return null;
 
   const entries = book.lore.codex;
-  const tone = book.theme === 'octave' ? 'brass' : 'ember';
-  const accentText = book.theme === 'octave' ? 'text-[#c9b27a]' : 'text-[#c47a44]';
+  const tone = book.theme === 'inferno' ? 'ember' : 'brass';
+  const accentText =
+    book.theme === 'octave'
+      ? 'text-[#c9b27a]'
+      : book.theme === 'descent'
+        ? 'text-[#d4a259]'
+        : book.theme === 'nav'
+          ? 'text-[#c9a66b]'
+          : 'text-[#c47a44]';
   const categories: { id: 'all' | CodexEntry['category']; label: string }[] = [
     { id: 'all', label: book.labels.categoryLabels.all },
     { id: 'world', label: book.labels.categoryLabels.world },

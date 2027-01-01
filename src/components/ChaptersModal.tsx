@@ -21,8 +21,15 @@ export function ChaptersModal({
   onClose,
 }: ChaptersModalProps) {
   if (!open) return null;
-  const tone = book.theme === 'octave' ? 'brass' : 'ember';
-  const accentText = book.theme === 'octave' ? 'text-[#c9b27a]' : 'text-[#c47a44]';
+  const tone = book.theme === 'inferno' ? 'ember' : 'brass';
+  const accentText =
+    book.theme === 'octave'
+      ? 'text-[#c9b27a]'
+      : book.theme === 'descent'
+        ? 'text-[#d4a259]'
+        : book.theme === 'nav'
+          ? 'text-[#c9a66b]'
+          : 'text-[#c47a44]';
 
   return (
     <div

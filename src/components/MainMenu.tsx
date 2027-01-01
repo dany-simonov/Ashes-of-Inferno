@@ -133,7 +133,13 @@ export function MainMenu({
 }: MainMenuProps) {
   const tone = book.theme === 'inferno' ? 'ember' : 'brass';
   const accentText =
-    book.theme === 'octave' ? 'text-[#c9b27a]' : book.theme === 'descent' ? 'text-[#d4a259]' : 'text-[#c47a44]';
+    book.theme === 'octave'
+      ? 'text-[#c9b27a]'
+      : book.theme === 'descent'
+        ? 'text-[#d4a259]'
+        : book.theme === 'nav'
+          ? 'text-[#c9a66b]'
+          : 'text-[#c47a44]';
   const [m0, m1, m2, m3, m4, m5] = book.labels.menuRunes;
   return (
     <div className="main-menu-shell relative z-20 flex h-full w-full flex-col justify-between px-10 py-6 md:px-16 md:py-8 lg:px-24 lg:py-10">

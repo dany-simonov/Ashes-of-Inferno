@@ -18,6 +18,14 @@ import {
   getDescentOilStage,
 } from './firstDescent';
 import {
+  NAV_CHAPTERS,
+  NAV_CODEX_ENTRIES,
+  NAV_DOLA_STAGES,
+  NAV_FACTION_DEFINITIONS,
+  NAV_MARK_DEFINITIONS,
+  getNavPravStage,
+} from './mezhNavi';
+import {
   OCTAVE_CHAPTERS,
   OCTAVE_CODEX_ENTRIES,
   OCTAVE_FACTION_DEFINITIONS,
@@ -72,7 +80,7 @@ export interface BookConfig {
   title: string;
   theme: BookTheme;
   themeClass: string;
-  particleVariant: 'ash' | 'incense' | 'lantern';
+  particleVariant: 'ash' | 'incense' | 'lantern' | 'forest';
   saveNamespace: string;
   menuHeroKey: string;
   menuMusicKey: string;
@@ -359,8 +367,99 @@ export const DESCENT_BOOK: BookConfig = {
   },
 };
 
+export const NAV_BOOK: BookConfig = {
+  id: 'mezh-navi',
+  title: 'Межа Нави',
+  theme: 'nav',
+  themeClass: 'nav-theme',
+  particleVariant: 'forest',
+  saveNamespace: 'mezh_navi_saves_v01',
+  menuHeroKey: 'cover_mezh_navi',
+  menuMusicKey: 'ash_theme',
+  fallbackBgKey: 'nav_village',
+  engineSchema: {
+    defaultBg: 'nav_village',
+    defaultMusic: 'ash_theme',
+    defaultChapterTitle: 'Межа Нави',
+    bodyVar: 'dola',
+    bodyMin: 1,
+    bodyMax: 4,
+    bodyDefault: 3,
+    mindVar: 'prav',
+    mindMin: 0,
+    mindMax: 100,
+    mindDefault: 52,
+    runes: NAV_MARK_DEFINITIONS,
+    factions: NAV_FACTION_DEFINITIONS,
+    extraIntVars: [{ key: 'treba', defaultVal: 0, min: 0, max: 10 }],
+  },
+  loadCompiledStory: async () => {
+    const mod = await import('../../story/books/mezh_navi/compiled.json');
+    return mod.default as Record<string, unknown>;
+  },
+  chapters: NAV_CHAPTERS,
+  lore: {
+    bodyStages: NAV_DOLA_STAGES,
+    getMindStage: getNavPravStage,
+    runes: NAV_MARK_DEFINITIONS,
+    factions: NAV_FACTION_DEFINITIONS,
+    codex: NAV_CODEX_ENTRIES,
+  },
+  labels: {
+    tagline: 'Межа Нави',
+    menuEyebrow: 'Интерактивная книга · Славянский фольклор',
+    menuSubtitle:
+      'Поздняя осень X века. На межевом камне сорвана треба, старый волхв исчез, и лес впервые не отвечает на человеческий зов.',
+    menuTitleLines: ['Межа', 'Нави'],
+    newGameHint: 'Глава I · Осенние Деды',
+    chaptersHint: 'Главы I–VII · Погост, пуща и Навь',
+    codexHint: 'Духи дома и леса, обряды, резы и боги',
+    codexSubtitle: 'Сокрыто в бересте',
+    codexLockedText:
+      'Рез залит мокрой смолой. Запись откроется после встречи у печи, на перекрёстке или в глубине пущи.',
+    levelPrefix: 'Бер.',
+    statPrimaryLabel: 'Доля',
+    statSecondaryLabel: 'Явь ↔ Навь',
+    marksShortLabel: 'знак.',
+    marksTitle: 'Знаки Межи',
+    marksEmptyText: 'Ещё не обретено на пути.',
+    marksSectionLabel: 'Береста и знаки',
+    factionsSectionLabel: 'Силы и требы',
+    factionsEmptyText:
+      'Требы ещё не начаты. Первая миска у порога, разговор со старостой или шаг за межевой камень свяжут твою долю.',
+    settingsSampleText:
+      'Не туши краду, Олесь. Уйдёшь слишком глубоко в Навь — собаки завоют на твой след. Захлопнешь уши в Яви — лес сам постучится в волоковое окно.',
+    particlesLabel: 'Хвоя и искры',
+    particlesDesc: 'Медленная северная взвесь, берестяная пыль и редкие алые искры крады.',
+    spreadRune: '☼',
+    crestGlyphs: '⌂ ⋔ ❀',
+    railGlyphsLeft: ['⌂', '⋔', '❀', '☽', '↯', '☤', '☼'],
+    railGlyphsRight: ['☼', '☤', '↯', '☽', '❀', '⋔', '⌂'],
+    choiceGlyphs: ['⌂', '⋔', '❀', '☽'],
+    menuRunes: ['⌂', '⋔', '❀', '☽', '↯', '☤'],
+    portraitFallbackLabel: 'Лик',
+    dividerRunes: {
+      narrative: '⌂',
+      dialogue: '❀',
+      choice: '⋔',
+      camp: '☼',
+      state: '☤',
+      codex: '☽',
+    },
+    categoryLabels: {
+      all: 'Всё',
+      world: 'Обряды',
+      faction: 'Лица и духи',
+      place: 'Места',
+      rune: 'Знаки',
+    },
+    clearSavesDesc: 'Удалит автосохранение и все три ручных слота «Межи Нави» из браузера.',
+  },
+};
+
 export const PLAYABLE_BOOKS: Record<string, BookConfig> = {
   [ASHES_BOOK.id]: ASHES_BOOK,
   [DESCENT_BOOK.id]: DESCENT_BOOK,
   [OCTAVE_BOOK.id]: OCTAVE_BOOK,
+  [NAV_BOOK.id]: NAV_BOOK,
 };

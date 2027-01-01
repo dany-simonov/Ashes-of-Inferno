@@ -1,7 +1,7 @@
 {
   "name": "ashes-of-inferno",
   "private": true,
-  "version": "3.2.1",
+  "version": "4.0.0",
   "type": "module",
   "scripts": {
     "compile:story": "node scripts/compile-ink.mjs",
@@ -9,11 +9,12 @@
     "build": "npm run compile:story && tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test:engine": "npm run compile:story && node --test tests/engine.test.mjs tests/octave.test.mjs tests/descent.test.mjs",
-    "test:audit": "node tests/graph_audit.mjs && node tests/graph_audit_octave.mjs && node tests/graph_audit_descent.mjs",
+    "test:engine": "npm run compile:story && node --test tests/engine.test.mjs tests/octave.test.mjs tests/descent.test.mjs tests/nav.test.mjs",
+    "test:audit": "node tests/graph_audit.mjs && node tests/graph_audit_octave.mjs && node tests/graph_audit_descent.mjs && node tests/graph_audit_nav.mjs",
     "test:e2e": "node tests/e2e.mjs",
     "test:e2e:octave": "node tests/e2e_octave.mjs",
     "test:e2e:descent": "node tests/e2e_descent.mjs",
+    "test:e2e:nav": "node tests/e2e_nav.mjs",
     "test:matrix": "node tests/e2e_matrix.mjs",
     "test": "npm run test:engine && npm run test:audit && npm run build && npm run test:e2e && npm run test:e2e:octave && npm run test:e2e:descent && npm run test:matrix"
   },

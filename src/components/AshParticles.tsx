@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 interface AshParticlesProps {
   enabled: boolean;
   density?: 'low' | 'normal';
-  variant?: 'ash' | 'dust' | 'incense' | 'lantern';
+  variant?: 'ash' | 'dust' | 'incense' | 'lantern' | 'forest';
 }
 
 export function AshParticles({
@@ -13,10 +13,39 @@ export function AshParticles({
 }: AshParticlesProps) {
   const particles = useMemo(() => {
     const count =
-      density === 'low' ? 18 : variant === 'dust' ? 34 : variant === 'incense' ? 28 : variant === 'lantern' ? 24 : 30;
+      density === 'low'
+        ? 18
+        : variant === 'dust'
+          ? 34
+          : variant === 'incense'
+            ? 28
+            : variant === 'forest'
+              ? 26
+              : variant === 'lantern'
+                ? 24
+                : 30;
     return Array.from({ length: count }, (_, i) => {
       const seed = (i * 9301 + 49297) % 233280;
       const r = (offset: number) => ((seed + offset * 17971) % 233280) / 233280;
+      if (variant === 'forest') {
+        const isRowan = i % 7 === 0;
+        const isBirch = i % 3 === 0;
+        return {
+          id: i,
+          left: `${(r(1) * 100).toFixed(2)}%`,
+          size: isRowan ? 2.4 + r(2) * 1.6 : 1.5 + r(2) * 2.2,
+          duration: 20 + r(3) * 24,
+          delay: -(r(4) * 34),
+          drift: `${((r(5) - 0.5) * 105).toFixed(0)}px`,
+          opacity: isRowan ? 0.42 : isBirch ? 0.24 : 0.14 + r(6) * 0.16,
+          color: isRowan ? '#b84a45' : isBirch ? '#c9a66b' : '#8fa08c',
+          shadow: isRowan
+            ? '0 0 9px rgba(184,74,69,0.58)'
+            : isBirch
+              ? '0 0 7px rgba(201,166,107,0.34)'
+              : '0 0 5px rgba(143,160,140,0.22)',
+        };
+      }
       if (variant === 'lantern') {
         const isBright = i % 5 === 0;
         return {
