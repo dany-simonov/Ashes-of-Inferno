@@ -4,6 +4,12 @@
     "cover_ashes": "./assets/shared/cover_ashes.jpg",
     "cover_first_descent": "./assets/shared/cover_first_descent.jpg",
     "cover_octave": "./assets/shared/cover_octave.jpg",
+    "cover_mezh_navi": "./assets/shared/cover_mezh_navi.jpg",
+    "nav_village": "./assets/books/mezh-navi/places/nav_village.jpg",
+    "nav_izba_hearth": "./assets/books/mezh-navi/places/nav_izba_hearth.jpg",
+    "nav_ovyn": "./assets/books/mezh-navi/places/nav_ovyn.jpg",
+    "nav_bathhouse": "./assets/books/mezh-navi/places/nav_bathhouse.jpg",
+    "nav_boundary_stone": "./assets/books/mezh-navi/places/nav_boundary_stone.jpg",
     "octave_hero": "./assets/books/seventh-octave/places/octave_hero.jpg",
     "octave_scriptorium": "./assets/books/seventh-octave/places/octave_scriptorium.jpg",
     "octave_wax_yard": "./assets/books/seventh-octave/places/octave_wax_yard.jpg",
@@ -364,6 +370,26 @@
       "src": "./assets/books/first-descent/portraits/descent_helda_young.jpg",
       "name": "Юная Хельда",
       "role": "Дочь мастера-каменщика Бьорна"
+    },
+    "nav_dobrynya": {
+      "src": "./assets/books/mezh-navi/portraits/nav_dobrynya.jpg",
+      "name": "Староста Добрыня",
+      "role": "Глава верви Берёзового Бора"
+    },
+    "nav_yaromir": {
+      "src": "./assets/books/mezh-navi/portraits/nav_yaromir.jpg",
+      "name": "Волхв Яромир",
+      "role": "Пропавший хранитель погоста"
+    },
+    "nav_slav": {
+      "src": "./assets/books/mezh-navi/portraits/nav_slav.jpg",
+      "name": "Кузнец Слав",
+      "role": "Огненный мастер Берёзового Бора"
+    },
+    "nav_milada": {
+      "src": "./assets/books/mezh-navi/portraits/nav_milada.jpg",
+      "name": "Бабка Милада",
+      "role": "Старшая плакальщица верви"
     }
   },
   "music": {
