@@ -174,6 +174,7 @@ export function LibraryScreen({
                           className={[
                             'h-full w-full object-cover transition duration-700',
                             book.id === 'seventh-octave' ? 'octave-cover-art' : '',
+                            book.id === 'first-descent' ? 'descent-cover-art' : '',
                             book.id === 'mezh-navi' ? 'nav-cover-art' : '',
                             isReady
                               ? 'opacity-92 group-hover:scale-[1.03] group-hover:opacity-100'
@@ -182,6 +183,9 @@ export function LibraryScreen({
                         />
                         {book.id === 'seventh-octave' && (
                           <div className="octave-cover-veil pointer-events-none absolute inset-0" />
+                        )}
+                        {book.id === 'first-descent' && (
+                          <div className="descent-cover-veil pointer-events-none absolute inset-0" />
                         )}
                         {book.id === 'mezh-navi' && (
                           <div className="nav-cover-veil pointer-events-none absolute inset-0" />
