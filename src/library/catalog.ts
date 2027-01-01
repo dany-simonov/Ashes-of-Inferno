@@ -23,7 +23,7 @@ export const LIBRARY_BOOKS: BookDefinition[] = [
     statusLabel: 'Доступна',
     romanIndex: 'I',
     meta: 'Несколько концовок',
-    readTime: '~2 ч',
+    readTime: '~3 ч',
     description:
       'Человек приходит в себя в сером пепле без имени и памяти. Вокруг — тишина, чужие следы и дорога, с которой не вернуться прежним.',
     coverBgKey: 'cover_ashes',
