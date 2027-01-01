@@ -467,6 +467,14 @@
     "octave_frescobaldi": "./assets/music/octave_frescobaldi.mp3",
     "octave_cello": "./assets/music/octave_cello.mp3",
     "octave_polyphony": "./assets/music/octave_polyphony.mp3",
-    "octave_bells": "./assets/music/octave_bells.mp3"
+    "octave_bells": "./assets/music/octave_bells.mp3",
+    "nav_gusli": "./assets/music/nav_gusli.mp3",
+    "nav_autumn": "./assets/music/nav_autumn.mp3",
+    "nav_forest": "./assets/music/nav_forest.mp3",
+    "nav_mourning": "./assets/music/nav_mourning.mp3",
+    "nav_posad": "./assets/music/nav_posad.mp3",
+    "nav_yaga": "./assets/music/nav_yaga.mp3",
+    "nav_bridge": "./assets/music/nav_bridge.mp3",
+    "nav_winter": "./assets/music/nav_winter.mp3"
   }
 }
