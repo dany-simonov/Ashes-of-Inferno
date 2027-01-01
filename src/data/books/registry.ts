@@ -26,6 +26,14 @@ import {
   getNavPravStage,
 } from './mezhNavi';
 import {
+  RTS_CHAPTERS,
+  RTS_CODEX_ENTRIES,
+  RTS_FACTION_DEFINITIONS,
+  RTS_KEY_DEFINITIONS,
+  RTS_STABILITY_STAGES,
+  getRtsStackStage,
+} from './rightToSign';
+import {
   OCTAVE_CHAPTERS,
   OCTAVE_CODEX_ENTRIES,
   OCTAVE_FACTION_DEFINITIONS,
@@ -80,7 +88,7 @@ export interface BookConfig {
   title: string;
   theme: BookTheme;
   themeClass: string;
-  particleVariant: 'ash' | 'incense' | 'lantern' | 'forest';
+  particleVariant: 'ash' | 'incense' | 'lantern' | 'forest' | 'grid';
   saveNamespace: string;
   menuHeroKey: string;
   menuMusicKey: string;
@@ -457,9 +465,105 @@ export const NAV_BOOK: BookConfig = {
   },
 };
 
+export const RTS_BOOK: BookConfig = {
+  id: 'right-to-sign',
+  title: 'Право Подписи',
+  theme: 'cobalt',
+  themeClass: 'cobalt-theme',
+  particleVariant: 'grid',
+  saveNamespace: 'right_to_sign_saves_v01',
+  menuHeroKey: 'library_hero',
+  menuMusicKey: 'rts_menu',
+  fallbackBgKey: 'library_hero',
+  engineSchema: {
+    defaultBg: 'library_hero',
+    defaultMusic: 'rts_menu',
+    defaultChapterTitle: 'Право Подписи',
+    bodyVar: 'stability',
+    bodyMin: 1,
+    bodyMax: 4,
+    bodyDefault: 3,
+    mindVar: 'stack',
+    mindMin: 0,
+    mindMax: 100,
+    mindDefault: 68,
+    runes: RTS_KEY_DEFINITIONS,
+    factions: RTS_FACTION_DEFINITIONS,
+    extraIntVars: [
+      { key: 'compromat', defaultVal: 0, min: 0, max: 10 },
+      { key: 'bit_a', defaultVal: 0, min: 0, max: 1 },
+      { key: 'bit_b', defaultVal: 0, min: 0, max: 1 },
+      { key: 'bit_c', defaultVal: 0, min: 0, max: 1 },
+    ],
+  },
+  loadCompiledStory: async () => {
+    const mod = await import('../../story/books/right_to_sign/compiled.json');
+    return mod.default as Record<string, unknown>;
+  },
+  chapters: RTS_CHAPTERS,
+  lore: {
+    bodyStages: RTS_STABILITY_STAGES,
+    getMindStage: getRtsStackStage,
+    runes: RTS_KEY_DEFINITIONS,
+    factions: RTS_FACTION_DEFINITIONS,
+    codex: RTS_CODEX_ENTRIES,
+  },
+  labels: {
+    tagline: 'Право Подписи',
+    menuEyebrow: 'Интерактивная книга · Hard Sci-Fi 2222',
+    menuSubtitle:
+      'Орбитальная столица «Зенит-0», 240 статей тех-Кодекса и временный мандат TIER-1 в руках сына, которого совет директоров не ставит ни в грош.',
+    menuTitleLines: ['Право', 'Подписи'],
+    newGameHint: 'Глава I · Каркас 2³ (текст в работе)',
+    chaptersHint: 'Главы I–VIII · Вектор 000..111',
+    codexHint: '240 статей: Хартия, физика орбиты, Луна, Марс, корпорации',
+    codexSubtitle: 'Закрытый сектор реестра',
+    codexLockedText:
+      'Сектор зашифрован по протоколу SLA. Запись раскроется в ходе расследования или после доступа к холодному архиву.',
+    levelPrefix: 'Бит',
+    statPrimaryLabel: 'Стабильность',
+    statSecondaryLabel: 'Белый стек ↔ Офлайн',
+    marksShortLabel: 'ток.',
+    marksTitle: 'Аппаратные токены',
+    marksEmptyText: 'Ещё не активирован в реестре.',
+    marksSectionLabel: 'Кодекс и токены',
+    factionsSectionLabel: 'Пятёрка и компромат',
+    factionsEmptyText:
+      'Линии лобби пока пусты. Первое голосование, сбой или сделка с «Шеврон-0» проявят настоящую цену подписи.',
+    settingsSampleText:
+      'Пинг до «Шеклтона» — секунда двадцать восемь в одну сторону. За это время совет директоров успевает трижды решить, нужна ли им твоя фамилия в протоколе.',
+    particlesLabel: 'Орбитальная взвесь',
+    particlesDesc: 'Тихая цинковая и редкая натриево-янтарная телеметрическая пыль.',
+    spreadRune: '◇',
+    crestGlyphs: '◇ ⊞ ⊘',
+    railGlyphsLeft: ['◇', '⊞', '⊘', '⟁', '⊗', '⌘', '◉'],
+    railGlyphsRight: ['◉', '⌘', '⊗', '⟁', '⊘', '⊞', '◇'],
+    choiceGlyphs: ['◇', '⊞', '⊘', '⟁'],
+    menuRunes: ['◇', '⊞', '⊘', '⟁', '⊗', '⌘'],
+    portraitFallbackLabel: 'ID',
+    dividerRunes: {
+      narrative: '◇',
+      dialogue: '⊞',
+      choice: '⊘',
+      camp: '⟁',
+      state: '⌘',
+      codex: '◉',
+    },
+    categoryLabels: {
+      all: 'Всё',
+      world: 'Хартия и мир',
+      faction: 'Силы и лица',
+      place: 'Станции',
+      rune: 'Токены и стек',
+    },
+    clearSavesDesc: 'Удалит автосохранение и все три ручных слота «Права Подписи» из браузера.',
+  },
+};
+
 export const PLAYABLE_BOOKS: Record<string, BookConfig> = {
   [ASHES_BOOK.id]: ASHES_BOOK,
   [DESCENT_BOOK.id]: DESCENT_BOOK,
   [OCTAVE_BOOK.id]: OCTAVE_BOOK,
   [NAV_BOOK.id]: NAV_BOOK,
+  [RTS_BOOK.id]: RTS_BOOK,
 };

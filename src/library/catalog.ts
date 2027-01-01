@@ -71,4 +71,18 @@ export const LIBRARY_BOOKS: BookDefinition[] = [
     coverBgKey: 'cover_mezh_navi',
     saveNamespace: 'mezh_navi_saves_v01',
   },
+  {
+    id: 'right-to-sign',
+    title: 'Право Подписи',
+    genre: 'Hard Sci-Fi · 2222',
+    status: 'ready',
+    statusLabel: 'Фундамент',
+    romanIndex: 'V',
+    meta: '2³ · 8 финалов',
+    readTime: '240 ст. лора',
+    description:
+      'Орбитальная столица «Зенит-0», Луна «Шеклтон» и Марс «Меридиан-4». Готов лор, 240 статей тех-Кодекса, музыка и каркас 8 глав.',
+    coverBgKey: 'library_hero',
+    saveNamespace: 'right_to_sign_saves_v01',
+  },
 ];

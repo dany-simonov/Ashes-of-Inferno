@@ -31,7 +31,9 @@ export function CodexDrawer({
         ? 'text-[#d4a259]'
         : book.theme === 'nav'
           ? 'text-[#c9a66b]'
-          : 'text-[#c47a44]';
+          : book.theme === 'cobalt'
+            ? 'text-[#8fa6ba]'
+            : 'text-[#c47a44]';
   const categories: { id: 'all' | CodexEntry['category']; label: string }[] = [
     { id: 'all', label: book.labels.categoryLabels.all },
     { id: 'world', label: book.labels.categoryLabels.world },

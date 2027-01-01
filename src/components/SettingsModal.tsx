@@ -35,13 +35,15 @@ export function SettingsModal({
   const [confirmReset, setConfirmReset] = useState(false);
 
   if (!open) return null;
-  const tone = book.theme === 'octave' || book.theme === 'nav' ? 'brass' : 'ember';
+  const tone = book.theme === 'octave' || book.theme === 'nav' || book.theme === 'cobalt' ? 'brass' : 'ember';
   const accentText =
     book.theme === 'octave'
       ? 'text-[#c9b27a]'
       : book.theme === 'nav'
         ? 'text-[#c9a66b]'
-        : 'text-[#c47a44]';
+        : book.theme === 'cobalt'
+          ? 'text-[#8fa6ba]'
+          : 'text-[#c47a44]';
 
   const update = <K extends keyof GameSettings>(key: K, value: GameSettings[K]) => {
     onChange({ ...settings, [key]: value });

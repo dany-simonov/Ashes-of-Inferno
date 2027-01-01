@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 interface AshParticlesProps {
   enabled: boolean;
   density?: 'low' | 'normal';
-  variant?: 'ash' | 'dust' | 'incense' | 'lantern' | 'forest';
+  variant?: 'ash' | 'dust' | 'incense' | 'lantern' | 'forest' | 'grid';
 }
 
 export function AshParticles({
@@ -21,12 +21,33 @@ export function AshParticles({
             ? 28
             : variant === 'forest'
               ? 26
-              : variant === 'lantern'
+              : variant === 'grid'
+                ? 28
+                : variant === 'lantern'
                 ? 24
                 : 30;
     return Array.from({ length: count }, (_, i) => {
       const seed = (i * 9301 + 49297) % 233280;
       const r = (offset: number) => ((seed + offset * 17971) % 233280) / 233280;
+      if (variant === 'grid') {
+        const isAmber = i % 9 === 0;
+        const isBrightZinc = i % 3 === 0;
+        return {
+          id: i,
+          left: `${(r(1) * 100).toFixed(2)}%`,
+          size: isAmber ? 2.2 + r(2) * 1.4 : 1.2 + r(2) * 1.8,
+          duration: 24 + r(3) * 26,
+          delay: -(r(4) * 38),
+          drift: `${((r(5) - 0.5) * 42).toFixed(0)}px`,
+          opacity: isAmber ? 0.44 : isBrightZinc ? 0.24 : 0.12 + r(6) * 0.14,
+          color: isAmber ? '#d48f3e' : isBrightZinc ? '#8fa6ba' : '#64798c',
+          shadow: isAmber
+            ? '0 0 8px rgba(212,143,62,0.58)'
+            : isBrightZinc
+              ? '0 0 6px rgba(143,166,186,0.34)'
+              : 'none',
+        };
+      }
       if (variant === 'forest') {
         const isRowan = i % 7 === 0;
         const isBirch = i % 3 === 0;

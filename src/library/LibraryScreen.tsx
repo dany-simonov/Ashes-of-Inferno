@@ -43,7 +43,7 @@ export function LibraryScreen({
   onSelectBook,
 }: LibraryScreenProps) {
   return (
-    <div className="vault-theme relative z-20 flex h-full w-full flex-col justify-between px-7 py-6 md:px-14 md:py-8 lg:px-20 lg:py-10">
+    <div className="vault-theme relative z-20 flex h-full w-full flex-col justify-between px-7 py-4 md:px-12 md:py-6 lg:px-16 lg:py-7">
       {/* Сдержанное затемнение фона, без глянца и цветных пятен */}
       <div className="vault-scrim pointer-events-none fixed inset-0 -z-10" aria-hidden="true" />
 
@@ -115,16 +115,16 @@ export function LibraryScreen({
       </header>
 
       {/* Центр: типографический двухстрочный логотип слева + полка изданий */}
-      <main className="custom-scroll my-auto flex max-h-[calc(100vh-146px)] w-full flex-col justify-center overflow-y-auto py-4">
-        <div className="mx-auto w-full max-w-[1340px]">
-          <div className="mb-8 flex flex-col items-start justify-between gap-5 border-b border-white/[0.12] pb-6 md:flex-row md:items-end">
+      <main className="custom-scroll my-auto flex max-h-[calc(100vh-116px)] w-full flex-col justify-center overflow-y-auto py-2">
+        <div className="mx-auto w-full max-w-[1440px]">
+          <div className="mb-5 flex flex-col items-start justify-between gap-4 border-b border-white/[0.12] pb-4 md:flex-row md:items-end max-[780px]:mb-3 max-[780px]:pb-3">
             <div>
               <h1
                 className="flex flex-col font-display font-medium uppercase leading-[0.88] tracking-[0.1em] text-[#f2f0ec]"
                 style={{ textShadow: '0 4px 28px rgba(0,0,0,0.65)' }}
               >
-                <span className="text-[48px] sm:text-[64px] lg:text-[76px]">Story</span>
-                <span className="pl-[2px] text-[48px] text-[#d6be96] sm:text-[64px] lg:text-[76px]">
+                <span className="text-[40px] sm:text-[52px] lg:text-[64px]">Story</span>
+                <span className="pl-[2px] text-[40px] text-[#d6be96] sm:text-[52px] lg:text-[64px]">
                   Vault
                 </span>
               </h1>
@@ -137,7 +137,7 @@ export function LibraryScreen({
           </div>
 
           {/* Редакционная полка книг */}
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {LIBRARY_BOOKS.map((book) => {
               const isReady = book.status === 'ready';
               const coverSrc = book.coverBgKey
@@ -165,7 +165,7 @@ export function LibraryScreen({
                   ].join(' ')}
                 >
                   {/* Обложка издания */}
-                  <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/10 bg-[#0b0d11]">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-white/10 bg-[#0b0d11]">
                     {coverSrc ? (
                       <>
                         <img
@@ -176,6 +176,7 @@ export function LibraryScreen({
                             book.id === 'seventh-octave' ? 'octave-cover-art' : '',
                             book.id === 'first-descent' ? 'descent-cover-art' : '',
                             book.id === 'mezh-navi' ? 'nav-cover-art' : '',
+                            book.id === 'right-to-sign' ? 'cobalt-cover-art' : '',
                             isReady
                               ? 'opacity-92 group-hover:scale-[1.03] group-hover:opacity-100'
                               : 'opacity-45 grayscale-[0.55]',
@@ -189,6 +190,9 @@ export function LibraryScreen({
                         )}
                         {book.id === 'mezh-navi' && (
                           <div className="nav-cover-veil pointer-events-none absolute inset-0" />
+                        )}
+                        {book.id === 'right-to-sign' && (
+                          <div className="cobalt-cover-veil pointer-events-none absolute inset-0" />
                         )}
                         <div className="absolute inset-0 bg-gradient-to-t from-[#0d1015]/85 via-[#0d1015]/15 to-transparent" />
                       </>
@@ -217,7 +221,7 @@ export function LibraryScreen({
                   </div>
 
                   {/* Текстовый блок издания */}
-                  <div className="flex flex-1 flex-col justify-between gap-4 p-5">
+                  <div className="flex flex-1 flex-col justify-between gap-2.5 p-3.5">
                     <div>
                       <div className="flex items-center gap-2 text-[10.5px] tracking-[0.16em] text-[#a39a8c] uppercase">
                         <span
@@ -233,7 +237,7 @@ export function LibraryScreen({
                       </div>
                       <h2
                         className={[
-                          'mt-1.5 font-display text-[26px] font-medium uppercase leading-[1.08] tracking-[0.04em]',
+                          'mt-1.5 font-display text-[22px] font-medium uppercase leading-[1.08] tracking-[0.04em]',
                           isReady
                             ? 'text-[#f3f1ed] group-hover:text-[#ebd7b5]'
                             : 'text-[#9ea6b2]',
@@ -243,7 +247,7 @@ export function LibraryScreen({
                       </h2>
                       <p
                         className={[
-                          'mt-2.5 font-serif text-[13.5px] leading-relaxed',
+                          'mt-2 font-serif text-[12.5px] leading-[1.48]',
                           isReady ? 'text-[#c3cad4]' : 'text-[#7c8491]',
                         ].join(' ')}
                       >

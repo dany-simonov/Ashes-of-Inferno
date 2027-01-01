@@ -29,7 +29,9 @@ export function ChaptersModal({
         ? 'text-[#d4a259]'
         : book.theme === 'nav'
           ? 'text-[#c9a66b]'
-          : 'text-[#c47a44]';
+          : book.theme === 'cobalt'
+            ? 'text-[#8fa6ba]'
+            : 'text-[#c47a44]';
 
   return (
     <div

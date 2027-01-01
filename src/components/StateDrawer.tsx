@@ -17,23 +17,30 @@ export function StateDrawer({ open, book = ASHES_BOOK, scene, onClose }: StateDr
   const isOctave = book.theme === 'octave';
   const isDescent = book.theme === 'descent';
   const isNav = book.theme === 'nav';
-  const tone = isOctave || isDescent || isNav ? 'brass' : 'ember';
+  const isCobalt = book.theme === 'cobalt';
+  const tone = isOctave || isDescent || isNav || isCobalt ? 'brass' : 'ember';
   const accentText = isOctave
     ? 'text-[#c9b27a]'
     : isDescent
       ? 'text-[#d4a259]'
       : isNav
         ? 'text-[#c9a66b]'
-        : 'text-[#c47a44]';
+        : isCobalt
+          ? 'text-[#8fa6ba]'
+          : 'text-[#c47a44]';
   const bodyStages = book.lore.bodyStages;
   const runeDefs = book.lore.runes;
   const factionDefs = book.lore.factions;
-  const bodyInfo = bodyStages[scene.body] ?? bodyStages[isOctave ? 1 : isDescent || isNav ? 3 : 4];
+  const bodyInfo = bodyStages[scene.body] ?? bodyStages[isOctave ? 1 : isDescent || isNav || isCobalt ? 3 : 4];
   const mindInfo = book.lore.getMindStage(scene.ashMind);
   const activeRunes = runeDefs.filter((r) => scene.runes[r.id]).length;
   const taint = scene.extraStats?.taint ?? 0;
   const guilt = scene.extraStats?.guilt ?? 0;
   const treba = scene.extraStats?.treba ?? 0;
+  const compromat = scene.extraStats?.compromat ?? 0;
+  const bitA = scene.extraStats?.bit_a ?? 0;
+  const bitB = scene.extraStats?.bit_b ?? 0;
+  const bitC = scene.extraStats?.bit_c ?? 0;
   const bodySegments = isDescent ? [1, 2, 3] : [1, 2, 3, 4];
 
   return (
@@ -80,7 +87,9 @@ export function StateDrawer({ open, book = ASHES_BOOK, scene, onClose }: StateDr
                   ? 'Фонари и масло'
                   : isNav
                     ? 'Доля и граница'
-                    : 'Плоть и рассудок'}
+                    : isCobalt
+                      ? 'Мандат и стек'
+                      : 'Плоть и рассудок'}
             </h3>
 
             <div className="stone-inset p-4">
@@ -127,7 +136,9 @@ export function StateDrawer({ open, book = ASHES_BOOK, scene, onClose }: StateDr
                         ? 'h-full bg-gradient-to-r from-[#69463c] via-[#c48942] to-[#e6b86a] transition-all duration-500'
                         : isNav
                           ? 'h-full bg-gradient-to-r from-[#384d3f] via-[#c9a66b] to-[#a13d3b] transition-all duration-500'
-                          : 'h-full bg-gradient-to-r from-[#566b7c] to-[#a7bccd] transition-all duration-500'
+                          : isCobalt
+                            ? 'h-full bg-gradient-to-r from-[#2c3b49] via-[#8fa6ba] to-[#d48f3e] transition-all duration-500'
+                            : 'h-full bg-gradient-to-r from-[#566b7c] to-[#a7bccd] transition-all duration-500'
                   }
                   style={{ width: `${scene.ashMind}%` }}
                 />
@@ -136,6 +147,35 @@ export function StateDrawer({ open, book = ASHES_BOOK, scene, onClose }: StateDr
                 {mindInfo.hint}
               </p>
             </div>
+
+            {isCobalt && (
+              <div className="stone-inset space-y-3 p-4">
+                <div className="flex items-baseline justify-between">
+                  <span className="text-[13px] tracking-[0.06em] text-[#e7e0d3] uppercase">
+                    Вектор 2³ и компромат
+                  </span>
+                  <span className="font-mono text-[13px] tracking-[0.18em] text-[#8fa6ba]">
+                    {bitA}{bitB}{bitC} · {compromat}/10
+                  </span>
+                </div>
+                <div className="grid grid-cols-3 gap-1.5 font-mono text-[10px] tracking-[0.1em] uppercase">
+                  <div className="border border-white/10 bg-black/30 px-2 py-1 text-center text-[#b7c7d4]">
+                    A: {bitA === 0 ? 'SLA' : 'Хартия'}
+                  </div>
+                  <div className="border border-white/10 bg-black/30 px-2 py-1 text-center text-[#b7c7d4]">
+                    B: {bitB === 0 ? 'Патч' : 'Дамп'}
+                  </div>
+                  <div className="border border-white/10 bg-black/30 px-2 py-1 text-center text-[#b7c7d4]">
+                    C: {bitC === 0 ? 'Зенит' : 'Космос'}
+                  </div>
+                </div>
+                <p className="font-serif text-[12px] italic text-[#929da8]">
+                  {compromat > 0
+                    ? 'Собранный компромат в досье Большой Пятёрки. Четыре удара ведут к импичменту.'
+                    : 'Реестр пока чист: компромата на твой мандат TIER-1 не зафиксировано.'}
+                </p>
+              </div>
+            )}
 
             {isNav && (
               <div className="stone-inset p-4">
@@ -226,7 +266,9 @@ export function StateDrawer({ open, book = ASHES_BOOK, scene, onClose }: StateDr
                               ? 'border-[#d4a259]/65 bg-[#16130e] text-[#e6b86a]'
                               : isNav
                                 ? 'border-[#a13d3b]/65 bg-[#121613] text-[#d9bd88]'
-                                : 'border-[#c47a44]/65 bg-[#1b1410] text-[#eaac76] rune-glow shadow-[inset_0_0_12px_rgba(196,122,68,0.22)]'
+                                : isCobalt
+                                  ? 'border-[#8fa6ba]/65 bg-[#0c1219] text-[#d48f3e]'
+                                  : 'border-[#c47a44]/65 bg-[#1b1410] text-[#eaac76] rune-glow shadow-[inset_0_0_12px_rgba(196,122,68,0.22)]'
                           : 'border-white/10 text-[#575148] rune-carved',
                       ].join(' ')}
                     >
@@ -235,7 +277,7 @@ export function StateDrawer({ open, book = ASHES_BOOK, scene, onClose }: StateDr
                     <div className="min-w-0 flex-1">
                       <div className="flex items-baseline justify-between gap-2">
                         <span className="text-[13px] font-medium text-[#ede6d9]">
-                          {active ? rune.name : isDescent || isNav ? 'Не найдено' : 'Спящая печать'}
+                          {active ? rune.name : isDescent || isNav ? 'Не найдено' : isCobalt ? 'Не активирован' : 'Спящая печать'}
                         </span>
                         <span className="text-[10px] tracking-[0.1em] text-[#837b6f] uppercase">
                           {rune.origin}
