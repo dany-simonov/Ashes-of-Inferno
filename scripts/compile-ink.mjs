@@ -31,6 +31,12 @@ const BOOKS = [
     entry: 'main.ink',
     outFile: path.join(rootDir, 'src', 'story', 'books', 'mezh_navi', 'compiled.json'),
   },
+  {
+    id: 'right-to-sign',
+    storyDir: path.join(rootDir, 'story', 'books', 'right-to-sign'),
+    entry: 'main.ink',
+    outFile: path.join(rootDir, 'src', 'story', 'books', 'right_to_sign', 'compiled.json'),
+  },
 ];
 
 function compileBook(book) {

@@ -475,6 +475,14 @@
     "nav_posad": "./assets/music/nav_posad.mp3",
     "nav_yaga": "./assets/music/nav_yaga.mp3",
     "nav_bridge": "./assets/music/nav_bridge.mp3",
-    "nav_winter": "./assets/music/nav_winter.mp3"
+    "nav_winter": "./assets/music/nav_winter.mp3",
+    "rts_menu": "./assets/music/rts_menu.mp3",
+    "rts_deep": "./assets/music/rts_deep.mp3",
+    "rts_corp": "./assets/music/rts_corp.mp3",
+    "rts_lobby": "./assets/music/rts_lobby.mp3",
+    "rts_pulse": "./assets/music/rts_pulse.mp3",
+    "rts_mars": "./assets/music/rts_mars.mp3",
+    "rts_crisis": "./assets/music/rts_crisis.mp3",
+    "rts_finale": "./assets/music/rts_finale.mp3"
   }
 }
