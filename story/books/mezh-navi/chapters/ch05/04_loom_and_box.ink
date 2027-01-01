@@ -7,7 +7,7 @@
 ~ ch5_hub_count = ch5_hub_count + 1
 ~ location_name = "Стан Мокоши"
 # format: narrative
-# bg: nav_izba_hearth
+# bg: nav_spinning_room
 # music: ash_theme
 # unlock_codex: nav_god_mokosh,nav_lore_spindle
 
@@ -24,7 +24,7 @@
 ~ ch5_hub_count = ch5_hub_count + 1
 ~ location_name = "Ларец у печи"
 # format: narrative
-# bg: nav_izba_hearth
+# bg: nav_spinning_room
 # music: ash_theme
 
 Под широкой лавкой стоял узкий берестяной короб, обтянутый кожей. Внутри лежала старая, рассыпающаяся грамота, вырезанная тридцать зим назад: имена шестнадцати дворов Берёзового Бора — и под ними единственная подпись Яромира, выжженная углём:
@@ -42,7 +42,7 @@
 ~ prav = prav - 3
 ~ clamp_prav()
 # format: narrative
-# bg: nav_izba_hearth
+# bg: nav_spinning_room
 # music: ash_theme
 
 Берестяное солнце согрело ладонь тёплым сухим светом, будто июльский полдень в сосновом бору.

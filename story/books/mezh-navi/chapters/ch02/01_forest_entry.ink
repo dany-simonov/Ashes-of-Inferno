@@ -7,7 +7,7 @@
 ~ location_name = "Вход в тёмную пущу"
 ~ level_num = 2
 # format: spread
-# bg: nav_boundary_stone
+# bg: nav_deep_forest
 # music: ash_theme
 # chapter: Тропа Лешего
 # subtitle: За межевым камнем · Пуща и болота
@@ -33,7 +33,7 @@
 ~ prav = prav - 4
 ~ clamp_prav()
 # format: narrative
-# bg: nav_boundary_stone
+# bg: nav_deep_forest
 # music: ash_theme
 
 Я быстро снял мокрую сермягу, вывернул её швами наружу и снова запахнул, потуже стянув ремень. Холодная подкладка обожгла плечи, но в воздухе сразу стало легче дышать: чужой голос в папоротнике сбился на сухой смех и рассыпался в мокром ельнике.
@@ -47,7 +47,7 @@
 ~ prav = prav - 2
 ~ clamp_prav()
 # format: narrative
-# bg: nav_boundary_stone
+# bg: nav_deep_forest
 # music: ash_theme
 
 Я не произнёс ни слова. Просто перешагнул замшелый ствол левой ногой вперёд, прикусил край языка, чтобы не вздохнуть, и пошёл ровно дальше. Сзади ещё раз коротко аукнуло — уже тише и без злости — и стихло.
@@ -61,7 +61,7 @@
 ~ dola = dola - 1
 ~ clamp_dola()
 # format: narrative
-# bg: nav_boundary_stone
+# bg: nav_deep_forest
 # music: ash_theme
 
 Я метнул щепоть соли прямо в серый мох и крикнул хрипло:

@@ -6,7 +6,7 @@
 ~ ch6_bridge_ready = true
 ~ location_name = "Калинов мост"
 # format: narrative
-# bg: nav_boundary_stone
+# bg: nav_kalinov_bridge
 # music: ash_theme
 # unlock_codex: nav_place_kalinov_bridge,nav_spirit_zmei
 
@@ -28,7 +28,7 @@
 ~ prav = prav + 6
 ~ clamp_prav()
 # format: narrative
-# bg: nav_boundary_stone
+# bg: nav_kalinov_bridge
 # music: ash_theme
 
 Белая искра сорвалась с кремня прямо в чёрную воду под мостом. Река взревела, пар ударил в небо, и огненный столб развалился надвое, открывая прямой узкий путь к зимнему берегу.
@@ -42,7 +42,7 @@
 ~ prav = prav - 4
 ~ clamp_prav()
 # format: narrative
-# bg: nav_boundary_stone
+# bg: nav_kalinov_bridge
 # music: ash_theme
 
 — Я помню Брячислава. Помню Младу. Помню старика Яромира, — сказал я громко сквозь жар. — Они не зовут нас в огонь — они ждут, что мы не забудем жить.
@@ -58,7 +58,7 @@
 ~ prav = prav - 3
 ~ clamp_prav()
 # format: narrative
-# bg: nav_boundary_stone
+# bg: nav_kalinov_bridge
 # music: ash_theme
 
 Я сжал за пазухой знаки, собранные от избы, пущи и омута, и просто шагнул вперёд ровным шагом. Жар обжигал брови, но не тронул кожу: огненный ветер расступался перед тем, кто не нёс внутри злобы.
@@ -68,7 +68,7 @@
 === nav_ch06_summary ===
 ~ location_name = "Зимний берег за Смородиной"
 # format: spread
-# bg: nav_village
+# bg: nav_kurgans_winter
 # music: ash_theme
 # chapter: Итог Главы VI
 # subtitle: Калинов мост пройден — впереди курганы и выбор конца года

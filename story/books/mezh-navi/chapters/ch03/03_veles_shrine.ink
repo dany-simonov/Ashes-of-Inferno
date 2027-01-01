@@ -7,7 +7,7 @@
 ~ ch3_hub_count = ch3_hub_count + 1
 ~ location_name = "Старое капище Велеса"
 # format: narrative
-# bg: nav_boundary_stone
+# bg: nav_veles_shrine
 # music: ash_theme
 # unlock_codex: nav_place_veles_shrine,nav_lore_veles_oath
 
@@ -32,7 +32,7 @@
 ~ prav = prav - 6
 ~ clamp_prav()
 # format: narrative
-# bg: nav_boundary_stone
+# bg: nav_veles_shrine
 # music: ash_theme
 
 Я не стал хвататься за нож — просто шагнул вперёд и поднял старый шнурок с волчьим клыком так, чтобы оба парня увидели желтоватую от времени кость.
@@ -52,7 +52,7 @@
 ~ prav = prav - 2
 ~ clamp_prav()
 # format: narrative
-# bg: nav_boundary_stone
+# bg: nav_veles_shrine
 # music: ash_theme
 
 — Да не мы сами выдумали, — пробормотал младший, пряча взгляд. — Дьяк приходил на рассвете с мешком соли. Сказал, что и в Берёзовом Бору уже сбросили старый горшок — и ничего, не сгорело.
@@ -71,7 +71,7 @@
 ~ prav = prav + 8
 ~ clamp_prav()
 # format: narrative
-# bg: nav_boundary_stone
+# bg: nav_veles_shrine
 # music: ash_theme
 
 Я отошёл в сторону. Топоры глухо застучали по старому дубу; через час вместо столба осталась чёрная куча дымящейся золы. Парни разошлись с облегчёнными лицами, а у меня в груди тяжело дрогнул требный долг — Велес не прощает молчания, когда при тебе рубят его имя.

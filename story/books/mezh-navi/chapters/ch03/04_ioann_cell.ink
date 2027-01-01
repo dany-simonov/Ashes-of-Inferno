@@ -7,9 +7,9 @@
 ~ ch3_hub_count = ch3_hub_count + 1
 ~ location_name = "Келья у деревянной часовни"
 # format: dialogue
-# bg: nav_izba_hearth
+# bg: nav_monk_cell
 # music: ash_theme
-# portrait: nav_yaromir
+# portrait: nav_ioann
 # speaker: Монах Иоанн
 # speaker_role: Книжник новой веры
 # unlock_codex: nav_char_ioann,nav_lore_new_faith
@@ -40,7 +40,7 @@
 ~ prav = prav + 3
 ~ clamp_prav()
 # format: narrative
-# bg: nav_izba_hearth
+# bg: nav_monk_cell
 # music: ash_theme
 
 Мы проговорили почти час. Я рассказывал ему о третьем паре в бане, о Домовом и о хлебе, который держит мир на краю ельника; он отвечал тихо, о милосердии, о едином свете и о том, что живой человек не должен всю жизнь дрожать перед ямой и лесом.
@@ -58,7 +58,7 @@
 ~ prav = prav + 5
 ~ clamp_prav()
 # format: narrative
-# bg: nav_izba_hearth
+# bg: nav_monk_cell
 # music: ash_theme
 
 — Я видел, как он плакал, — тихо добавил монах. — Старик не разрушал мир со зла. Он держал в руке тонкий железный нож и резал старую красную нить так, будто отрезал собственное сердце. Не знаю, от какой беды он вас прятал.
@@ -74,7 +74,7 @@
 ~ prav = prav - 4
 ~ clamp_prav()
 # format: narrative
-# bg: nav_izba_hearth
+# bg: nav_monk_cell
 # music: ash_theme
 
 — Не верю, — отрезал я. — Мой учитель тридцать лет держал Межу. Ищите виноватого в своей келье.

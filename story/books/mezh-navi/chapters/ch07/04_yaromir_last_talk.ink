@@ -5,7 +5,7 @@
 === nav_ch07_yaromir_talk ===
 ~ location_name = "У Колядного огня · Прощальная беседа"
 # format: dialogue
-# bg: nav_izba_hearth
+# bg: nav_kurgans_winter
 # music: ash_theme
 # portrait: nav_yaromir
 # speaker: Волхв Яромир

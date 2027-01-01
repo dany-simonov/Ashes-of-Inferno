@@ -5,7 +5,7 @@
 === nav_ch02_summary ===
 ~ location_name = "Выход из пущи к посаду"
 # format: spread
-# bg: nav_village
+# bg: nav_posad
 # music: ash_theme
 # chapter: Итог Главы II
 # subtitle: Тропа Лешего пройдена — впереди Словенск

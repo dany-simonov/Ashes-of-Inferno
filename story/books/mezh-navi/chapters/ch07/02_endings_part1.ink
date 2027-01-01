@@ -8,7 +8,7 @@
 ~ ch7_final_rite = "border"
 ~ location_name = "Финал I / VII · Тихая Межа"
 # format: narrative
-# bg: nav_boundary_stone
+# bg: nav_end_border
 # music: ash_theme
 
 Я зачерпнул две полные горсти снега и смешал их с горячей золой Колядного костра. Подошёл к крайнему камню, провёл ровную черту — не железом, а старой берестой — и положил по обе её стороны по ломтю хлеба. Один на восток, к тёмному ельнику. Один на запад, к тёплым дымам людей.
@@ -29,7 +29,7 @@
 === nav_end_border_3 ===
 ~ game_completed = true
 # format: spread
-# bg: nav_boundary_stone
+# bg: nav_end_border
 # music: ash_theme
 # chapter: Тихая Межа
 # subtitle: Финал I из VII · Равновесие Яви и Нави
@@ -47,7 +47,7 @@
 ~ ch7_final_rite = "forest"
 ~ location_name = "Финал II / VII · Зов Пущи"
 # format: narrative
-# bg: nav_boundary_stone
+# bg: nav_end_forest
 # music: ash_theme
 
 Я достал Кривую ветку Лешего и опустил её прямо в середину костра. Дерево не сгорело — только зазеленело на миг тёплой хвоей, и ветер с пущи бережно унёс дым в самую глушь. Яромир понял без слов и молча протянул мне свой старый серп на память о доме.
@@ -56,7 +56,7 @@
 
 === nav_end_forest_2 ===
 # format: narrative
-# bg: nav_bathhouse
+# bg: nav_end_forest
 # music: ash_theme
 
 Берёзовый Бор не забыл своего ученика. Через три года погост ещё ставил лишнюю корку хлеба у межевого камня — и те, кто шёл по волоку без злобы, всегда находили сухую гать. А те, кто приходил с княжьими топорами рубить старые ели, вдруг слышали из тумана тихий знакомый голос и поворачивали коней назад.
@@ -66,7 +66,7 @@
 === nav_end_forest_3 ===
 ~ game_completed = true
 # format: spread
-# bg: nav_boundary_stone
+# bg: nav_end_forest
 # music: ash_theme
 # chapter: Зов Пущи
 # subtitle: Финал II из VII · Новый сторож леса
@@ -84,7 +84,7 @@
 ~ ch7_final_rite = "cross"
 ~ location_name = "Финал III / VII · Серебро и Крест"
 # format: narrative
-# bg: nav_village
+# bg: nav_end_cross
 # music: ash_theme
 
 На рассвете я вышел с холма навстречу дружине Ратибора и монаху Иоанну. Не со злобой — с ясным пониманием, что мир уже качнулся в сторону больших городов, письменных законов и каменных церквей. Иоанн молча принял мою руку; тиун Всеволод пообещал Берёзовому Бору мир и льготную дань на семь зим.
@@ -93,7 +93,7 @@
 
 === nav_end_cross_2 ===
 # format: narrative
-# bg: nav_village
+# bg: nav_end_cross
 # music: ash_theme
 
 Через десять лет над Берёзовым Бором поднялся светлый бревенчатый купол с крестом. Но старые бабы всё так же ставили под печь блюдце молока, а у оврага никто не мылся в третий пар: новое слово легло поверх старого, но не смогло вырвать корни из мокрой земли.
@@ -103,7 +103,7 @@
 === nav_end_cross_3 ===
 ~ game_completed = true
 # format: spread
-# bg: nav_village
+# bg: nav_end_cross
 # music: ash_theme
 # chapter: Серебро и Крест
 # subtitle: Финал III из VII · Новая вера и сохранённые люди
@@ -121,7 +121,7 @@
 ~ ch7_final_rite = "oak"
 ~ location_name = "Финал IV / VII · Дубовая Клятва"
 # format: narrative
-# bg: nav_boundary_stone
+# bg: nav_end_oak
 # music: ash_theme
 
 Я поднял Громовую стрелу над головой и ударил ею о серый камень. Над зимним полем прогрохотал небывалый январский гром — лошади дружины шарахнулись в сугробы, и сам тиун Всеволод впервые перекрестил лоб от страха перед живой землёй.
@@ -130,7 +130,7 @@
 
 === nav_end_oak_2 ===
 # format: narrative
-# bg: nav_boundary_stone
+# bg: nav_end_oak
 # music: ash_theme
 
 Берёзовый Бор отстоял свои курганы, свой овин и своё капище Велеса — но за эту победу заплатили кровью и суровой зимой в осаде. Десять лет спустя по всему северному волоку ходили сказы о нерушимой лесной верви, к которой княжьи люди боятся подходить без соли и белого полотна.
@@ -140,7 +140,7 @@
 === nav_end_oak_3 ===
 ~ game_completed = true
 # format: spread
-# bg: nav_boundary_stone
+# bg: nav_end_oak
 # music: ash_theme
 # chapter: Дубовая Клятва
 # subtitle: Финал IV из VII · Гроза над капищем

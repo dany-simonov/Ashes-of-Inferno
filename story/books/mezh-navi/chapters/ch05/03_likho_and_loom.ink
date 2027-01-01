@@ -9,7 +9,7 @@
 # format: dialogue
 # bg: nav_izba_hearth
 # music: ash_theme
-# portrait: nav_milada
+# portrait: nav_likho
 # speaker: Лихо Одноглазое
 # speaker_role: Несчастье у порога
 # unlock_codex: nav_spirit_likho

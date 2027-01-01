@@ -5,7 +5,7 @@
 === nav_ch04_rusalka_circle ===
 ~ location_name = "Плакучая ива за запрудой"
 # format: narrative
-# bg: nav_bathhouse
+# bg: nav_water_edge
 # music: ash_theme
 # unlock_codex: nav_lore_rusalka_week
 
@@ -26,7 +26,7 @@
 ~ prav = prav - 4
 ~ clamp_prav()
 # format: narrative
-# bg: nav_bathhouse
+# bg: nav_water_edge
 # music: ash_theme
 
 Лента мягко качнулась в сыром воздухе. Пение над водой разом стихло — и с берега потянуло запахом сухого клевера и тёплой реки в июле. Ледяная вода у самых сапог больше не пугала.
@@ -39,7 +39,7 @@
 ~ dola = dola - 1
 ~ clamp_dola()
 # format: narrative
-# bg: nav_bathhouse
+# bg: nav_water_edge
 # music: ash_theme
 
 Одна из теней приблизилась слишком близко — от её мокрой косы дохнуло таким зимним холодом, что у меня заломило зубы.

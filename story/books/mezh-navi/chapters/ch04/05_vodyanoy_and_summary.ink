@@ -5,9 +5,9 @@
 === nav_ch04_vodyanoy_entry ===
 ~ location_name = "Чёрный омут"
 # format: dialogue
-# bg: nav_bathhouse
+# bg: nav_mill_pond
 # music: ash_theme
-# portrait: nav_dobrynya
+# portrait: nav_vodyanoy
 # speaker: Водяной
 # speaker_role: Хозяин запруды и глубокой воды
 # unlock_codex: nav_spirit_vodyanoy,nav_lore_water_pact
@@ -36,7 +36,7 @@
 ~ prav = prav - 4
 ~ clamp_prav()
 # format: narrative
-# bg: nav_bathhouse
+# bg: nav_mill_pond
 # music: ash_theme
 
 Я опустил на воду целый край хлеба, перевязанный травяной нитью. Водяной тяжело кивнул, принял дар одной рукой и показал широким пальцем на западный берег, где между чёрными ольхами вилась узкая каменная тропа в туман.
@@ -54,7 +54,7 @@
 ~ prav = prav - 6
 ~ clamp_prav()
 # format: narrative
-# bg: nav_bathhouse
+# bg: nav_mill_pond
 # music: ash_theme
 
 — Я знаю, что сделал Яромир, — сказал я негромко. — И не дам ему платить в одиночку.
@@ -74,7 +74,7 @@
 ~ prav = prav + 8
 ~ clamp_prav()
 # format: narrative
-# bg: nav_bathhouse
+# bg: nav_mill_pond
 # music: ash_theme
 
 Я дёрнул засов бокового шлюза — вода с диким ревом хлынула вниз по руслу. Водяной зарычал низко и горько, опустившись в пену; омут обмелел, открывая дорогу, но новый долг ледяной водой лёг на мои плечи.
@@ -84,7 +84,7 @@
 === nav_ch04_summary ===
 ~ location_name = "Каменная тропа за запрудой"
 # format: spread
-# bg: nav_boundary_stone
+# bg: nav_yaga_hut
 # music: ash_theme
 # chapter: Итог Главы IV
 # subtitle: Тайна раскрыта — впереди изба Бабы-Яги

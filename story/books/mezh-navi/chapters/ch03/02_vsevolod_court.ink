@@ -9,7 +9,7 @@
 # format: dialogue
 # bg: nav_izba_hearth
 # music: ash_theme
-# portrait: nav_dobrynya
+# portrait: nav_vsevolod
 # speaker: Тиун Всеволод
 # speaker_role: Управитель княжьего посада
 # unlock_codex: nav_char_vsevolod,nav_lore_dan

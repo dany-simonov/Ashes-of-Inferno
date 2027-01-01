@@ -7,7 +7,7 @@
 ~ location_name = "Холм Перуна над рекой Смородиной"
 ~ level_num = 6
 # format: spread
-# bg: nav_boundary_stone
+# bg: nav_perun_oak
 # music: ash_theme
 # chapter: Дуб и Калинов мост
 # subtitle: Схождение сил перед зимним сломом
@@ -33,7 +33,7 @@
 ~ prav = prav + 2
 ~ clamp_prav()
 # format: narrative
-# bg: nav_boundary_stone
+# bg: nav_perun_oak
 # music: ash_theme
 
 Мужики Берёзового Бора сомкнули плечи вокруг дуба — с простыми топорами и горящими смоляными факелами. Добрыня кивнул коротко и твёрдо: «Вервь своего не бросает».
@@ -47,7 +47,7 @@
 ~ prav = prav - 4
 ~ clamp_prav()
 # format: narrative
-# bg: nav_boundary_stone
+# bg: nav_perun_oak
 # music: ash_theme
 
 Ведана и лесные старики ударили в сухие деревянные колотушки. Старый голос земли поднялся навстречу ветру — чистый, суровый, без страха.
@@ -60,7 +60,7 @@
 ~ prav = prav + 6
 ~ clamp_prav()
 # format: narrative
-# bg: nav_boundary_stone
+# bg: nav_perun_oak
 # music: ash_theme
 
 Десятник Ратибор шагнул вперёд со щитом; рядом тихо опустил голову монах Иоанн, сжимая в руке деревянный крест. Даже те, кто ещё вчера спорил, сегодня держали одну черту перед бездной.
@@ -73,7 +73,7 @@
 ~ prav = prav - 6
 ~ clamp_prav()
 # format: narrative
-# bg: nav_boundary_stone
+# bg: nav_perun_oak
 # music: ash_theme
 
 Тёмный ельник вздохнул разом, и вокруг холма поднялась густая стена инея. Леший вышел на шаг из тени — старый порядок пущи встал за моей спиной.

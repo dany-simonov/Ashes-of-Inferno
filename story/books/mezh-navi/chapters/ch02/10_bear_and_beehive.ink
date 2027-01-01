@@ -5,7 +5,7 @@
 === nav_ch02_bort_entry ===
 ~ location_name = "Сосна со старой бортью"
 # format: narrative
-# bg: nav_boundary_stone
+# bg: nav_deep_forest
 # music: ash_theme
 # unlock_codex: nav_lore_bort
 
@@ -25,7 +25,7 @@
 ~ prav = prav - 4
 ~ clamp_prav()
 # format: narrative
-# bg: nav_boundary_stone
+# bg: nav_deep_forest
 # music: ash_theme
 
 Я молча положил дар на плоский корень и поклонился следу, не произнося запретного слова. Лес сразу стал тише и мягче — будто кто-то тяжёлый отошёл за дальнюю ель, освобождая тропу.
@@ -37,7 +37,7 @@
 ~ prav = prav + 3
 ~ clamp_prav()
 # format: narrative
-# bg: nav_boundary_stone
+# bg: nav_deep_forest
 # music: ash_theme
 
 Я подобрал с земли чистый тёплый кусок воска — в Словенске за него всегда дадут хлеба или доброго слова у торга.

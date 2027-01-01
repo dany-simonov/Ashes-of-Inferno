@@ -8,7 +8,7 @@
 ~ ch7_final_rite = "veles"
 ~ location_name = "Финал V / VII · Чёрный Хлеб"
 # format: narrative
-# bg: nav_ovyn
+# bg: nav_end_veles
 # music: ash_theme
 
 Я высыпал на снег последний остаток зерна из сумы, положил рядом Волчий клык Велеса и прямо произнёс новую меру: пусть вся недоля, что копилась под погостом тридцать зим, сядет на меня одного — а шестнадцать изб Берёзового Бора получат тихий век и полный закром.
@@ -17,7 +17,7 @@
 
 === nav_end_veles_2 ===
 # format: narrative
-# bg: nav_ovyn
+# bg: nav_end_veles
 # music: ash_theme
 
 Сделка сработала без единого лишнего слова. Ни один ребёнок в погосте не заболел той зимой; рожь следующим летом выросла в человеческий рост. Лишь я один поседел в двадцать один год — и на левой ладони навсегда остался холодный след чёрного хлеба, не таявший даже у самой горячей печи.
@@ -27,7 +27,7 @@
 === nav_end_veles_3 ===
 ~ game_completed = true
 # format: spread
-# bg: nav_ovyn
+# bg: nav_end_veles
 # music: ash_theme
 # chapter: Чёрный Хлеб
 # subtitle: Финал V из VII · Платить за всех одному
@@ -45,7 +45,7 @@
 ~ ch7_final_rite = "bridge"
 ~ location_name = "Финал VI / VII · Калинов Мост"
 # format: narrative
-# bg: nav_boundary_stone
+# bg: nav_end_bridge
 # music: ash_theme
 
 Когда Колядный огонь осел до ровных красных углей, Яромир встал и позвал меня за собой — выше по склону, за седьмой курган, туда, где кончаются зимние тени и начинается свет без холода. Я оставил свой серп и бересту у камня, вложил Берестяное солнце за пазуху и шагнул следом за учителем.
@@ -54,7 +54,7 @@
 
 === nav_end_bridge_2 ===
 # format: narrative
-# bg: nav_boundary_stone
+# bg: nav_end_bridge
 # music: ash_theme
 
 Утром Добрыня с бабкой Миладой нашли у потухшего костра лишь два парных следа, уходящих вверх по белому склону и обрывающихся на самой вершине. С тех пор каждую осень на Деды в Берёзовом Бору ставили две лишних миски кутьи — для старого волхва и его верного ученика.
@@ -64,7 +64,7 @@
 === nav_end_bridge_3 ===
 ~ game_completed = true
 # format: spread
-# bg: nav_boundary_stone
+# bg: nav_end_bridge
 # music: ash_theme
 # chapter: Калинов Мост
 # subtitle: Финал VI из VII · Уход к роду
@@ -82,7 +82,7 @@
 ~ ch7_final_rite = "root"
 ~ location_name = "Финал VII / VII · Живой Корень"
 # format: narrative
-# bg: nav_izba_hearth
+# bg: nav_end_root
 # music: ash_theme
 
 Я не стал произносить ни великих клятв, ни проклятий. Просто поднял Яромира под локоть и сказал: «Пойдём домой, старик. Надо растопить печь, поправить заслонку и накормить Домового. Всё остальное решит весна».
@@ -93,7 +93,7 @@
 
 === nav_end_root_2 ===
 # format: narrative
-# bg: nav_izba_hearth
+# bg: nav_end_root
 # music: ash_theme
 
 С тех пор я жил без громкой славы: варил отвары от лихорадки, чинил замки в овине, мирил соседей и раз в год чистил красную нить на межевом камне. Уходили старые князья, приходили новые книги — а маленький тёплый дом у ельника всё дымил ровным берёзовым дымом.
@@ -103,7 +103,7 @@
 === nav_end_root_3 ===
 ~ game_completed = true
 # format: spread
-# bg: nav_izba_hearth
+# bg: nav_end_root
 # music: ash_theme
 # chapter: Живой Корень
 # subtitle: Финал VII из VII · Простая жизнь у живого огня
@@ -118,7 +118,7 @@
 === nav_book_done ===
 ~ location_name = "Книга IV завершена"
 # format: spread
-# bg: nav_village
+# bg: nav_kurgans_winter
 # music: ash_theme
 # chapter: Межа Нави
 # subtitle: Конец пути · Спасибо за чтение

@@ -5,9 +5,9 @@
 === nav_ch02_leshy_entry ===
 ~ location_name = "Поляна Лешего"
 # format: dialogue
-# bg: nav_boundary_stone
+# bg: nav_leshy_clearing
 # music: ash_theme
-# portrait: nav_yaromir
+# portrait: nav_leshy
 # speaker: Хозяин Пущи (Леший)
 # speaker_role: Сторож лесной межи
 # unlock_codex: nav_spirit_leshy,nav_place_leshy_clearing
@@ -35,7 +35,7 @@
 ~ prav = prav - 5
 ~ clamp_prav()
 # format: narrative
-# bg: nav_boundary_stone
+# bg: nav_leshy_clearing
 # music: ash_theme
 
 Я положил на плоский камень край ржаного хлеба и высыпал остатки соли. Не кланялся в землю — просто наклонил голову так, как кланяется сосед соседу.
@@ -54,7 +54,7 @@
 ~ prav = prav - 4
 ~ clamp_prav()
 # format: narrative
-# bg: nav_boundary_stone
+# bg: nav_leshy_clearing
 # music: ash_theme
 
 — Я не стану врать ни тебе, ни людям, — сказал я твёрдо. — Нить сорвали нашими руками. Зачем — узнаю у посада и у воды. Дай мне дорогу, чтобы вернуть порядок, не проливая крови.
@@ -75,7 +75,7 @@
 ~ prav = prav + 2
 ~ clamp_prav()
 # format: narrative
-# bg: nav_boundary_stone
+# bg: nav_leshy_clearing
 # music: ash_theme
 
 Леший кивнул медленно и сухо.
@@ -93,7 +93,7 @@
 ~ prav = prav + 8
 ~ clamp_prav()
 # format: narrative
-# bg: nav_boundary_stone
+# bg: nav_leshy_clearing
 # music: ash_theme
 
 Я чуть приподнял железный нож, не направляя на него, лишь показывая серый блеск.

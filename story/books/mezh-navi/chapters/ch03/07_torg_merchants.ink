@@ -5,7 +5,7 @@
 === nav_ch03_torg_entry ===
 ~ location_name = "Торговый ряд Словенска"
 # format: narrative
-# bg: nav_village
+# bg: nav_posad
 # music: ash_theme
 # unlock_codex: nav_lore_volok
 
@@ -25,7 +25,7 @@
 ~ prav = prav + 3
 ~ clamp_prav()
 # format: narrative
-# bg: nav_village
+# bg: nav_posad
 # music: ash_theme
 
 Старший смолокур прищурился и вытер ладонь о фартук.

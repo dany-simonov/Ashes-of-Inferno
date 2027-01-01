@@ -7,7 +7,7 @@
 ~ ch2_hub_count = ch2_hub_count + 1
 ~ location_name = "Чёрная гать"
 # format: narrative
-# bg: nav_bathhouse
+# bg: nav_swamp
 # music: ash_theme
 # unlock_codex: nav_place_swamp,nav_spirit_bolotnik
 
@@ -30,7 +30,7 @@
 ~ prav = prav - 5
 ~ clamp_prav()
 # format: narrative
-# bg: nav_bathhouse
+# bg: nav_swamp
 # music: ash_theme
 
 Я снял с пояса запасную медную пряжку и тихо опустил в чёрную воду у кочки. Пузыри разом схлынули; тяжёлое бревно под поверхностью мягко опустилось на дно. Посох Яромира подался легко, почти сам лёг мне в руку — и на его нижнем конце я увидел вязкий след чужой речной тины, не болотной, а мельничной.
@@ -45,7 +45,7 @@
 ~ prav = prav - 7
 ~ clamp_prav()
 # format: narrative
-# bg: nav_bathhouse
+# bg: nav_swamp
 # music: ash_theme
 
 Я наклонился к самой воде и произнёс старую меру реки — не угрозу, а память о тех, кто держит гать сухой. Болотник долго не отвечал, потом тяжёлая волна хлестнула мне по колену, обжигая ледяной гнилью. Посох я вытащил, но в груди сразу осела тяжёлая ломота.
@@ -56,7 +56,7 @@
 ~ prav = prav + 4
 ~ clamp_prav()
 # format: narrative
-# bg: nav_bathhouse
+# bg: nav_swamp
 # music: ash_theme
 
 Я не стал спорить с водой. Поклонился трясине и вернулся назад по скользким брёвнам: иногда целые ноги важнее чужой палки. Позади тихо булькнуло — болото снова уснуло.

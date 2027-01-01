@@ -5,7 +5,7 @@
 === nav_ch05_sirin_well ===
 ~ location_name = "Ледяной колодец за избой"
 # format: narrative
-# bg: nav_boundary_stone
+# bg: nav_yaga_hut
 # music: ash_theme
 # unlock_codex: nav_spirit_sirin
 
@@ -24,7 +24,7 @@
 ~ prav = prav + 3
 ~ clamp_prav()
 # format: narrative
-# bg: nav_boundary_stone
+# bg: nav_yaga_hut
 # music: ash_theme
 
 Я резко отвернулся от чёрной воды и сжал за пазухой бересту с резами учителя. Пение оборвалось на полуслове; серая птица молча взмахнула крыльями и растворилась в инее над лесом.
@@ -36,7 +36,7 @@
 ~ prav = prav - 4
 ~ clamp_prav()
 # format: narrative
-# bg: nav_boundary_stone
+# bg: nav_yaga_hut
 # music: ash_theme
 
 Я не закрыл уши — просто стоял и слушал, вспоминая всех, кто ушёл. Когда последняя нота погасла, глаза были влажными от мороза, но сердце оставалось твёрдым.

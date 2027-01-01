@@ -7,7 +7,7 @@
 ~ ch4_hub_count = ch4_hub_count + 1
 ~ location_name = "Дубовые щиты плотины"
 # format: narrative
-# bg: nav_boundary_stone
+# bg: nav_water_edge
 # music: ash_theme
 
 На самой кромке мокрых дубовых щитов, застряв между свай, темнел знакомый обрывок красной шерстяной нити и половина разбитого глиняного горшка из Берёзового Бора.

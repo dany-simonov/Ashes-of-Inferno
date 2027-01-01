@@ -686,7 +686,7 @@ export const NAV_CHAPTERS: ChapterDefinition[] = [
     subtitle: 'Пуща · Болото и хозяин леса',
     teaser: 'Аука, Блуд, землянка травницы Веданы, Болотник, Полудница и торг с Лешим за Кривую ветку.',
     knot: 'nav_ch02_opening',
-    bgKey: 'nav_boundary_stone',
+    bgKey: 'nav_deep_forest',
     preset: {
       level_num: 2,
       chapter_title: 'Глава II · Тропа Лешего',
@@ -717,7 +717,7 @@ export const NAV_CHAPTERS: ChapterDefinition[] = [
     subtitle: 'Словенск · Дружина и книга',
     teaser: 'Тиун Всеволод, десятник Ратибор, монах Иоанн, защита капища Велеса и Укус Требы № 2.',
     knot: 'nav_ch03_opening',
-    bgKey: 'nav_village',
+    bgKey: 'nav_posad',
     preset: {
       level_num: 3,
       chapter_title: 'Глава III · Посад и Новая Вера',
@@ -748,7 +748,7 @@ export const NAV_CHAPTERS: ChapterDefinition[] = [
     subtitle: 'Запруда · Правда о нити',
     teaser: 'Застывшая мельница, утопленница Млада, Медный гребень и истина о поступке Яромира.',
     knot: 'nav_ch04_opening',
-    bgKey: 'nav_bathhouse',
+    bgKey: 'nav_mill_pond',
     preset: {
       level_num: 4,
       chapter_title: 'Глава IV · Омут Водяного',
@@ -779,7 +779,7 @@ export const NAV_CHAPTERS: ChapterDefinition[] = [
     subtitle: 'Баба-Яга · Веретено Мокоши',
     teaser: 'Порог привратницы, Лихо Одноглазое, обратный взгляд в канун Дедов и Укус Требы № 3.',
     knot: 'nav_ch05_opening',
-    bgKey: 'nav_izba_hearth',
+    bgKey: 'nav_yaga_hut',
     preset: {
       level_num: 5,
       chapter_title: 'Глава V · Изба на Меже',
@@ -810,7 +810,7 @@ export const NAV_CHAPTERS: ChapterDefinition[] = [
     subtitle: 'Смородина · Огненный Змей',
     teaser: 'Схождение четырёх сил у дуба Перуна, Громовая стрела, Укус Требы № 4 и переход через огонь.',
     knot: 'nav_ch06_opening',
-    bgKey: 'nav_boundary_stone',
+    bgKey: 'nav_perun_oak',
     preset: {
       level_num: 6,
       chapter_title: 'Глава VI · Дуб и Калинов мост',
@@ -841,7 +841,7 @@ export const NAV_CHAPTERS: ChapterDefinition[] = [
     subtitle: 'Курганы · Семь финалов',
     teaser: 'Колядный костёр у семи курганов, встреча с Яромиром и семь полноценных концовок «Межи Нави».',
     knot: 'nav_ch07_opening',
-    bgKey: 'nav_boundary_stone',
+    bgKey: 'nav_kurgans_winter',
     preset: {
       level_num: 7,
       chapter_title: 'Глава VII · Зимний Слом',

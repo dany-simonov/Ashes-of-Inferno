@@ -7,7 +7,7 @@
 ~ ch2_hub_count = ch2_hub_count + 1
 ~ location_name = "Старый бурелом"
 # format: narrative
-# bg: nav_village
+# bg: nav_deep_forest
 # music: ash_theme
 # unlock_codex: nav_spirit_poludnica,nav_lore_forest_knot
 
@@ -31,7 +31,7 @@
 ~ prav = prav - 4
 ~ clamp_prav()
 # format: narrative
-# bg: nav_village
+# bg: nav_deep_forest
 # music: ash_theme
 
 Красная нить на рукаве мягко грела пальцы. Я распустил все три серых узла — пахнуло горячим летним полем, спелой рожью и пылью. Полудница вздохнула легко, будто с плеч сняли жёрнов, и растворилась в воздухе. На корне осталась тонкая свинцовая бирка княжьего посада — значит, узлы завязал человек, бывавший в Словенске.
@@ -43,7 +43,7 @@
 ~ prav = prav - 2
 ~ clamp_prav()
 # format: narrative
-# bg: nav_village
+# bg: nav_deep_forest
 # music: ash_theme
 
 — Один раз приходил человек с тонким голосом, в тёмной одежде без пояса, — прошелестела тень. — А второй раз — старый мужик с больными руками, из вашего двора. Плакал и всё просил, чтобы беда не дошла до его изб.
@@ -59,7 +59,7 @@
 ~ prav = prav + 6
 ~ clamp_prav()
 # format: narrative
-# bg: nav_village
+# bg: nav_deep_forest
 # music: ash_theme
 
 Сухая ольха занялась быстро. Тень вскрикнула — коротко, как сломанный серп — и рассыпалась пеплом. Дыма почти не было, зато запах гари ещё долго висел в носу, и новый требный долг тихо лёг за пазуху.

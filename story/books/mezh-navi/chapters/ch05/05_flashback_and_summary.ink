@@ -28,9 +28,9 @@
 ~ ch5_yaromir_secret = "took_sin"
 ~ location_name = "Порог Нави у избы"
 # format: dialogue
-# bg: nav_boundary_stone
+# bg: nav_yaga_hut
 # music: ash_theme
-# portrait: nav_yaromir
+# portrait: nav_yaga
 # speaker: Баба-Яга
 # speaker_role: Привратница Межи
 
@@ -54,7 +54,7 @@
 ~ prav = prav - 5
 ~ clamp_prav()
 # format: narrative
-# bg: nav_boundary_stone
+# bg: nav_yaga_hut
 # music: ash_theme
 
 Я закрыл глаза и отдал в дым печи простое воспоминание — запах тёплой репы и первого снега, когда Яромир впервые научил меня резать бересту. Стало пусто и зябко в висках, зато тяжесть на плечах заметно отступила.
@@ -72,7 +72,7 @@
 ~ prav = prav - 3
 ~ clamp_prav()
 # format: narrative
-# bg: nav_boundary_stone
+# bg: nav_yaga_hut
 # music: ash_theme
 
 Я снял с рукава тонкий лоскут полотна и бросил в очаг. Яга кивнула уважительно и открыла заднюю дверь избы — оттуда уже тянуло сухим запахом грозового дуба и далёкого огненного ветра.
@@ -88,7 +88,7 @@
 ~ prav = prav + 7
 ~ clamp_prav()
 # format: narrative
-# bg: nav_boundary_stone
+# bg: nav_yaga_hut
 # music: ash_theme
 
 — Я не стану отдавать память ни одному веретену, — ответил я ровно.
@@ -100,7 +100,7 @@
 === nav_ch05_summary ===
 ~ location_name = "Тропа к Дубу Перуна"
 # format: spread
-# bg: nav_boundary_stone
+# bg: nav_perun_oak
 # music: ash_theme
 # chapter: Итог Главы V
 # subtitle: Правда Яромира открыта — впереди Калинов мост

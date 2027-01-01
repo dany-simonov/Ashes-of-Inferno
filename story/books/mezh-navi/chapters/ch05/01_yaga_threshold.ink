@@ -7,7 +7,7 @@
 ~ location_name = "Опушка на самой Меже"
 ~ level_num = 5
 # format: spread
-# bg: nav_boundary_stone
+# bg: nav_yaga_hut
 # music: ash_theme
 # chapter: Изба на Меже
 # subtitle: Привратница Яга, Лихо и веретено Мокоши
@@ -38,7 +38,7 @@
 ~ prav = prav - 4
 ~ clamp_prav()
 # format: narrative
-# bg: nav_izba_hearth
+# bg: nav_spinning_room
 # music: ash_theme
 
 Яга криво улыбнулась одним углом губ — довольная.
@@ -53,7 +53,7 @@
 ~ prav = prav + 3
 ~ clamp_prav()
 # format: narrative
-# bg: nav_izba_hearth
+# bg: nav_spinning_room
 # music: ash_theme
 
 — Резкий ты, как гроза в мае, — проворчала старуха, но дверь открыла шире. — Не люблю торопливых, зато не люблю и трусов. Входи. Нить твоего учителя запутана в трёх углах избы.
@@ -66,7 +66,7 @@
 ~ prav = prav - 5
 ~ clamp_prav()
 # format: narrative
-# bg: nav_izba_hearth
+# bg: nav_spinning_room
 # music: ash_theme
 
 Яга посмотрела на белую горстку соли на чёрной доске и тихо кивнула.

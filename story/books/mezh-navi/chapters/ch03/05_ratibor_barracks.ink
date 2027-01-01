@@ -7,9 +7,9 @@
 ~ ch3_hub_count = ch3_hub_count + 1
 ~ location_name = "Сарай дружины у южных ворот"
 # format: dialogue
-# bg: nav_village
+# bg: nav_posad
 # music: ash_theme
-# portrait: nav_slav
+# portrait: nav_ratibor
 # speaker: Десятник Ратибор
 # speaker_role: Командир охраны волока
 # unlock_codex: nav_char_ratibor
@@ -30,7 +30,7 @@
 ~ prav = prav + 3
 ~ clamp_prav()
 # format: narrative
-# bg: nav_village
+# bg: nav_posad
 # music: ash_theme
 
 Ратибор хмыкнул и вытер ладонь о полу плаща.
@@ -44,7 +44,7 @@
 ~ prav = prav + 2
 ~ clamp_prav()
 # format: narrative
-# bg: nav_village
+# bg: nav_posad
 # music: ash_theme
 
 — Если до снегов не станет тихо, Всеволод поведёт дружину к самому кургану — рубить дуб и брать залог, — сухо ответил десятник. — Не доводи до этого, парень. Я не хочу рубить мужиков, которые пекут мне хлеб.

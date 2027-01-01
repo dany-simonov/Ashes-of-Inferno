@@ -7,7 +7,7 @@
 ~ location_name = "Запруда старой мельницы"
 ~ level_num = 4
 # format: spread
-# bg: nav_bathhouse
+# bg: nav_mill_pond
 # music: ash_theme
 # chapter: Омут Водяного
 # subtitle: Чёрная вода, мавки и правда о сорванной требе
@@ -24,7 +24,7 @@
 === nav_ch04_hub ===
 ~ location_name = "Берег запруды"
 # format: choice
-# bg: nav_bathhouse
+# bg: nav_mill_pond
 # music: ash_theme
 
 Где искать след у застывшей воды? {ch4_hub_count >= 3:В центре чёрного омута медленно повернулся широкий водоворот — Водяной зовёт к себе на разговор.|Тропы вдоль берега свободны.}

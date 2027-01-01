@@ -5,7 +5,7 @@
 === nav_ch06_smorodina_bank ===
 ~ location_name = "Берег огненной Смородины"
 # format: narrative
-# bg: nav_boundary_stone
+# bg: nav_smorodina_river
 # music: ash_theme
 # unlock_codex: nav_lore_koschei
 

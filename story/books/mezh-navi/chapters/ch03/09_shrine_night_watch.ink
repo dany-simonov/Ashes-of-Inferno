@@ -5,9 +5,9 @@
 === nav_ch03_watch_entry ===
 ~ location_name = "Костёр дозора над рекой"
 # format: dialogue
-# bg: nav_village
+# bg: nav_posad
 # music: ash_theme
-# portrait: nav_slav
+# portrait: nav_ratibor
 # speaker: Десятник Ратибор
 # speaker_role: Командир охраны волока
 
@@ -33,7 +33,7 @@
 ~ prav = prav + 2
 ~ clamp_prav()
 # format: narrative
-# bg: nav_village
+# bg: nav_posad
 # music: ash_theme
 
 Я пожал тяжёлую, пропахшую железом руку десятника и пошёл обратно к площади.

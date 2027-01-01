@@ -5,9 +5,9 @@
 === nav_ch03_ioann_evening ===
 ~ location_name = "Свеча в келье Иоанна"
 # format: dialogue
-# bg: nav_izba_hearth
+# bg: nav_monk_cell
 # music: ash_theme
-# portrait: nav_yaromir
+# portrait: nav_ioann
 # speaker: Монах Иоанн
 # speaker_role: Книжник новой веры
 
@@ -32,7 +32,7 @@
 ~ prav = prav + 4
 ~ clamp_prav()
 # format: narrative
-# bg: nav_izba_hearth
+# bg: nav_monk_cell
 # music: ash_theme
 
 Иоанн осторожно принял щепоть соли и поклонился так, как кланяются равному учителю. На миг показалось, что старая вражда двух миров отступила хотя бы на ширину этой узкой двери.

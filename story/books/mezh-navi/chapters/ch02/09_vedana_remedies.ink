@@ -7,7 +7,7 @@
 # format: dialogue
 # bg: nav_izba_hearth
 # music: ash_theme
-# portrait: nav_yaromir
+# portrait: nav_vedana
 # speaker: Знахарка Ведана
 # speaker_role: Хранительница лесных трав
 # unlock_codex: nav_lore_likhomanka

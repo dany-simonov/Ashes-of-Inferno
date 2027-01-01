@@ -7,9 +7,9 @@
 ~ ch4_hub_count = ch4_hub_count + 1
 ~ location_name = "Камышовый берег"
 # format: dialogue
-# bg: nav_bathhouse
+# bg: nav_water_edge
 # music: ash_theme
-# portrait: nav_milada
+# portrait: nav_mlada
 # speaker: Млада
 # speaker_role: Неуспокоенная у запруды
 # unlock_codex: nav_char_mlada
@@ -39,7 +39,7 @@
 ~ prav = prav - 6
 ~ clamp_prav()
 # format: narrative
-# bg: nav_bathhouse
+# bg: nav_water_edge
 # music: ash_theme
 
 Я опустился на мокрую глину, достал из сумы тонкий пучок сухого льна и аккуратно перевязал край её рубахи — так провожают тех, кому не дали сухой могилы. Млада улыбнулась слабо и ровно, сняла с груди тяжёлый медный гребень и вложила его в мою ладонь.
@@ -55,7 +55,7 @@
 ~ prav = prav + 2
 ~ clamp_prav()
 # format: narrative
-# bg: nav_bathhouse
+# bg: nav_water_edge
 # music: ash_theme
 
 Я не стал трогать гребень. Просто прошептал над водой старое прощание и оставил на коряге чистый кусок бересты с её именем. Камыш зашумел тише и мягче.
