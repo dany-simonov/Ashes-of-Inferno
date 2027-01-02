@@ -114,17 +114,35 @@
 
 ---
 
-## 6. ПРИОРИТЕТ 4 — Главы IV–VIII и 8 финалов `000..111` (остальные **25 ассетов**)
+## 6. ПРИОРИТЕТ 4 — Глава IV «Лизинг Тела» (уже написана! — **+4 ассета**)
 
-Полные тексты промтов для оставшихся локаций (`rts_ring_b_corridor`, `rts_vector_clinic`, `rts_underground_bypass`, `rts_shackleton_rim`, `rts_mass_driver`, `rts_shackleton_gallery`, `rts_meridian_mars`, `rts_quartz_vault`, `rts_rotterdam_dam`, `rts_malacca_raft`, `rts_l4_drydock`, `rts_charter_hall`), 8 финалов (`rts_end_000..rts_end_111`) и 5 портретов (`rts_anna`, `rts_heinrich`, `rts_oleg`, `rts_sofia`, `rts_lidia`) лежат в `IMAGE_PROMPTS_RIGHT_TO_SIGN.md` в корне репозитория.
+### 6.1. Локации Главы IV (`public/assets/books/right-to-sign/places/`, 16:9, `1280×720`)
+24. **`rts_ring_b_corridor.jpg`** — Жилой пояс Кольца B (`0,77 g`, гидропонные папоротники, плотность)
+    > Wide 16:9 curved lower residential street inside a rotating orbital torus, dense utilitarian apartment modules stacked three stories high, hydroponic fern planters along steel catwalks, recessed muted warm-white lamps, worn floor grating, realistic lived-in density, 35mm film grain, zero neon, no text
+25. **`rts_vector_clinic.jpg`** — Стерильная клиника «Вектор-Мед» (биопечать органов)
+    > Wide 16:9 clinical sterile bioprinting surgical hall, matte white composite walls with brushed steel arm mounts, sealed transparent organ incubator tanks faintly lit pale amber, surgical overhead ring lamp switched low, cold quiet medical noir atmosphere, 35mm grain, no text
+26. **`rts_underground_bypass.jpg`** — Подпольный кабинет Лидии Грей за прачечной
+    > Wide 16:9 dim improvised microsurgery nook inside cramped lower deck room behind station laundry, portable sterilization box, coiled stainless tubing, hanging insulated foil curtain, warm desk clamp lamp beside cool steel instruments, realistic gritty textures, 35mm film grain, no text
+
+### 6.2. Портрет Главы IV (`public/assets/books/right-to-sign/portraits/`, 3:4, `640×854`)
+27. **`rts_lidia.jpg`** — Лидия Грей (29, подпольный микрохирург)
+    > Vertical 3:4 35mm portrait of a 29-year-old underground bio-surgeon woman, dark hair tucked under utility band, tired steady focus, dark olive-grey scrub tunic with folded matte magnifying loupe resting on collar, dim amber desk light, dark room bokeh, face in upper third
+
+*(Итого на Главы I–IV вместе с обложкой: **27 ассетов** — 1 обложка + 14 локаций + 12 портретов!)*
 
 ---
 
-## 7. После того как файлы будут скачаны — что сделать
+## 7. ПРИОРИТЕТ 5 — Главы V–VIII и 8 финалов `000..111` (остальные **21 ассет**)
+
+Полные тексты промтов для оставшихся локаций (`rts_shackleton_rim`, `rts_mass_driver`, `rts_shackleton_gallery`, `rts_meridian_mars`, `rts_quartz_vault`, `rts_rotterdam_dam`, `rts_malacca_raft`, `rts_l4_drydock`, `rts_charter_hall`), 8 финалов (`rts_end_000..rts_end_111`) и 4 портретов (`rts_anna`, `rts_heinrich`, `rts_oleg`, `rts_sofia`) лежат в `IMAGE_PROMPTS_RIGHT_TO_SIGN.md` в корне репозитория.
+
+---
+
+## 8. После того как файлы будут скачаны — что сделать
 
 1. Проверить и сжать все файлы через `ffmpeg` (в папке `public/assets/shared/` и `public/assets/books/right-to-sign/{places,portraits}/`).
 2. Зарегистрировать все новые ключи в `public/assets/manifest.json` (`places` и `portraits` с русскими `name` и `role`).
-3. Заменить временный `# bg: library_hero` на настоящие ключи `# bg: rts_*` и добавить `# portrait: rts_*` в диалоги Глав I–III (`story/books/right-to-sign/chapters/ch01/`, `ch02/`, `ch03/`), обновить `coverBgKey` и `menuHeroKey` на `cover_right_to_sign`.
+3. Заменить временный `# bg: library_hero` на настоящие ключи `# bg: rts_*` и добавить `# portrait: rts_*` в диалоги Глав I–IV (`story/books/right-to-sign/chapters/ch01/`..`ch04/`), обновить `coverBgKey` и `menuHeroKey` на `cover_right_to_sign`.
 4. Прогнать полную проверку:
    ```powershell
    npm run test:engine

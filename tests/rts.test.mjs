@@ -195,3 +195,51 @@ test('Право Подписи: полное прохождение Главы 
   chooseBy(story, /Лизинг Тела/i);
   assert.equal(story.variablesState['level_num'], 4);
 });
+
+test('Право Подписи: полное прохождение Главы IV (Лидия Грей, key_bypass, Кляйн, Укус № 2 и bit_b)', () => {
+  const story = loadStory();
+  story.variablesState['bit_a'] = 1;
+  story.variablesState['compromat'] = 1;
+  story.variablesState['debt_compromat'] = 1;
+  story.variablesState['key_sig'] = true;
+  story.variablesState['key_dump'] = true;
+  story.variablesState['key_shaper'] = true;
+  story.variablesState['key_rad'] = true;
+  story.ChoosePathString('rts_ch04_start');
+  story.ContinueMaximally();
+  chooseBy(story, /главной дуге/i);
+  chooseBy(story, /Осмотреть второй сектор/i);
+  chooseBy(story, /первый шаг/i);
+
+  // Ветка 1: Лидия Грей -> био-байпас key_bypass
+  chooseBy(story, /Лидии Грей/i);
+  chooseBy(story, /стерильным металлом/i);
+  chooseBy(story, /байпасе/i);
+  chooseBy(story, /Поставить био-байпас/i);
+  assert.equal(story.variablesState['key_bypass'], true);
+  chooseBy(story, /проверить руку/i);
+  chooseBy(story, /Поблагодарить Лидию/i);
+  chooseBy(story, /Вернуться к развилке/i);
+
+  // Ветка 2: Клиника Кляйна
+  chooseBy(story, /Клиника «Вектор-Мед»/i);
+  chooseBy(story, /биопечатный зал/i);
+  chooseBy(story, /архивных цилиндров/i);
+  chooseBy(story, /диагностический кабинет/i);
+  chooseBy(story, /невозмутимое лицо/i);
+  chooseBy(story, /Вернуться к развилке/i);
+
+  // Развязка -> Укус Компромата № 2 -> bit_b = 1 -> Луна (Глава V)
+  chooseBy(story, /развязке в клинике/i);
+  assert.equal(story.variablesState['compromat'], 2);
+  assert.equal(story.variablesState['debt_compromat'], 2);
+  chooseBy(story, /стальной колонне/i);
+  chooseBy(story, /защищённый канал Тимура/i);
+  chooseBy(story, /bit_b = 1/i);
+  assert.equal(story.variablesState['bit_b'], 1);
+  chooseBy(story, /входящее уведомление/i);
+  chooseBy(story, /грузовому доку/i);
+  chooseBy(story, /Подвести итог/i);
+  chooseBy(story, /Кратер Шеклтон/i);
+  assert.equal(story.variablesState['level_num'], 5);
+});

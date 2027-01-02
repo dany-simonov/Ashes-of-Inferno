@@ -66,6 +66,16 @@ VAR ch03_arb_votes = 0
 VAR ch03_broker_paid = false
 VAR ch03_vote_result = ""
 
+// Флаги Главы IV («Лизинг Тела»)
+VAR ch04_done_lydia = false
+VAR ch04_done_belt = false
+VAR ch04_done_clinic = false
+VAR ch04_visits = 0
+VAR ch04_bypass_installed = false
+VAR ch04_vargas_helped = false
+VAR ch04_klein_scanned = false
+VAR ch04_bite_source = ""
+
 // Кодекс и финал
 VAR codex_unlocked = ""
 VAR ending_id = ""
