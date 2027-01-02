@@ -254,7 +254,7 @@ export const RTS_CHAPTERS: ChapterDefinition[] = [
     levelLabel: 'Бит 111',
     knot: 'rts_ch08_start',
     bgKey: 'library_hero',
-    teaser: 'Двухфазное голосование Пятого Пересмотра и 8 необратимых финалов по вектору 000..111.',
+    teaser: 'Двухфазное голосование Пятого Пересмотра и необратимое решение в Зале Хартии.',
     preset: { stability: 2, stack: 45, compromat: 4, debt_compromat: 4, key_sig: true, key_dump: true, key_shaper: true, key_rad: true, key_bypass: true, key_shackleton: true, key_mars: true },
   },
 ];

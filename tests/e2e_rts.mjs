@@ -70,12 +70,25 @@ try {
 
   await page.goto(baseUrl, { waitUntil: 'networkidle' });
   await page.waitForTimeout(700);
-  await page.screenshot({ path: path.join(outDir, '01_shelf5_1440x900.png') });
+  await page.screenshot({ path: path.join(outDir, '01_shelf_slider_left_1440.png') });
 
-  // Verify 5-book shelf at 1280x720
+  // Scroll book slider right with arrow button
+  const nextBtn = page.getByRole('button', { name: 'Следующие книги' });
+  if (await nextBtn.isVisible()) {
+    await nextBtn.click();
+    await page.waitForTimeout(550);
+  }
+  await page.screenshot({ path: path.join(outDir, '01b_shelf_slider_right_1440.png') });
+
+  // Verify slider at 1280x720 (reset scroll to left to check full logo + arrow)
   await page.setViewportSize({ width: 1280, height: 720 });
-  await page.waitForTimeout(400);
-  await page.screenshot({ path: path.join(outDir, '02_shelf5_1280x720.png') });
+  await page.waitForTimeout(300);
+  const prevBtn = page.getByRole('button', { name: 'Предыдущие книги' });
+  if (await prevBtn.isVisible()) {
+    await prevBtn.click();
+    await page.waitForTimeout(450);
+  }
+  await page.screenshot({ path: path.join(outDir, '02_shelf_slider_1280x720.png') });
 
   // Open Right to Sign
   await page.setViewportSize({ width: 1440, height: 900 });

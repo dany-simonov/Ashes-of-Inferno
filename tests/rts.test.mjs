@@ -243,3 +243,51 @@ test('Право Подписи: полное прохождение Главы 
   chooseBy(story, /Кратер Шеклтон/i);
   assert.equal(story.variablesState['level_num'], 5);
 });
+
+test('Право Подписи: полное прохождение Главы V (Олег Савин, key_shackleton, Коваль, реверс В-04 -> Глава VI)', () => {
+  const story = loadStory();
+  story.variablesState['bit_a'] = 1;
+  story.variablesState['bit_b'] = 1;
+  story.variablesState['compromat'] = 2;
+  story.variablesState['debt_compromat'] = 2;
+  story.variablesState['key_sig'] = true;
+  story.variablesState['key_dump'] = true;
+  story.variablesState['key_shaper'] = true;
+  story.variablesState['key_rad'] = true;
+  story.variablesState['key_bypass'] = true;
+  story.ChoosePathString('rts_ch05_start');
+  story.ContinueMaximally();
+  chooseBy(story, /электростатическую рамку/i);
+  chooseBy(story, /первый шаг на Луне/i);
+
+  // Ветка 1: Катапульта и Олег Савин -> key_shackleton
+  chooseBy(story, /Электромагнитная катапульта/i);
+  chooseBy(story, /капсулу льда/i);
+  chooseBy(story, /Олегу Савину/i);
+  chooseBy(story, /key_shackleton = true/i);
+  assert.equal(story.variablesState['key_shackleton'], true);
+  chooseBy(story, /Запомнить слова Олега/i);
+
+  // Ветка 2: Башня «Перигея» и Ирина Коваль
+  chooseBy(story, /Башня «Перигея»/i);
+  chooseBy(story, /башн[ию] «Перигея»/i);
+  chooseBy(story, /не доверяет Земле/i);
+  chooseBy(story, /главному вопросу/i);
+  chooseBy(story, /негласный союз/i);
+  assert.equal(story.variablesState['ch05_koval_pact'], true);
+  chooseBy(story, /Вернуться к маршрутам/i);
+
+  // Реверсивный разбор ночи В-04 (5 шагов назад: 02:14 -> 23:40)
+  chooseBy(story, /реверсивный разбор/i);
+  chooseBy(story, /01:58/i);
+  chooseBy(story, /01:20/i);
+  chooseBy(story, /00:15/i);
+  chooseBy(story, /23:40/i);
+  assert.equal(story.variablesState['ch05_reverse_done'], true);
+  chooseBy(story, /Перевести дыхание/i);
+  chooseBy(story, /тишину диспетчерской/i);
+  chooseBy(story, /приёму пакета DTN/i);
+  chooseBy(story, /Подвести итог/i);
+  chooseBy(story, /Пакет с Марса/i);
+  assert.equal(story.variablesState['level_num'], 6);
+});
