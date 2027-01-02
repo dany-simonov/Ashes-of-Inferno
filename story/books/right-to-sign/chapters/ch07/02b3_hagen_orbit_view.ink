@@ -1,6 +1,6 @@
 === rts_ch07_hagen_orbit_view ===
 # format: narrative
-# bg: rts_zenit_exterior
+# bg: rts_l4_drydock
 # music: rts_deep
 # unlock_codex: rts_place_rotterdam_wall
 # unlock_codex: rts_place_singapore_raft

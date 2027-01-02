@@ -1,10 +1,13 @@
 === rts_ch01_cabin_night ===
-# format: narrative
+# format: dialogue
 # bg: rts_ring_a_atrium
 # music: rts_deep
 # unlock_codex: rts_t_fibrosis
 # unlock_codex: rts_w_education
 # unlock_codex: rts_w_religion_2222
+# portrait: rts_max
+# speaker: Макс Вернер
+# speaker_role: И.о. куратора Хартии
 
 Прежде чем шагнуть в лифт деротации, Макс на пять минут зашёл в свою узкую каюту в жилом секторе Кольца A — просто умыть лицо ледяной водой и забрать тёплый жилет для оси 0 g.
 
