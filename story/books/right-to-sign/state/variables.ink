@@ -85,6 +85,14 @@ VAR ch05_reverse_done = false
 VAR ch05_koval_pact = false
 VAR ch05_article44_heard = false
 
+// Флаги Главы VI («Пакет с Марса»)
+VAR ch06_done_sofia = false
+VAR ch06_done_dump = false
+VAR ch06_done_zenit = false
+VAR ch06_visits = 0
+VAR ch06_memo_read = false
+VAR ch06_chen_rejected = false
+
 // Кодекс и финал
 VAR codex_unlocked = ""
 VAR ending_id = ""

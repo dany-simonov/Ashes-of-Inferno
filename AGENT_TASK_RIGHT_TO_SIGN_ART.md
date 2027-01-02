@@ -150,17 +150,33 @@
 
 ---
 
-## 8. ПРИОРИТЕТ 6 — Главы VI–VIII и 8 финалов `000..111` (остальные **17 ассетов**)
+## 8. ПРИОРИТЕТ 6 — Глава VI «Пакет с Марса» (уже написана! — **+3 ассета**)
 
-Полные тексты промтов для оставшихся локаций (`rts_meridian_mars`, `rts_quartz_vault`, `rts_rotterdam_dam`, `rts_malacca_raft`, `rts_l4_drydock`, `rts_charter_hall`), 8 финалов (`rts_end_000..rts_end_111`) и 3 портретов (`rts_anna`, `rts_heinrich`, `rts_sofia`) лежат в `IMAGE_PROMPTS_RIGHT_TO_SIGN.md` в корне репозитория.
+### 8.1. Локации Главы VI (`public/assets/books/right-to-sign/places/`, 16:9, `1280×720`)
+32. **`rts_meridian_mars.jpg`** — Марс · форпост «Меридиан-4» (910 жителей, `0,38 g`)
+    > Wide 16:9 realistic dusty ochre-slate Martian plain at late dusk, low modular hexagonal pressure habitats half-buried in regolith for radiation shielding, frost-rimmed solar farms, thin hazy horizon, sober NASA realism, muted desaturated grading, 35mm film grain, zero neon, no text
+33. **`rts_quartz_vault.jpg`** — Кварцевый архив `2222-M4` под грунтом Марса
+    > Wide 16:9 austere subterranean cold storage vault on Mars, insulated titanium rack shelves holding small etched fused-quartz storage discs under cold white pin lights, frosted cryogenic seals, absolute silence and symmetry, 35mm grain, no text
+
+### 8.2. Портрет Главы VI (`public/assets/books/right-to-sign/portraits/`, 3:4, `640×854`)
+34. **`rts_sofia.jpg`** — д-р София Морено (52, руководитель форпоста «Меридиан-4»)
+    > Vertical 3:4 35mm portrait of a calm 52-year-old Hispanic planetary scientist woman, dark eyes with faint resilience lines, matte terracotta-trimmed grey lab overshirt, subtle red dust warmth reflecting softly off one cheek, dark habitat background, face in upper third
+
+*(Итого на Главы I–VI вместе с обложкой: **34 ассета** — 1 обложка + 19 локаций + 14 портретов!)*
 
 ---
 
-## 9. После того как файлы будут скачаны — что сделать
+## 9. ПРИОРИТЕТ 7 — Главы VII–VIII и 8 финалов `000..111` (остальные **14 ассетов**)
+
+Полные тексты промтов для оставшихся локаций (`rts_rotterdam_dam`, `rts_malacca_raft`, `rts_l4_drydock`, `rts_charter_hall`), 8 финалов (`rts_end_000..rts_end_111`) и 2 портретов (`rts_anna`, `rts_heinrich`) лежат в `IMAGE_PROMPTS_RIGHT_TO_SIGN.md` в корне репозитория.
+
+---
+
+## 10. После того как файлы будут скачаны — что сделать
 
 1. Проверить и сжать все файлы через `ffmpeg` (в папке `public/assets/shared/` и `public/assets/books/right-to-sign/{places,portraits}/`).
 2. Зарегистрировать все новые ключи в `public/assets/manifest.json` (`places` и `portraits` с русскими `name` и `role`).
-3. Заменить временный `# bg: library_hero` на настоящие ключи `# bg: rts_*` и добавить `# portrait: rts_*` в диалоги Глав I–V (`story/books/right-to-sign/chapters/ch01/`..`ch05/`), обновить `coverBgKey` и `menuHeroKey` на `cover_right_to_sign`.
+3. Заменить временный `# bg: library_hero` на настоящие ключи `# bg: rts_*` и добавить `# portrait: rts_*` в диалоги Глав I–VI (`story/books/right-to-sign/chapters/ch01/`..`ch06/`), обновить `coverBgKey` и `menuHeroKey` на `cover_right_to_sign`.
 4. Прогнать полную проверку:
    ```powershell
    npm run test:engine

@@ -291,3 +291,55 @@ test('Право Подписи: полное прохождение Главы 
   chooseBy(story, /Пакет с Марса/i);
   assert.equal(story.variablesState['level_num'], 6);
 });
+
+test('Право Подписи: полное прохождение Главы VI (София Морено, key_mars, Укус № 3 и bit_c -> Глава VII)', () => {
+  const story = loadStory();
+  story.variablesState['bit_a'] = 1;
+  story.variablesState['bit_b'] = 1;
+  story.variablesState['compromat'] = 2;
+  story.variablesState['debt_compromat'] = 2;
+  story.variablesState['key_sig'] = true;
+  story.variablesState['key_dump'] = true;
+  story.variablesState['key_shaper'] = true;
+  story.variablesState['key_rad'] = true;
+  story.variablesState['key_bypass'] = true;
+  story.variablesState['key_shackleton'] = true;
+  story.ChoosePathString('rts_ch06_start');
+  story.ContinueMaximally();
+  chooseBy(story, /оглавление пакета/i);
+  chooseBy(story, /первый раздел/i);
+
+  // Сегмент 1: София Морено и кварцевый ключ key_mars
+  chooseBy(story, /Софии Морено/i);
+  chooseBy(story, /кадры жизни/i);
+  chooseBy(story, /пылевой бури/i);
+  chooseBy(story, /кварцевый архив/i);
+  chooseBy(story, /key_mars = true/i);
+  assert.equal(story.variablesState['key_mars'], true);
+  chooseBy(story, /Вернуться к разделам/i);
+
+  // Сегмент 2: 4 байта 2219-го + дамп + письмо родителей
+  chooseBy(story, /Исходный дамп/i);
+  chooseBy(story, /кто именно отправил/i);
+  chooseBy(story, /обновления «Комплаенса»/i);
+  chooseBy(story, /личное письмо/i);
+  assert.equal(story.variablesState['ch06_memo_read'], true);
+  chooseBy(story, /жестяной банкой чая/i);
+  chooseBy(story, /Вернуться к разделам/i);
+
+  // Ожидание ответа -> Укус Компромата № 3 -> bit_c = 1 -> Глава VII
+  chooseBy(story, /ожиданию обратного пакета/i);
+  chooseBy(story, /кабину пилота/i);
+  chooseBy(story, /ответ д-ра Софии/i);
+  chooseBy(story, /стыковки/i);
+  assert.equal(story.variablesState['compromat'], 3);
+  assert.equal(story.variablesState['debt_compromat'], 3);
+  chooseBy(story, /Елены Сторм/i);
+  chooseBy(story, /сообщения поддержки/i);
+  chooseBy(story, /бит C/i);
+  chooseBy(story, /bit_c = 1/i);
+  assert.equal(story.variablesState['bit_c'], 1);
+  chooseBy(story, /Подвести итог/i);
+  chooseBy(story, /Шлюз Перекрыт/i);
+  assert.equal(story.variablesState['level_num'], 7);
+});
