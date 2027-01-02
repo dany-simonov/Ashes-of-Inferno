@@ -2,7 +2,8 @@
 
 > Этот файл подготовлен как **самодостаточная инструкция** для генерации изображений (в Gemini / Midjourney / Flux / Яндекс Браузере / через ИИ-агента, управляющего ноутбуком) и безопасной установки всех **48 уникальных 35мм-иллюстраций** в проект **Story Vault** (`D:\Рабочий стол\Проекты\Infernos\Ashes-of-Inferno`).
 >
-> **Почему отдельным файлом:** на 2027-01-02 11:40 МСК бесплатные API-лимиты временно исчерпаны:
+> **Актуализация (`v5.7.0`, Главы I–VII готовы!):** в этом файле теперь **встроены ВСЕ 48/48 полных промтов** (Приоритеты 1–8) — внешних ссылок больше нет, документ на 100% самодостаточен.
+> **Почему отдельным файлом:** на 2027-01-02 12:21 МСК бесплатные API-лимиты временно исчерпаны:
 > - Cloudflare Workers AI (`flux-2-klein-9b` / `flux-1-schnell` / `lucid-origin` / `phoenix-1.0`): `HTTP 429` (`10,000 neurons exhausted`).
 > - Встроенный `image-generator` (Nano Banana): `HTTP 429` (`quota reset after 54h12m21s`).
 > - NVIDIA NIM (`flux-3-image-klein`): `CONTENT_FILTERED`.
@@ -166,17 +167,58 @@
 
 ---
 
-## 9. ПРИОРИТЕТ 7 — Главы VII–VIII и 8 финалов `000..111` (остальные **14 ассетов**)
+## 9. ПРИОРИТЕТ 7 — Глава VII «Шлюз Перекрыт» и мир Земли/L4 (уже написана! — **+6 ассетов**)
 
-Полные тексты промтов для оставшихся локаций (`rts_rotterdam_dam`, `rts_malacca_raft`, `rts_l4_drydock`, `rts_charter_hall`), 8 финалов (`rts_end_000..rts_end_111`) и 2 портретов (`rts_anna`, `rts_heinrich`) лежат в `IMAGE_PROMPTS_RIGHT_TO_SIGN.md` в корне репозитория.
+### 9.1. Локации Главы VII (`public/assets/books/right-to-sign/places/`, 16:9, `1280×720`)
+35. **`rts_rotterdam_dam.jpg`** — Земля · Роттердамская дамба-II (упоминается делегатами и Ириной Коваль)
+    > Wide 16:9 overcast stormy dusk photograph of a titanic twelve-meter stepped basalt-concrete seawall holding back dark churning North Sea waves, heavy steel floodgate towers, faint sodium mist lamps, bleak climate-adapted Earth realism, 35mm Kodak Vision3 film grain, zero neon, no text, no logos
+36. **`rts_malacca_raft.jpg`** — Плавучий порт Малакка-09 (опреснительные баржи, причалы)
+    > Wide 16:9 aerial fog-shrouded photograph of linked steel pontoon port platforms at grey dawn, towering automated cargo cranes, desalination stacks emitting pale steam, muted slate ocean, utilitarian maritime megastructure, 35mm film grain, zero neon, no text
+37. **`rts_l4_drydock.jpg`** — Сухой док L4 «Наковальня» (вид из иллюминатора периметра)
+    > Wide 16:9 deep-space truss shipyard framing the dark skeleton of an unfinished bulk freighter, distant tiny welding spark flashes, coiled aluminum rolls, small Moon in background, crisp vacuum lighting, authentic NASA The Expanse realism, 35mm film grain, zero neon, no text
+38. **`rts_charter_hall.jpg`** — Зал Хартии (очная ставка, импичмент в 20:00 и финальное голосование)
+    > Wide 16:9 monumental circular assembly chamber inside Zenith-0 rotating space station, tiered dark graphite seating sloping toward a single matte titanium podium, overhead circular skylight showing slow orbital stars and thin blue Earth edge, calm cold architectural light, solemn scale, subtle condensation lines, 35mm film grain, zero neon, no text
+
+### 9.2. Портреты родителей (для сцены памяти в Главе VII и финала — `public/assets/books/right-to-sign/portraits/`, 3:4, `640×854`)
+39. **`rts_anna.jpg`** — Анна Вернер (54, мать Макса, инженер-администратор Хартии)
+    > Vertical 3:4 35mm portrait of a composed 54-year-old European woman engineer-administrator, silver-streaked dark hair tied low, sharp calm eyes, structured dark slate mandarin jacket, minimal brushed steel lapel pin with a single line across a circle, muted cold directional lighting, dark orbital corridor bokeh, face in upper third, zero neon, no text
+40. **`rts_heinrich.jpg`** — Генрих Вернер (57, отец Макса, конституционный юрист Хартии)
+    > Vertical 3:4 35mm portrait of a stern 57-year-old European constitutional jurist man, short grey beard, deep thoughtful expression, heavy matte graphite coat over dark turtleneck, face in upper third, austere windowless hall shadows, subtle Kodak Vision3 35mm film grain, zero neon, no text
+
+*(Итого на Главы I–VII вместе с обложкой: **40 ассетов** — 1 обложка + 23 локации + 16 портретов!)*
 
 ---
 
-## 10. После того как файлы будут скачаны — что сделать
+## 10. ПРИОРИТЕТ 8 — Глава VIII «Коммит в Прод»: все 8 финалов `000..111` (**+8 ассетов**)
+
+*(Все 8 файлов кладутся в `public/assets/books/right-to-sign/places/`, формат **16:9**, **`1280×720`**.)*
+
+41. **`rts_end_000.jpg`** — Вектор `000` · Тихий SLA
+    > Wide 16:9 pristine lifeless orbital atrium at night, perfectly symmetrical empty matte titanium corridors, soft muted sodium-amber floor strips reflecting on dark stone, distant lit Earth cloudscape locked behind thick armored glass, sterile calm order, 35mm film grain, zero neon, no text
+42. **`rts_end_001.jpg`** — Вектор `001` · Орбитальная Олигархия
+    > Wide 16:9 wide orbital shot looking down past gleaming private docking rings toward a dim cloud-covered Earth shadowed in dusk, sleek lunar cargo barges departing upward toward the bright Moon, stark contrast between orbit wealth and dim Earth, NASA realism, 35mm grain, zero neon, no text
+43. **`rts_end_010.jpg`** — Вектор `010` · Прозрачный Монолит
+    > Wide 16:9 towering dark basalt and glass server monolith plaza overlooking the curved orbital ring interior, clean shafts of stark white skylight revealing internal copper cables and liquid cooling ducts open to public view, sober architectural realism, 35mm film grain, zero neon, no text
+44. **`rts_end_011.jpg`** — Вектор `011` · Открытый Космос
+    > Wide 16:9 expansive view from a rugged lunar south-pole ridge watching dozens of freight capsules lifting gently along illuminated electromagnetic mass-driver rails into crisp dark space while Earth hangs half-lit above, epic hard sci-fi scale, 35mm film grain, zero neon, no text
+45. **`rts_end_100.jpg`** — Вектор `100` · Жёсткий Мандат
+    > Wide 16:9 heavy armored titanium blast doors closing symmetrically across a grand orbital corridor, austere single amber emergency beacon casting a sharp diagonal shadow across brushed steel floor, quiet oppressive discipline, 35mm film grain, zero neon, no text
+46. **`rts_end_101.jpg`** — Вектор `101` · Республика Вакуума
+    > Wide 16:9 rugged utilitarian lunar south-pole colony expanding along illuminated crater ridge terraces, industrial pressurized domes welded together beneath stark grazing sunlight and deep pitch-black shadow, hardworking grounded realism, 35mm film grain, zero neon, no text
+47. **`rts_end_110.jpg`** — Вектор `110` · Хард-Форк Хартии
+    > Wide 16:9 morning sunlight flooding through tall curved viewport shutters into Zenith-0 circular Charter Hall, fresh raw titanium floor plates laid beside old scratched ones, warm balanced zinc and amber daylight, quiet new beginning, 35mm film grain, zero neon, no text
+48. **`rts_end_111.jpg`** — Вектор `111` · За Пределом Пинга
+    > Wide 16:9 quiet wide shot standing inside an unpressurized Martian observation bay looking across Meridian-4's low regolith-covered domes glowing softly at dawn while a tiny pale blue pinpoint Earth shines high in the dusty twilight sky, serene monumental realism, 35mm film grain, zero neon, no text
+
+> **ИТОГО ПОЛНАЯ КОЛЛЕКЦИЯ «ПРАВО ПОДПИСИ»: `48 / 48` ассетов** (`1` обложка + `23` локации + `8` финалов + `16` портретов — все промты встроены целиком прямо в этот файл!).
+
+---
+
+## 11. После того как файлы будут скачаны — что сделать
 
 1. Проверить и сжать все файлы через `ffmpeg` (в папке `public/assets/shared/` и `public/assets/books/right-to-sign/{places,portraits}/`).
 2. Зарегистрировать все новые ключи в `public/assets/manifest.json` (`places` и `portraits` с русскими `name` и `role`).
-3. Заменить временный `# bg: library_hero` на настоящие ключи `# bg: rts_*` и добавить `# portrait: rts_*` в диалоги Глав I–VI (`story/books/right-to-sign/chapters/ch01/`..`ch06/`), обновить `coverBgKey` и `menuHeroKey` на `cover_right_to_sign`.
+3. Заменить временный `# bg: library_hero` на настоящие ключи `# bg: rts_*` и добавить `# portrait: rts_*` в диалоги Глав I–VIII (`story/books/right-to-sign/chapters/ch01/`..`ch08/`), обновить `coverBgKey` и `menuHeroKey` на `cover_right_to_sign`.
 4. Прогнать полную проверку:
    ```powershell
    npm run test:engine

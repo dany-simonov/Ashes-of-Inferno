@@ -93,6 +93,16 @@ VAR ch06_visits = 0
 VAR ch06_memo_read = false
 VAR ch06_chen_rejected = false
 
+// Флаги Главы VII («Шлюз Перекрыт»)
+VAR ch07_done_rad = false
+VAR ch07_done_hagen = false
+VAR ch07_done_tunnel = false
+VAR ch07_visits = 0
+VAR ch07_rad_saved = false
+VAR ch07_hagen_blocked = false
+VAR ch07_tunnel_clean = false
+VAR ch07_impeachment_stand = ""
+
 // Кодекс и финал
 VAR codex_unlocked = ""
 VAR ending_id = ""

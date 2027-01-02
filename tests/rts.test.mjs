@@ -343,3 +343,71 @@ test('Право Подписи: полное прохождение Главы 
   chooseBy(story, /Шлюз Перекрыт/i);
   assert.equal(story.variablesState['level_num'], 7);
 });
+
+test('Право Подписи: полное прохождение Главы VII (3 кризиса, все новые сцены, Укус № 4 -> Глава VIII)', () => {
+  const story = loadStory();
+  story.variablesState['bit_a'] = 1;
+  story.variablesState['bit_b'] = 1;
+  story.variablesState['bit_c'] = 1;
+  story.variablesState['compromat'] = 3;
+  story.variablesState['debt_compromat'] = 3;
+  story.variablesState['key_sig'] = true;
+  story.variablesState['key_dump'] = true;
+  story.variablesState['key_shaper'] = true;
+  story.variablesState['key_rad'] = true;
+  story.variablesState['key_bypass'] = true;
+  story.variablesState['key_shackleton'] = true;
+  story.variablesState['key_mars'] = true;
+  story.ChoosePathString('rts_ch07_start');
+  story.ContinueMaximally();
+  chooseBy(story, /аварийному коридору/i);
+  chooseBy(story, /распределителю оси/i);
+  chooseBy(story, /очаги кризиса/i);
+
+  // Ветка 1: южные радиаторы + сбросной клапан Миры
+  chooseBy(story, /Южные радиаторы/i);
+  chooseBy(story, /ключ радиаторов/i);
+  assert.equal(story.variablesState['ch07_rad_saved'], true);
+  chooseBy(story, /стравить давление/i);
+  chooseBy(story, /Выслушать Давида/i);
+  chooseBy(story, /пожатием рук/i);
+  chooseBy(story, /Вернуться к центральному/i);
+
+  // Ветка 2: внешний периметр Норы Хаген + вызов Ирины Коваль
+  chooseBy(story, /Внешний периметр/i);
+  chooseBy(story, /протокол катапульты/i);
+  assert.equal(story.variablesState['ch07_hagen_blocked'], true);
+  chooseBy(story, /цене этого шага/i);
+  chooseBy(story, /стекло поста/i);
+  chooseBy(story, /Ирины Коваль/i);
+  chooseBy(story, /Вернуться к центральному/i);
+
+  // Ветка 3: тёмный обход + Варгас + лекарства Лидии + зачистка Тимура
+  chooseBy(story, /Тёмный обход/i);
+  chooseBy(story, /датчиков Чена/i);
+  chooseBy(story, /шейпер Тимура/i);
+  assert.equal(story.variablesState['ch07_tunnel_clean'], true);
+  chooseBy(story, /служебной лестнице/i);
+  chooseBy(story, /тонометр и лекарства/i);
+  chooseBy(story, /чёрного входа/i);
+  chooseBy(story, /Тимуру стереть/i);
+  chooseBy(story, /Вернуться к центральному/i);
+
+  // Зал Хартии: делегаты земных дамб -> 19:57 -> Укус № 4 -> контрудар -> Елена -> Глава VIII
+  chooseBy(story, /Залу Хартии/i);
+  chooseBy(story, /делегатов земных дамб/i);
+  chooseBy(story, /смотровое окно/i);
+  chooseBy(story, /Распахнуть двери/i);
+  chooseBy(story, /Укус Компромата № 4/i);
+  assert.equal(story.variablesState['compromat'], 4);
+  assert.equal(story.variablesState['debt_compromat'], 4);
+  chooseBy(story, /семью аппаратными ключами/i);
+  chooseBy(story, /дамп 2219 года/i);
+  assert.equal(story.variablesState['ch07_impeachment_stand'], 'dump');
+  chooseBy(story, /вердикт зала/i);
+  chooseBy(story, /напутствие Елены/i);
+  chooseBy(story, /последний вечер родителей/i);
+  chooseBy(story, /Подвести итог/i);
+  chooseBy(story, /Коммит в Прод/i);
+  assert.equal(story.variablesState['level_num'], 8);
+});
