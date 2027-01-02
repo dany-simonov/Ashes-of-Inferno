@@ -2,7 +2,7 @@
 # format: spread
 # chapter: Глава II · Теневая Сторона
 # subtitle: Бит 001 · Зенит-0, Ось 0 g и южные радиаторы
-# bg: library_hero
+# bg: rts_zero_g_hub
 # music: rts_deep
 # unlock_codex: rts_p_hub_0g
 # unlock_codex: rts_w_coriolis

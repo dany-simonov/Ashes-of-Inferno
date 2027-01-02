@@ -1,6 +1,6 @@
 === rts_ch02_canteen ===
 # format: narrative
-# bg: library_hero
+# bg: rts_zero_g_hub
 # music: rts_lobby
 # unlock_codex: rts_place_l4_drydock
 # unlock_codex: rts_p_lagrange_l4

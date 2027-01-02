@@ -1,7 +1,8 @@
 === rts_ch06_bite_fallout ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_zero_g_hub
 # music: rts_crisis
+# portrait: rts_elena
 # speaker: Елена Сторм
 # speaker_role: Старший секретарь Президиума
 

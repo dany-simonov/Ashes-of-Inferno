@@ -1,6 +1,6 @@
 === rts_ch03_optics_history ===
 # format: narrative
-# bg: library_hero
+# bg: rts_quorum_stack
 # music: rts_deep
 # unlock_codex: rts_t_cryo_cable
 # unlock_codex: rts_w_kwc

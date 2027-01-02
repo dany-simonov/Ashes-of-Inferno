@@ -1,6 +1,6 @@
 === rts_ch07_vargas_ruling ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_charter_hall
 # music: rts_finale
 # speaker: Судья Варгас
 # speaker_role: Антимонопольный Арбитраж · Заключительное слово

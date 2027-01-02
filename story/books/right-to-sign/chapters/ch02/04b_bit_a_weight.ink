@@ -1,6 +1,6 @@
 === rts_ch02_bit_a_weight ===
 # format: narrative
-# bg: library_hero
+# bg: rts_radiator_wing
 # music: rts_deep
 # unlock_codex: rts_w_death_law
 # unlock_codex: rts_w_slang_cold_backup

@@ -1,10 +1,11 @@
 === rts_ch03_salon_laurens ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_quorum_stack
 # music: rts_corp
 # unlock_codex: rts_place_rotterdam_wall
 # unlock_codex: rts_place_singapore_raft
 # unlock_codex: rts_w_era_2026
+# portrait: rts_laurens
 # speaker: Виктор Лауренс
 # speaker_role: CEO «Гелиос-Грид»
 
@@ -29,7 +30,7 @@
 
 === rts_ch03_salon_laurens_end ===
 # format: narrative
-# bg: library_hero
+# bg: rts_quorum_stack
 # music: rts_lobby
 
 Лауренс молча погасил карту Земли и кивнул на дверь. Теперь оставалось заглянуть в соседний салон к Наоко Танаке — пока она не ушла на голосование.

@@ -1,9 +1,10 @@
 === rts_ch07_lydia_vargas_meds ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_underground_bypass
 # music: rts_deep
 # unlock_codex: rts_c_lydia
 # unlock_codex: rts_p_lydia_room
+# portrait: rts_lidia
 # speaker: Лидия Грей
 # speaker_role: Независимый биохирург Кольца B
 

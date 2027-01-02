@@ -1,10 +1,11 @@
 === rts_ch03_salon_tanaka ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_quorum_stack
 # music: rts_lobby
 # unlock_codex: rts_f_aqua
 # unlock_codex: rts_p_hydro_deck
 # unlock_codex: rts_f_water_riot
+# portrait: rts_naoko
 # speaker: Наоко Танака
 # speaker_role: CEO «АкваСинтез»
 
@@ -29,8 +30,9 @@
 
 === rts_ch03_salon_tanaka_done ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_quorum_stack
 # music: rts_lobby
+# portrait: rts_naoko
 # speaker: Наоко Танака
 # speaker_role: CEO «АкваСинтез»
 

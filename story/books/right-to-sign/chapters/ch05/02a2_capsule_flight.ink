@@ -1,6 +1,6 @@
 === rts_ch05_capsule_flight ===
 # format: narrative
-# bg: library_hero
+# bg: rts_mass_driver
 # music: rts_mars
 # unlock_codex: rts_p_cryo_depots
 # unlock_codex: rts_w_delta_v_economics

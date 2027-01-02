@@ -1,6 +1,6 @@
 === rts_ch05_gallery_enter ===
 # format: narrative
-# bg: library_hero
+# bg: rts_shackleton_gallery
 # music: rts_deep
 # unlock_codex: rts_p_ice_pits
 # unlock_codex: rts_p_lunar_union_hall

@@ -1,6 +1,6 @@
 === rts_ch04_dorm_board ===
 # format: narrative
-# bg: library_hero
+# bg: rts_ring_b_corridor
 # music: rts_deep
 # unlock_codex: rts_f_shackleton_mutiny
 # unlock_codex: rts_w_zero_class

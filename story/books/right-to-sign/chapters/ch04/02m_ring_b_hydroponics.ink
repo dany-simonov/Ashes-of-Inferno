@@ -1,6 +1,6 @@
 === rts_ch04_belt_workers ===
 # format: narrative
-# bg: library_hero
+# bg: rts_ring_b_corridor
 # music: rts_deep
 # unlock_codex: rts_t_algae_vat
 # unlock_codex: rts_p_hydro_deck

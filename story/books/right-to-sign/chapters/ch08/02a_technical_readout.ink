@@ -1,6 +1,6 @@
 === rts_ch08_technical_readout ===
 # format: narrative
-# bg: library_hero
+# bg: rts_charter_hall
 # music: rts_corp
 # unlock_codex: rts_t_fusion_dt
 # unlock_codex: rts_t_he3_myth

@@ -2,7 +2,7 @@
 # format: spread
 # chapter: Итог Главы IV · Бит 011 пройден
 # subtitle: Вылет к южному полюсу Луны · Кратер «Шеклтон»
-# bg: library_hero
+# bg: rts_ring_b_corridor
 # music: rts_mars
 ~ location_name = "Переходный шлюз · Рейс на Шеклтон"
 

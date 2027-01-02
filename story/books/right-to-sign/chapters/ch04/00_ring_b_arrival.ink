@@ -2,7 +2,7 @@
 # format: spread
 # chapter: Глава IV · Лизинг Тела
 # subtitle: Бит 011 · Кольцо B (0,77 g) и клиника «Вектор-Мед»
-# bg: library_hero
+# bg: rts_ring_b_corridor
 # music: rts_pulse
 # unlock_codex: rts_p_ring_b
 # unlock_codex: rts_p_vector_clinic

@@ -1,6 +1,6 @@
 === rts_ch06_wait_reply ===
 # format: narrative
-# bg: library_hero
+# bg: rts_zenit_exterior
 # music: rts_mars
 # unlock_codex: rts_w_data_delay_politics
 # unlock_codex: rts_w_noise_discipline

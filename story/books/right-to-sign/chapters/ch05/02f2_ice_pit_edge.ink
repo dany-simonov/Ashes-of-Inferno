@@ -1,6 +1,6 @@
 === rts_ch05_ice_pit_edge ===
 # format: narrative
-# bg: library_hero
+# bg: rts_shackleton_gallery
 # music: rts_deep
 # unlock_codex: rts_t_oxygen_candle
 # unlock_codex: rts_p_ice_pits

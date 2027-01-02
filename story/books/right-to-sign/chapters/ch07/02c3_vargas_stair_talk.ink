@@ -1,6 +1,6 @@
 === rts_ch07_tunnel_vargas_talk ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_underground_bypass
 # music: rts_deep
 # unlock_codex: rts_f_arbitration
 # unlock_codex: rts_f_bioethics

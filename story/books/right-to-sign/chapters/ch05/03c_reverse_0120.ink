@@ -1,6 +1,6 @@
 === rts_ch05_rev_0120 ===
 # format: narrative
-# bg: library_hero
+# bg: rts_mass_driver
 # music: rts_pulse
 # unlock_codex: rts_t_airlock_cycle
 

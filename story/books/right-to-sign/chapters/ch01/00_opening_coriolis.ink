@@ -2,7 +2,7 @@
 # format: spread
 # chapter: Глава I · Исполняющий обязанности
 # subtitle: Бит 000 · Зенит-0, Кольцо A (0,78 g)
-# bg: library_hero
+# bg: rts_ring_a_atrium
 # music: rts_deep
 # unlock_codex: rts_p_zenith0
 # unlock_codex: rts_p_ring_a
@@ -39,12 +39,13 @@
 
 === rts_ch01_elena_briefing ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_ring_a_atrium
 # music: rts_lobby
 # unlock_codex: rts_c_max
 # unlock_codex: rts_c_elena
 # unlock_codex: rts_charter_art_14
 # unlock_codex: rts_t_key_sig
+# portrait: rts_elena
 # speaker: Елена Сторм
 # speaker_role: Старший секретарь Президиума
 ~ key_sig = true
@@ -78,10 +79,11 @@
 
 === rts_ch01_elena_why ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_ring_a_atrium
 # music: rts_lobby
 # unlock_codex: rts_case_verner_crash
 # unlock_codex: rts_w_parent_incident
+# portrait: rts_elena
 # speaker: Елена Сторм
 # speaker_role: Старший секретарь Президиума
 Елена не отвела взгляда. Она аккуратно развернула один из планшетов к себе, погасила экран и только потом ответила.

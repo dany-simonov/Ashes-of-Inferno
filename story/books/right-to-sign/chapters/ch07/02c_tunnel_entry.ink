@@ -1,6 +1,6 @@
 === rts_ch07_tunnel_entry ===
 # format: narrative
-# bg: library_hero
+# bg: rts_underground_bypass
 # music: rts_pulse
 # unlock_codex: rts_p_ring_b
 # unlock_codex: rts_t_mesh_beacon

@@ -1,6 +1,6 @@
 === rts_ch06_parents_memo ===
 # format: narrative
-# bg: library_hero
+# bg: rts_quartz_vault
 # music: rts_deep
 # unlock_codex: rts_c_anna
 # unlock_codex: rts_c_heinrich

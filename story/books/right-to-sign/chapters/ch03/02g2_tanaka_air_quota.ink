@@ -1,10 +1,11 @@
 === rts_ch03_tanaka_air_quota ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_quorum_stack
 # music: rts_lobby
 # unlock_codex: rts_t_sabatier
 # unlock_codex: rts_t_hydrogel_wall
 # unlock_codex: rts_t_air_scrubbers
+# portrait: rts_naoko
 # speaker: Наоко Танака
 # speaker_role: CEO «АкваСинтез»
 

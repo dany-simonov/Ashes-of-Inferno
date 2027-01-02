@@ -1,9 +1,10 @@
 === rts_ch02_david_tea ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_chevron_workshop
 # music: rts_deep
 # unlock_codex: rts_f_earth_unions
 # unlock_codex: rts_t_orbital_clock
+# portrait: rts_david
 # speaker: Давид Коэн
 # speaker_role: Главный инженер радиаторов · «Шеврон-0»
 

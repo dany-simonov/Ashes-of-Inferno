@@ -1,9 +1,10 @@
 === rts_ch04_klein_archive ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_vector_clinic
 # music: rts_corp
 # unlock_codex: rts_w_era_2026
 # unlock_codex: rts_w_confed_birth
+# portrait: rts_klein
 # speaker: д-р Маркус Кляйн
 # speaker_role: CEO «Вектор-Мед»
 

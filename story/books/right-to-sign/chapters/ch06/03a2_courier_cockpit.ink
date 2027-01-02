@@ -1,6 +1,6 @@
 === rts_ch06_courier_cockpit ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_zenit_exterior
 # music: rts_mars
 # unlock_codex: rts_f_cargo_pilots
 # unlock_codex: rts_t_plasma_tug

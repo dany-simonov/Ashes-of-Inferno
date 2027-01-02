@@ -1,9 +1,10 @@
 === rts_ch07_hall_approach ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_charter_hall
 # music: rts_crisis
 # unlock_codex: rts_p_charter_hall
 # unlock_codex: rts_c_elena
+# portrait: rts_elena
 # speaker: Елена Сторм
 # speaker_role: Старший секретарь Президиума
 ~ location_name = "Зенит-0 · Предбанник Зала Хартии"

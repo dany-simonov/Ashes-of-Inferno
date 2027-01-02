@@ -1,9 +1,10 @@
 === rts_ch06_mars_storm ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_meridian_mars
 # music: rts_mars
 # unlock_codex: rts_w_solar_storms
 # unlock_codex: rts_t_aerogel_ins
+# portrait: rts_sofia
 # speaker: д-р София Морено
 # speaker_role: Руководитель форпоста «Меридиан-4»
 

@@ -1,6 +1,6 @@
 === rts_ch02_null_hall ===
 # format: narrative
-# bg: library_hero
+# bg: rts_zero_g_hub
 # music: rts_deep
 # unlock_codex: rts_p_grey_market
 # unlock_codex: rts_t_mesh_beacon

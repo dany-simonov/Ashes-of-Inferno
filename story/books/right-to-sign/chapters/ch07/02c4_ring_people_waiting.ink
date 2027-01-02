@@ -1,6 +1,6 @@
 === rts_ch07_tunnel_people ===
 # format: narrative
-# bg: library_hero
+# bg: rts_underground_bypass
 # music: rts_deep
 # unlock_codex: rts_w_noise_discipline
 # unlock_codex: rts_w_religion_2222

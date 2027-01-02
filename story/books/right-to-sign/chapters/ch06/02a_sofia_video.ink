@@ -1,10 +1,11 @@
 === rts_ch06_sofia_video ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_meridian_mars
 # music: rts_mars
 # unlock_codex: rts_c_sofia
 # unlock_codex: rts_p_mars_dome
 # unlock_codex: rts_w_mars_atmosphere
+# portrait: rts_sofia
 # speaker: д-р София Морено
 # speaker_role: Руководитель форпоста «Меридиан-4» · Запись (-14 мин 18 с)
 ~ ch06_done_sofia = true

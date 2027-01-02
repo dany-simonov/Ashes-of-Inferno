@@ -2,7 +2,7 @@
 # format: spread
 # chapter: Глава III · Трафик и Лобби
 # subtitle: Бит 010 · Стек «Кворум-Нет», уровень 0-B
-# bg: library_hero
+# bg: rts_quorum_stack
 # music: rts_corp
 # unlock_codex: rts_p_quorum_vault
 # unlock_codex: rts_f_quorum

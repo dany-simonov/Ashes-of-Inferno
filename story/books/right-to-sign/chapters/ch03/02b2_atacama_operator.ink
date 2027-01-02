@@ -1,6 +1,6 @@
 === rts_ch03_atacama_operator ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_atacama_relay
 # music: rts_pulse
 # unlock_codex: rts_p_nordic_archive
 # unlock_codex: rts_place_baikal_cold

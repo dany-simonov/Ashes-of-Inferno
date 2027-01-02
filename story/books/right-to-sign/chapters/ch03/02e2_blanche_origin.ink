@@ -1,9 +1,10 @@
 === rts_ch03_blanche_origin ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_quorum_stack
 # music: rts_corp
 # unlock_codex: rts_f_compromat_broker
 # unlock_codex: rts_w_slang_hardfork
+# portrait: rts_blanche
 # speaker: Артур Бланш
 # speaker_role: Старший юрист-лоббист
 

@@ -1,9 +1,10 @@
 === rts_ch06_chen_ultimatum ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_zenit_exterior
 # music: rts_corp
 # unlock_codex: rts_w_slang_failover
 # unlock_codex: rts_w_slang_rollback
+# portrait: rts_chen
 # speaker: Саймон Чен
 # speaker_role: CEO «Кворум-Нет» · Приоритетный канал
 
@@ -26,7 +27,7 @@
 
 === rts_ch06_chen_done ===
 # format: narrative
-# bg: library_hero
+# bg: rts_zenit_exterior
 # music: rts_mars
 
 Экран тихо погас. Теперь все три раздела пакета были разобраны — оставалось только отправить короткий ответ на Марс и прожить двадцать восемь минут ожидания, пока курьер подходит к орбите «Зенита-0».

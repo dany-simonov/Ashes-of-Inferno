@@ -1,6 +1,6 @@
 === rts_ch05_driver_enter ===
 # format: narrative
-# bg: library_hero
+# bg: rts_mass_driver
 # music: rts_mars
 # unlock_codex: rts_p_mass_driver
 # unlock_codex: rts_t_mass_driver_tech

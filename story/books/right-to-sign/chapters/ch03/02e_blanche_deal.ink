@@ -1,9 +1,10 @@
 === rts_ch03_blanche_deal ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_quorum_stack
 # music: rts_corp
 # unlock_codex: rts_c_blanche
 # unlock_codex: rts_f_vector_compliance
+# portrait: rts_blanche
 # speaker: Артур Бланш
 # speaker_role: Старший юрист-лоббист
 
@@ -35,8 +36,9 @@
 
 === rts_ch03_blanche_soft ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_quorum_stack
 # music: rts_corp
+# portrait: rts_blanche
 # speaker: Артур Бланш
 # speaker_role: Старший юрист-лоббист
 
@@ -49,8 +51,9 @@
 
 === rts_ch03_blanche_hard ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_quorum_stack
 # music: rts_pulse
+# portrait: rts_blanche
 # speaker: Артур Бланш
 # speaker_role: Старший юрист-лоббист
 

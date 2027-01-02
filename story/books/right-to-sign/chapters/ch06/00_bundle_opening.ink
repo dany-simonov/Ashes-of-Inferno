@@ -2,7 +2,7 @@
 # format: spread
 # chapter: Глава VI · Пакет с Марса
 # subtitle: Бит 101 · Задержка 14 мин 18 с · «Меридиан-4»
-# bg: library_hero
+# bg: rts_zenit_exterior
 # music: rts_mars
 # unlock_codex: rts_tech_dtns_bundle
 # unlock_codex: rts_p_meridian4

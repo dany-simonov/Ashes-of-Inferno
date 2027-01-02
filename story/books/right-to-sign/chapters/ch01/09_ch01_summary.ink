@@ -2,7 +2,7 @@
 # format: spread
 # chapter: Итог Главы I · Бит 000 пройден
 # subtitle: Переход к лифту деротации · Ось 0 g
-# bg: library_hero
+# bg: rts_ring_a_atrium
 # music: rts_lobby
 ~ location_name = "Зенит-0 · Лифт на ось 0 g"
 

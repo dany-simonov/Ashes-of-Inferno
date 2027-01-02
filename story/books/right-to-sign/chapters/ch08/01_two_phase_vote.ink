@@ -1,6 +1,6 @@
 === rts_ch08_phase_one ===
 # format: narrative
-# bg: library_hero
+# bg: rts_charter_hall
 # music: rts_finale
 # unlock_codex: rts_index_uptime
 # unlock_codex: rts_slang_white_gray

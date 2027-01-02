@@ -1,6 +1,6 @@
 === rts_ch02_lift_memory ===
 # format: narrative
-# bg: library_hero
+# bg: rts_zero_g_hub
 # music: rts_deep
 # unlock_codex: rts_w_tier_system
 # unlock_codex: rts_w_offshore_orbits

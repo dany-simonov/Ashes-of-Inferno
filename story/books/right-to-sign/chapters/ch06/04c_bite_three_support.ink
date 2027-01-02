@@ -1,6 +1,6 @@
 === rts_ch06_bite_support ===
 # format: narrative
-# bg: library_hero
+# bg: rts_zero_g_hub
 # music: rts_deep
 # unlock_codex: rts_f_chevron
 # unlock_codex: rts_f_shackleton_union

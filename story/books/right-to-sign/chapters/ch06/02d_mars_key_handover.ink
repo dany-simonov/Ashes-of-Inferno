@@ -1,7 +1,8 @@
 === rts_ch06_key_handover ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_quartz_vault
 # music: rts_mars
+# portrait: rts_sofia
 # speaker: д-р София Морено
 # speaker_role: Руководитель форпоста «Меридиан-4»
 

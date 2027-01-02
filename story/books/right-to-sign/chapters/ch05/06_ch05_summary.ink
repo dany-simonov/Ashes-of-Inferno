@@ -2,7 +2,7 @@
 # format: spread
 # chapter: Итог Главы V · Бит 100 пройден
 # subtitle: Входящий конверт «Меридиана-4» · 14 мин 18 с
-# bg: library_hero
+# bg: rts_shackleton_rim
 # music: rts_mars
 ~ location_name = "Луна → Орбита · Сеанс 2222-M4"
 

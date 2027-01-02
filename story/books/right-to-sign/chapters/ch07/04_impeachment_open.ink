@@ -1,6 +1,6 @@
 === rts_ch07_impeachment_open ===
 # format: narrative
-# bg: library_hero
+# bg: rts_charter_hall
 # music: rts_crisis
 # unlock_codex: rts_c_blanche
 # unlock_codex: rts_f_presidium

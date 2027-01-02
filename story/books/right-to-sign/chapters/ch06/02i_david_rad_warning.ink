@@ -1,9 +1,10 @@
 === rts_ch06_david_warning ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_radiator_wing
 # music: rts_pulse
 # unlock_codex: rts_place_zenit_rad_ring
 # unlock_codex: rts_w_thermal_budget
+# portrait: rts_david
 # speaker: Давид Коэн
 # speaker_role: Главный инженер радиаторов · Канал шейпера
 

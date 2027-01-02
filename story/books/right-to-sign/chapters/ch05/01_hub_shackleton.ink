@@ -1,6 +1,6 @@
 === rts_ch05_hub_intro ===
 # format: narrative
-# bg: library_hero
+# bg: rts_shackleton_gallery
 # music: rts_mars
 # unlock_codex: rts_t_dust_mitigation
 # unlock_codex: rts_p_shackleton_rim
@@ -19,7 +19,7 @@
 
 === rts_ch05_hub ===
 # format: choice
-# bg: library_hero
+# bg: rts_shackleton_gallery
 # music: rts_mars
 
 {ch05_visits == 0:Низкая гравитация непривычно тянет плечи вверх. Куда направиться первым?|{ch05_visits == 1:Два направления ещё открыты. Время на орбите уходит быстрее, чем здесь.|{ch05_visits == 2:Последняя точка — или сразу к Олегу на реверсивный разбор телеметрии ночи «В-04».|Все основные места пройдены — пора запускать обратный разбор ночи «В-04».}}}

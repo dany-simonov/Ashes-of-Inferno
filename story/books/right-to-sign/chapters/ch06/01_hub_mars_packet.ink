@@ -1,6 +1,6 @@
 === rts_ch06_hub_intro ===
 # format: narrative
-# bg: library_hero
+# bg: rts_zenit_exterior
 # music: rts_mars
 # unlock_codex: rts_charter_art_22
 # unlock_codex: rts_p_mars_vault
@@ -17,7 +17,7 @@
 
 === rts_ch06_hub ===
 # format: choice
-# bg: library_hero
+# bg: rts_zenit_exterior
 # music: rts_mars
 
 {ch06_visits == 0:Экран ждёт касания. С чего начнёшь разбор пакета?|{ch06_visits == 1:Остаётся ещё два раздела — корабль медленно снижается к орбите 2 400 км.|{ch06_visits == 2:Последний раздел перед входом в периметр «Зенита-0».|Все сектора разобраны — пора ждать ответ Марса и готовиться к стыковке.}}}

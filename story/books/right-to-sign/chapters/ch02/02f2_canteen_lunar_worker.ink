@@ -1,6 +1,6 @@
 === rts_ch02_canteen_long ===
 # format: narrative
-# bg: library_hero
+# bg: rts_zero_g_hub
 # music: rts_lobby
 # unlock_codex: rts_p_asteroid_tug
 # unlock_codex: rts_t_dust_mitigation

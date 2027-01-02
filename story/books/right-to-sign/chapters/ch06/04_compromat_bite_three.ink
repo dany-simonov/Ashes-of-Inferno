@@ -2,7 +2,7 @@
 # format: spread
 # chapter: Укус Компромата № 3
 # subtitle: Слив в публичную сеть на входе в док
-# bg: library_hero
+# bg: rts_zenit_exterior
 # music: rts_crisis
 # unlock_codex: rts_f_press_pool
 # unlock_codex: rts_slang_cold_coffee

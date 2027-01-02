@@ -1,9 +1,10 @@
 === rts_ch05_koval_truth ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_shackleton_rim
 # music: rts_corp
 # unlock_codex: rts_c_koval
 # unlock_codex: rts_charter_art_44
+# portrait: rts_irina
 # speaker: Ирина Коваль
 # speaker_role: CEO «Перигей»
 
@@ -39,8 +40,9 @@
 
 === rts_ch05_koval_pact ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_shackleton_rim
 # music: rts_mars
+# portrait: rts_irina
 # speaker: Ирина Коваль
 # speaker_role: CEO «Перигей»
 
@@ -51,8 +53,9 @@
 
 === rts_ch05_koval_cool ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_shackleton_rim
 # music: rts_corp
+# portrait: rts_irina
 # speaker: Ирина Коваль
 # speaker_role: CEO «Перигей»
 

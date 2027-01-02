@@ -1,7 +1,8 @@
 === rts_ch06_sofia_reply ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_meridian_mars
 # music: rts_mars
+# portrait: rts_sofia
 # speaker: д-р София Морено
 # speaker_role: Руководитель форпоста «Меридиан-4» (+28 мин 36 с)
 

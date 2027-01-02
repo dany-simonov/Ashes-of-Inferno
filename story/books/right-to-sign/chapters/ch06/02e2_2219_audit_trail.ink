@@ -1,6 +1,6 @@
 === rts_ch06_2219_audit ===
 # format: narrative
-# bg: library_hero
+# bg: rts_quartz_vault
 # music: rts_pulse
 # unlock_codex: rts_case_rhine_audit
 # unlock_codex: rts_t_telemetry_shadow

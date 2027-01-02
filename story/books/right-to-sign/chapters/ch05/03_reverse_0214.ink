@@ -2,7 +2,7 @@
 # format: spread
 # chapter: Реверс телеметрии · 02:14
 # subtitle: Шаг 1 из 5 · Отход буксира «Перигея»
-# bg: library_hero
+# bg: rts_mass_driver
 # music: rts_pulse
 # unlock_codex: rts_t_telemetry_shadow
 ~ location_name = "Реверс · 02:14 ночи инцидента"

@@ -1,6 +1,6 @@
 === rts_ch04_lydia_surgery ===
 # format: narrative
-# bg: library_hero
+# bg: rts_underground_bypass
 # music: rts_pulse
 # unlock_codex: rts_t_immunosuppress
 # unlock_codex: rts_t_bioprint
@@ -19,8 +19,9 @@
 
 === rts_ch04_lydia_after ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_underground_bypass
 # music: rts_deep
+# portrait: rts_lidia
 # speaker: Лидия Грей
 # speaker_role: Подпольный микрохирург
 

@@ -1,6 +1,6 @@
 === rts_ch01_transit_tube ===
 # format: narrative
-# bg: library_hero
+# bg: rts_ring_a_atrium
 # music: rts_lobby
 # unlock_codex: rts_p_transit_tube
 # unlock_codex: rts_w_synthetic_food

@@ -1,12 +1,13 @@
 === rts_ch02_hagen_enter ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_orbdozor_tug
 # music: rts_deep
 # unlock_codex: rts_c_hagen
 # unlock_codex: rts_p_orbdosor_tower
 # unlock_codex: rts_w_kessler_risk
 # unlock_codex: rts_t_lidar_debris
 # unlock_codex: rts_t_plasma_tug
+# portrait: rts_nora
 # speaker: Нора Хаген
 # speaker_role: Капитан буксирного звена «ОрбДозор»
 ~ ch02_done_hagen = true
@@ -25,8 +26,9 @@
 
 === rts_ch02_hagen_question ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_orbdozor_tug
 # music: rts_deep
+# portrait: rts_nora
 # speaker: Нора Хаген
 # speaker_role: Капитан буксирного звена «ОрбДозор»
 
@@ -49,9 +51,10 @@
 
 === rts_ch02_hagen_tug ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_orbdozor_tug
 # music: rts_pulse
 # unlock_codex: rts_f_cargo_pilots
+# portrait: rts_nora
 # speaker: Нора Хаген
 # speaker_role: Капитан буксирного звена «ОрбДозор»
 
@@ -68,8 +71,9 @@
 
 === rts_ch02_hagen_quiet ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_orbdozor_tug
 # music: rts_deep
+# portrait: rts_nora
 # speaker: Нора Хаген
 # speaker_role: Капитан буксирного звена «ОрбДозор»
 

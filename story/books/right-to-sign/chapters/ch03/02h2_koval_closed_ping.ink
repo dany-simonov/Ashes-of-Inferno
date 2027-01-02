@@ -1,10 +1,11 @@
 === rts_ch03_koval_ping ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_shackleton_gallery
 # music: rts_mars
 # unlock_codex: rts_c_koval
 # unlock_codex: rts_f_perigee
 # unlock_codex: rts_p_perigee_tower
+# portrait: rts_irina
 # speaker: Ирина Коваль
 # speaker_role: CEO «Перигей» · Закрытый канал «Шеклтона» (RTT 2,56 с)
 

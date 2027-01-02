@@ -1,6 +1,6 @@
 === rts_ch01_cabin_night ===
 # format: narrative
-# bg: library_hero
+# bg: rts_ring_a_atrium
 # music: rts_deep
 # unlock_codex: rts_t_fibrosis
 # unlock_codex: rts_w_education

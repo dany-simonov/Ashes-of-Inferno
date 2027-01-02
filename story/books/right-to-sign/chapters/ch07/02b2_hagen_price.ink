@@ -1,9 +1,10 @@
 === rts_ch07_hagen_price ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_orbdozor_tug
 # music: rts_deep
 # unlock_codex: rts_w_kessler_risk
 # unlock_codex: rts_f_cargo_pilots
+# portrait: rts_nora
 # speaker: Нора Хаген
 # speaker_role: Капитан буксирного звена «ОрбДозор»
 

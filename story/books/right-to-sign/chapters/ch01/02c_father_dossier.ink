@@ -1,6 +1,6 @@
 === rts_ch01_dossier_enter ===
 # format: narrative
-# bg: library_hero
+# bg: rts_ring_a_atrium
 # music: rts_deep
 # unlock_codex: rts_c_anna
 # unlock_codex: rts_c_heinrich
@@ -32,7 +32,7 @@
 
 === rts_ch01_dossier_anna ===
 # format: narrative
-# bg: library_hero
+# bg: rts_ring_a_atrium
 # music: rts_lobby
 # unlock_codex: rts_w_thermal_budget
 # unlock_codex: rts_charter_art_53
@@ -50,10 +50,11 @@
 
 === rts_ch01_dossier_m4 ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_ring_a_atrium
 # music: rts_deep
 # unlock_codex: rts_case_m4_window
 # unlock_codex: rts_t_nm6
+# portrait: rts_elena
 # speaker: Елена Сторм
 # speaker_role: Старший секретарь Президиума
 Макс показал короткую строку о четырёх байтах и о Марсе. Елена не удивилась — только едва заметно выпрямила спину и придвинула стул ближе.

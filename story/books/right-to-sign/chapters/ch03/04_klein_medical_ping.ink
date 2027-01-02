@@ -1,10 +1,11 @@
 === rts_ch03_klein_ping ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_quorum_stack
 # music: rts_pulse
 # unlock_codex: rts_t_nm6
 # unlock_codex: rts_f_vector
 # unlock_codex: rts_c_klein
+# portrait: rts_klein
 # speaker: д-р Маркус Кляйн
 # speaker_role: CEO «Вектор-Мед» · Приоритетный канал
 

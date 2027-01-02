@@ -1,10 +1,11 @@
 === rts_ch01_bite_one ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_ring_a_atrium
 # music: rts_pulse
 # unlock_codex: rts_f_compromat_broker
 # unlock_codex: rts_slang_cold_coffee
 ~ location_name = "Зенит-0 · Выход из зала"
+# portrait: rts_blanche
 # speaker: Артур Бланш
 # speaker_role: Старший юрист-лоббист
 ~ compromat += 1

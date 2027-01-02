@@ -1,9 +1,10 @@
 === rts_ch06_elena_call ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_zenit_exterior
 # music: rts_pulse
 # unlock_codex: rts_c_elena
 # unlock_codex: rts_f_orbdosor
+# portrait: rts_elena
 # speaker: Елена Сторм
 # speaker_role: Старший секретарь Президиума · Запись с «Зенита-0»
 ~ ch06_done_zenit = true

@@ -1,6 +1,6 @@
 === rts_ch01_b04_enter ===
 # format: narrative
-# bg: library_hero
+# bg: rts_airlock_b04
 # music: rts_lobby
 ~ ch01_done_b04 = true
 ~ ch01_visits += 1
@@ -8,7 +8,7 @@
 
 === rts_ch01_b04_after_tube ===
 # format: narrative
-# bg: library_hero
+# bg: rts_airlock_b04
 # music: rts_pulse
 # unlock_codex: rts_t_airlock_cycle
 # unlock_codex: rts_t_key_dump
@@ -43,7 +43,7 @@
 
 === rts_ch01_b04_dump ===
 # format: narrative
-# bg: library_hero
+# bg: rts_airlock_b04
 # music: rts_pulse
 # unlock_codex: rts_t_cold_log
 # unlock_codex: rts_t_seal_torque
@@ -60,7 +60,7 @@
 
 === rts_ch01_b04_stealth ===
 # format: narrative
-# bg: library_hero
+# bg: rts_airlock_b04
 # music: rts_deep
 # unlock_codex: rts_t_telemetry_shadow
 # unlock_codex: rts_t_faraday_case
@@ -75,7 +75,7 @@
 
 === rts_ch01_b04_anomaly ===
 # format: narrative
-# bg: library_hero
+# bg: rts_airlock_b04
 # music: rts_pulse
 
 Официальная сводка утверждала, что уплотнительный клапан лопнул за одну целую восемь десятых секунды, мгновенно выбросив атмосферу в вакуум.

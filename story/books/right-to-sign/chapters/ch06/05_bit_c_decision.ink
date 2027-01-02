@@ -1,6 +1,6 @@
 === rts_ch06_bit_c ===
 # format: choice
-# bg: library_hero
+# bg: rts_zero_g_hub
 # music: rts_crisis
 # unlock_codex: rts_w_slang_commit
 ~ location_name = "Зенит-0 · Шлюз В-сектора"
@@ -20,7 +20,7 @@
 
 === rts_ch06_bit_c_zenit ===
 # format: narrative
-# bg: library_hero
+# bg: rts_zero_g_hub
 # music: rts_deep
 
 — Мы не имеем права бросать сто сорок миллионов за дамбами и двести сорок восемь тысяч здесь, — твёрдо сказал Макс. — Если чинить систему — то прямо в её сердце.
@@ -29,7 +29,7 @@
 
 === rts_ch06_bit_c_space ===
 # format: narrative
-# bg: library_hero
+# bg: rts_zero_g_hub
 # music: rts_mars
 
 — Старый узел слишком тесно связан с деньгами тех, кто продаёт воздух, — ответил Макс ровно. — Центр тяжести уходит туда, где правду нельзя переписать за двенадцать миллисекунд: к Луне и Марсу.

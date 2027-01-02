@@ -2,7 +2,7 @@
 # format: spread
 # chapter: Глава V · Кратер Шеклтон
 # subtitle: Бит 100 · Луна (0,165 g · пинг 1,28 с)
-# bg: library_hero
+# bg: rts_shackleton_rim
 # music: rts_mars
 # unlock_codex: rts_p_shackleton
 # unlock_codex: rts_p_shackleton_rim

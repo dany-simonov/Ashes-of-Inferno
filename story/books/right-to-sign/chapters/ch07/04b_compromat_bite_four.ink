@@ -2,7 +2,7 @@
 # format: spread
 # chapter: Укус Компромата № 4
 # subtitle: Последняя серая папка Артура Бланша
-# bg: library_hero
+# bg: rts_charter_hall
 # music: rts_crisis
 # unlock_codex: rts_w_slang_cold_backup
 # unlock_codex: rts_charter_art_60

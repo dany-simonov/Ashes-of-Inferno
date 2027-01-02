@@ -1,6 +1,6 @@
 === rts_ch02_night_airlock ===
 # format: narrative
-# bg: library_hero
+# bg: rts_zenit_exterior
 # music: rts_deep
 # unlock_codex: rts_p_shuttle_bay
 # unlock_codex: rts_t_gyro_ring

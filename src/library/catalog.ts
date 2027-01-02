@@ -82,7 +82,7 @@ export const LIBRARY_BOOKS: BookDefinition[] = [
     readTime: '~4–5 ч',
     description:
       'Орбитальная столица «Зенит-0», 2222 год. После внезапного инцидента временный мандат переходит к сыну — но совет директоров не ставит его ни в грош.',
-    coverBgKey: 'library_hero',
+    coverBgKey: 'cover_right_to_sign',
     saveNamespace: 'right_to_sign_saves_v01',
   },
 ];

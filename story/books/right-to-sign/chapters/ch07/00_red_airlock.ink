@@ -2,7 +2,7 @@
 # format: spread
 # chapter: Глава VII · Шлюз Перекрыт
 # subtitle: Бит 110 · Чрезвычайное положение на «Зените-0»
-# bg: library_hero
+# bg: rts_airlock_b04
 # music: rts_crisis
 # unlock_codex: rts_tech_aerogel_whipple
 # unlock_codex: rts_p_radiator_wings

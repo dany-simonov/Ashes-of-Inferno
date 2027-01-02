@@ -1,6 +1,6 @@
 === rts_ch01_atrium_enter ===
 # format: narrative
-# bg: library_hero
+# bg: rts_ring_a_atrium
 # music: rts_lobby
 # unlock_codex: rts_w_kwc
 # unlock_codex: rts_w_earth_view_effect
@@ -36,7 +36,7 @@
 
 === rts_ch01_atrium_official ===
 # format: narrative
-# bg: library_hero
+# bg: rts_ring_a_atrium
 # music: rts_lobby
 # unlock_codex: rts_f_press_pool
 
@@ -52,7 +52,7 @@
 
 === rts_ch01_atrium_insider ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_ring_a_atrium
 # music: rts_lobby
 # unlock_codex: rts_w_fifth_review
 # unlock_codex: rts_f_arbitration
@@ -70,7 +70,7 @@
 
 === rts_ch01_atrium_tech ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_ring_a_atrium
 # music: rts_deep
 # unlock_codex: rts_t_air_scrubbers
 # unlock_codex: rts_f_chevron

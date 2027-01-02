@@ -1,6 +1,6 @@
 === rts_ch08_quiet_pause ===
 # format: narrative
-# bg: library_hero
+# bg: rts_charter_hall
 # music: rts_deep
 # unlock_codex: rts_p_silent_chapel
 # unlock_codex: rts_p_helios_node

@@ -2,7 +2,7 @@
 # format: spread
 # chapter: Итог Главы III · Бит 010 пройден
 # subtitle: Спуск на Кольцо B · Клиника «Вектор-Мед»
-# bg: library_hero
+# bg: rts_quorum_stack
 # music: rts_lobby
 ~ location_name = "Зенит-0 · Спуск на Кольцо B (0,77 g)"
 

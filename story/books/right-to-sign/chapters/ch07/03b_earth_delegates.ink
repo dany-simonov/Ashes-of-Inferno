@@ -1,6 +1,6 @@
 === rts_ch07_earth_delegates ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_charter_hall
 # music: rts_corp
 # unlock_codex: rts_f_earth_dams
 # unlock_codex: rts_p_earth_dams

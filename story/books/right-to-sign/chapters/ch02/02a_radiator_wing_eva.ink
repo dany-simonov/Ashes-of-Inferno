@@ -1,6 +1,6 @@
 === rts_ch02_rad_enter ===
 # format: narrative
-# bg: library_hero
+# bg: rts_radiator_wing
 # music: rts_deep
 # unlock_codex: rts_p_radiator_wings
 # unlock_codex: rts_w_vacuum_radiators

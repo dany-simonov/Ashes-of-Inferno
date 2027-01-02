@@ -472,9 +472,9 @@ export const RTS_BOOK: BookConfig = {
   themeClass: 'cobalt-theme',
   particleVariant: 'grid',
   saveNamespace: 'right_to_sign_saves_v01',
-  menuHeroKey: 'library_hero',
+  menuHeroKey: 'cover_right_to_sign',
   menuMusicKey: 'rts_menu',
-  fallbackBgKey: 'library_hero',
+  fallbackBgKey: 'rts_ring_a_atrium',
   engineSchema: {
     defaultBg: 'library_hero',
     defaultMusic: 'rts_menu',

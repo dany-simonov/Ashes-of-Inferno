@@ -1,10 +1,11 @@
 === rts_ch03_atacama_link ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_atacama_relay
 # music: rts_pulse
 # unlock_codex: rts_case_silent_tuesday
 # unlock_codex: rts_tech_dtns_bundle
 # unlock_codex: rts_w_signal_latency
+# portrait: rts_chen
 # speaker: Саймон Чен
 # speaker_role: CEO «Кворум-Нет»
 

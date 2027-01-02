@@ -1,10 +1,11 @@
 === rts_ch03_compliance_mirror ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_quorum_stack
 # music: rts_pulse
 # unlock_codex: rts_w_compliance_ai
 # unlock_codex: rts_w_dark_data
 # unlock_codex: rts_t_telemetry_shadow
+# portrait: rts_chen
 # speaker: Саймон Чен
 # speaker_role: CEO «Кворум-Нет»
 
@@ -41,7 +42,7 @@
 
 === rts_ch03_mirror_shaper ===
 # format: narrative
-# bg: library_hero
+# bg: rts_quorum_stack
 # music: rts_pulse
 
 Пока Чен отвернулся к карте земного кольца, Макс скользнул ладонью под поручень — туда, где прятался сервисный разъём старой калибровки, о котором успел шепнуть Тимур. Крохотный переходник встал на место без щелчка. Через три секунды серая полоса «вероятного использования аналогового буфера» мягко рассосалась и заменилась скучной записью о проверке давления на вентиле.
@@ -52,8 +53,9 @@
 
 === rts_ch03_mirror_direct ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_quorum_stack
 # music: rts_corp
+# portrait: rts_chen
 # speaker: Саймон Чен
 # speaker_role: CEO «Кворум-Нет»
 
@@ -65,8 +67,9 @@
 
 === rts_ch03_mirror_deal ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_quorum_stack
 # music: rts_corp
+# portrait: rts_chen
 # speaker: Саймон Чен
 # speaker_role: CEO «Кворум-Нет»
 

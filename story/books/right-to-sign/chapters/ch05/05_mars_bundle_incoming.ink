@@ -1,6 +1,6 @@
 === rts_ch05_mars_incoming ===
 # format: narrative
-# bg: library_hero
+# bg: rts_mass_driver
 # music: rts_mars
 # unlock_codex: rts_p_meridian4
 # unlock_codex: rts_c_sofia

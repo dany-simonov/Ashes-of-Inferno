@@ -1,6 +1,6 @@
 === rts_ch03_optics_enter ===
 # format: narrative
-# bg: library_hero
+# bg: rts_quorum_stack
 # music: rts_pulse
 # unlock_codex: rts_p_laser_spire
 # unlock_codex: rts_t_laser_comms

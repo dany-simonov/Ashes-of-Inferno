@@ -1,6 +1,6 @@
 === rts_ch05_rim_walk ===
 # format: narrative
-# bg: library_hero
+# bg: rts_shackleton_rim
 # music: rts_mars
 # unlock_codex: rts_t_eva_suit
 # unlock_codex: rts_w_solar_storms

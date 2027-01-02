@@ -1,6 +1,6 @@
 === rts_ch04_street_life ===
 # format: narrative
-# bg: library_hero
+# bg: rts_ring_b_corridor
 # music: rts_deep
 # unlock_codex: rts_w_orbit_air_scent
 # unlock_codex: rts_w_synthetic_food

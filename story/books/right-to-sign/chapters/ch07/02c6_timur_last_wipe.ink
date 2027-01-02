@@ -1,9 +1,10 @@
 === rts_ch07_timur_last_wipe ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_underground_bypass
 # music: rts_pulse
 # unlock_codex: rts_c_timur
 # unlock_codex: rts_t_faraday_case
+# portrait: rts_timur
 # speaker: Тимур Асадов
 # speaker_role: Бывший аналитик «Комплаенса» · «Нулевой»
 

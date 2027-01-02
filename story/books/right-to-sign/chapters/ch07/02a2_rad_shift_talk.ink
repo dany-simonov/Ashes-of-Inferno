@@ -1,10 +1,11 @@
 === rts_ch07_rad_shift_talk ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_radiator_wing
 # music: rts_deep
 # unlock_codex: rts_f_chevron
 # unlock_codex: rts_f_strike_2216
 # unlock_codex: rts_t_oxygen_candle
+# portrait: rts_david
 # speaker: Давид Коэн
 # speaker_role: Главный инженер радиаторов · «Шеврон-0»
 

@@ -1,9 +1,10 @@
 === rts_ch05_rev_2340 ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_mass_driver
 # music: rts_mars
 # unlock_codex: rts_c_anna
 # unlock_codex: rts_c_heinrich
+# portrait: rts_anna
 # speaker: Анна Вернер
 # speaker_role: Голосовой след · 23:40, за два с половиной часа до отхода
 ~ ch05_reverse_done = true

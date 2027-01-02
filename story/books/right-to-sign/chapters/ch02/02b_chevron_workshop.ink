@@ -1,11 +1,12 @@
 === rts_ch02_chevron_workshop ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_chevron_workshop
 # music: rts_deep
 # unlock_codex: rts_c_david
 # unlock_codex: rts_p_chevron_lounge
 # unlock_codex: rts_f_strike_2216
 # unlock_codex: rts_t_key_rad
+# portrait: rts_david
 # speaker: Давид Коэн
 # speaker_role: Главный инженер радиаторов · «Шеврон-0»
 
@@ -28,7 +29,7 @@
 
 === rts_ch02_chevron_key_choice ===
 # format: choice
-# bg: library_hero
+# bg: rts_chevron_workshop
 # music: rts_deep
 
 Как принять аварийный ключ радиаторов у профсоюза «Шеврон-0»?
@@ -47,8 +48,9 @@
 
 === rts_ch02_david_answer ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_chevron_workshop
 # music: rts_deep
+# portrait: rts_david
 # speaker: Давид Коэн
 # speaker_role: Главный инженер радиаторов · «Шеврон-0»
 
@@ -63,8 +65,9 @@
 
 === rts_ch02_david_trust ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_chevron_workshop
 # music: rts_deep
+# portrait: rts_david
 # speaker: Давид Коэн
 # speaker_role: Главный инженер радиаторов · «Шеврон-0»
 

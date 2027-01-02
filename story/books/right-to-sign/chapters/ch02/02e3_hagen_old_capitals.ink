@@ -1,10 +1,11 @@
 === rts_ch02_hagen_protocol ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_orbdozor_tug
 # music: rts_deep
 # unlock_codex: rts_p_geneva_ruin
 # unlock_codex: rts_p_singapore_sea
 # unlock_codex: rts_t_aerogel_ins
+# portrait: rts_nora
 # speaker: Нора Хаген
 # speaker_role: Капитан буксирного звена «ОрбДозор»
 

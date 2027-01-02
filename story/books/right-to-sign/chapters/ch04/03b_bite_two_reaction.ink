@@ -1,6 +1,6 @@
 === rts_ch04_bite_two_reaction ===
 # format: narrative
-# bg: library_hero
+# bg: rts_ring_b_corridor
 # music: rts_pulse
 # unlock_codex: rts_t_cold_log
 # unlock_codex: rts_w_slang_cold_backup

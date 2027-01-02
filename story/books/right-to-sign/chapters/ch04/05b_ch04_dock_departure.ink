@@ -1,6 +1,6 @@
 === rts_ch04_dock_departure ===
 # format: narrative
-# bg: library_hero
+# bg: rts_airlock_b04
 # music: rts_mars
 # unlock_codex: rts_p_shuttle_bay
 # unlock_codex: rts_w_delta_v_economics

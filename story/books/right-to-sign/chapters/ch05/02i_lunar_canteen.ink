@@ -1,6 +1,6 @@
 === rts_ch05_lunar_canteen ===
 # format: narrative
-# bg: library_hero
+# bg: rts_shackleton_gallery
 # music: rts_mars
 # unlock_codex: rts_w_low_g_sports
 # unlock_codex: rts_w_education

@@ -1,11 +1,12 @@
 === rts_ch02_timur_stack_lesson ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_null_bunker
 # music: rts_pulse
 # unlock_codex: rts_w_slang_throttling
 # unlock_codex: rts_w_slang_blackout
 # unlock_codex: rts_w_slang_failover
 # unlock_codex: rts_w_slang_rollback
+# portrait: rts_timur
 # speaker: Тимур Асадов
 # speaker_role: Бывший аналитик «Комплаенса» · Сектор «Нулевых»
 

@@ -1,6 +1,6 @@
 === rts_ch04_clinic_enter ===
 # format: narrative
-# bg: library_hero
+# bg: rts_vector_clinic
 # music: rts_corp
 # unlock_codex: rts_c_klein
 # unlock_codex: rts_f_vector

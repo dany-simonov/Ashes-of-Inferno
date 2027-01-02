@@ -1,9 +1,10 @@
 === rts_ch02_timur_data ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_null_bunker
 # music: rts_pulse
 # unlock_codex: rts_t_packet_stamp
 # unlock_codex: rts_t_post_quantum
+# portrait: rts_timur
 # speaker: Тимур Асадов
 # speaker_role: Бывший аналитик «Комплаенса» · Сектор «Нулевых»
 
@@ -21,8 +22,9 @@
 
 === rts_ch02_timur_dump_found ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_null_bunker
 # music: rts_pulse
+# portrait: rts_timur
 # speaker: Тимур Асадов
 # speaker_role: Бывший аналитик «Комплаенса» · Сектор «Нулевых»
 
@@ -38,8 +40,9 @@
 
 === rts_ch02_timur_no_dump ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_null_bunker
 # music: rts_pulse
+# portrait: rts_timur
 # speaker: Тимур Асадов
 # speaker_role: Бывший аналитик «Комплаенса» · Сектор «Нулевых»
 

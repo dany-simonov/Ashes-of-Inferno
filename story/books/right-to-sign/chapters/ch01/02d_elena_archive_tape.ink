@@ -1,9 +1,10 @@
 === rts_ch01_elena_tape ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_ring_a_atrium
 # music: rts_deep
 # unlock_codex: rts_t_voice_audit
 # unlock_codex: rts_w_sleep_cycles
+# portrait: rts_elena
 # speaker: Елена Сторм
 # speaker_role: Старший секретарь Президиума
 

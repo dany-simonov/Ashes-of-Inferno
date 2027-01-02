@@ -1,6 +1,6 @@
 === rts_ch03_canteen_0b ===
 # format: narrative
-# bg: library_hero
+# bg: rts_quorum_stack
 # music: rts_lobby
 # unlock_codex: rts_f_baltic_synd
 # unlock_codex: rts_f_kestrel_log

@@ -1,6 +1,6 @@
 === rts_ch04_belt_enter ===
 # format: narrative
-# bg: library_hero
+# bg: rts_ring_b_corridor
 # music: rts_deep
 # unlock_codex: rts_p_thermal_slum
 # unlock_codex: rts_f_water_riot

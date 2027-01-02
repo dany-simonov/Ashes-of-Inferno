@@ -1,10 +1,11 @@
 === rts_ch03_chen_walk ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_quorum_stack
 # music: rts_corp
 # unlock_codex: rts_w_data_delay_politics
 # unlock_codex: rts_w_slang_uptime
 # unlock_codex: rts_w_slang_leasing_body
+# portrait: rts_chen
 # speaker: Саймон Чен
 # speaker_role: CEO «Кворум-Нет»
 

@@ -1,6 +1,6 @@
 === rts_ch01_boardroom_enter ===
 # format: narrative
-# bg: library_hero
+# bg: rts_boardroom_sla
 # music: rts_corp
 # unlock_codex: rts_f_helios
 # unlock_codex: rts_f_aqua

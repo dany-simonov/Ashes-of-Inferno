@@ -1,6 +1,6 @@
 === rts_ch03_broker_ledger ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_quorum_stack
 # music: rts_lobby
 # unlock_codex: rts_f_press_pool
 # unlock_codex: rts_slang_cold_coffee

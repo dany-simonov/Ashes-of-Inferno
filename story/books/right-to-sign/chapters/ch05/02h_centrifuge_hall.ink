@@ -1,6 +1,6 @@
 === rts_ch05_centrifuge ===
 # format: narrative
-# bg: library_hero
+# bg: rts_shackleton_gallery
 # music: rts_deep
 # unlock_codex: rts_p_centrifuge_hall
 # unlock_codex: rts_p_lunar_medbay

@@ -1,9 +1,10 @@
 === rts_ch04_lydia_supply ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_underground_bypass
 # music: rts_deep
 # unlock_codex: rts_f_zeros_net
 # unlock_codex: rts_f_independent_devs
+# portrait: rts_lidia
 # speaker: Лидия Грей
 # speaker_role: Подпольный микрохирург
 

@@ -1,6 +1,6 @@
 === rts_ch04_vargas_meeting ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_ring_b_corridor
 # music: rts_lobby
 # unlock_codex: rts_f_arbitration
 # unlock_codex: rts_f_bioethics
@@ -30,7 +30,7 @@
 
 === rts_ch04_vargas_helped ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_ring_b_corridor
 # music: rts_lobby
 # speaker: Судья Варгас
 # speaker_role: Член Антимонопольного Арбитража

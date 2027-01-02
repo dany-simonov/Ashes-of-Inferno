@@ -1,6 +1,6 @@
 === rts_ch04_lydia_recovery ===
 # format: narrative
-# bg: library_hero
+# bg: rts_underground_bypass
 # music: rts_deep
 # unlock_codex: rts_t_seal_torque
 # unlock_codex: rts_t_mesh_beacon

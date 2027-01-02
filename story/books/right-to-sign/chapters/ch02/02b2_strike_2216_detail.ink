@@ -1,10 +1,11 @@
 === rts_ch02_strike_history ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_chevron_workshop
 # music: rts_deep
 # unlock_codex: rts_f_solar_guards
 # unlock_codex: rts_t_seal_torque
 # unlock_codex: rts_t_oxygen_candle
+# portrait: rts_david
 # speaker: Давид Коэн
 # speaker_role: Главный инженер радиаторов · «Шеврон-0»
 

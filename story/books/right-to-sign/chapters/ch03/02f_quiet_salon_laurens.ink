@@ -1,6 +1,6 @@
 === rts_ch03_salon_enter ===
 # format: choice
-# bg: library_hero
+# bg: rts_quorum_stack
 # music: rts_lobby
 # unlock_codex: rts_p_quiet_salons
 # unlock_codex: rts_w_corporate_citizenship

@@ -1,6 +1,6 @@
 === rts_ch06_meridian_life ===
 # format: narrative
-# bg: library_hero
+# bg: rts_meridian_mars
 # music: rts_mars
 # unlock_codex: rts_p_mars_dish
 # unlock_codex: rts_p_mars_airlock

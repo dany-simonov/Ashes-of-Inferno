@@ -1,6 +1,6 @@
 === rts_ch04_laundry_alley ===
 # format: narrative
-# bg: library_hero
+# bg: rts_underground_bypass
 # music: rts_deep
 # unlock_codex: rts_p_lydia_room
 # unlock_codex: rts_f_cryo_meds

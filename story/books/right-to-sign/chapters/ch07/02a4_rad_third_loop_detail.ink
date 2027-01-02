@@ -1,6 +1,6 @@
 === rts_ch07_rad_bleed_valve ===
 # format: narrative
-# bg: library_hero
+# bg: rts_radiator_wing
 # music: rts_crisis
 # unlock_codex: rts_t_seal_torque
 # unlock_codex: rts_t_droplet_radiator

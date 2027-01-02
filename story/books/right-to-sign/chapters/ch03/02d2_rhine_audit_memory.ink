@@ -1,6 +1,6 @@
 === rts_ch03_rhine_memory ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_quorum_stack
 # music: rts_deep
 # unlock_codex: rts_case_rhine_audit
 # unlock_codex: rts_w_fifth_review

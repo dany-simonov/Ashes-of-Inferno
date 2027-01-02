@@ -1,6 +1,6 @@
 === rts_ch05_ice_union ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_shackleton_gallery
 # music: rts_deep
 # unlock_codex: rts_charter_art_44
 # unlock_codex: rts_f_shackleton_union

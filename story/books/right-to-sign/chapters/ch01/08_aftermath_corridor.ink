@@ -1,10 +1,11 @@
 === rts_ch01_aftermath ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_ring_a_atrium
 # music: rts_deep
 # unlock_codex: rts_p_hub_0g
 # unlock_codex: rts_f_zeros_net
 ~ location_name = "Зенит-0 · Галерея Кольца A"
+# portrait: rts_elena
 # speaker: Елена Сторм
 # speaker_role: Старший секретарь Президиума
 Елена ждала его в узкой стеклянной галерее над техническим желобом — там, где шум кондиционеров перекрывал направленные микрофоны с верхнего яруса. Она молча пролистала серую папку, которую передал Бланш, и закрыла её так аккуратно, будто боялась оставить ещё один отпечаток.

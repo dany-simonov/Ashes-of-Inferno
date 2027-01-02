@@ -1,9 +1,10 @@
 === rts_ch04_bite_two ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_vector_clinic
 # music: rts_pulse
 # unlock_codex: rts_w_slang_blackout
 # unlock_codex: rts_t_override_token
+# portrait: rts_klein
 # speaker: д-р Маркус Кляйн
 # speaker_role: CEO «Вектор-Мед» · Укус Компромата № 2
 ~ location_name = "Зенит-0 · Выход из «Вектор-Мед»"

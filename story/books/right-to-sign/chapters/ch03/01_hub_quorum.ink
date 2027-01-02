@@ -1,6 +1,6 @@
 === rts_ch03_hub_intro ===
 # format: narrative
-# bg: library_hero
+# bg: rts_quorum_stack
 # music: rts_lobby
 # unlock_codex: rts_w_lobby_mechanics
 # unlock_codex: rts_t_smart_contracts
@@ -17,7 +17,7 @@
 
 === rts_ch03_hub ===
 # format: choice
-# bg: library_hero
+# bg: rts_quorum_stack
 # music: rts_lobby
 
 До предварительного голосования остаётся время. {ch03_visits == 0:С чего начнёшь обход?|{ch03_visits == 1:Два направления ещё открыты — голоса пока не собраны.|{ch03_visits == 2:Последняя встреча перед тем, как откроется зал голосования.|Все основные крылья пройдены — пора на голосование SLA.}}}

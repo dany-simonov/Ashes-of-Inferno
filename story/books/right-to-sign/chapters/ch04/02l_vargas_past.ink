@@ -1,6 +1,6 @@
 === rts_ch04_vargas_past ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_ring_b_corridor
 # music: rts_lobby
 # unlock_codex: rts_w_arbitration_law
 # unlock_codex: rts_w_charter_2149

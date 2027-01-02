@@ -1,6 +1,6 @@
 === rts_ch05_water_law ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_shackleton_gallery
 # music: rts_deep
 # unlock_codex: rts_t_water_currency
 # unlock_codex: rts_w_closed_loop

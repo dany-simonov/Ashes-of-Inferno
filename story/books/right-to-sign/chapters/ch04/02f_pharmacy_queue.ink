@@ -1,6 +1,6 @@
 === rts_ch04_pharmacy_queue ===
 # format: narrative
-# bg: library_hero
+# bg: rts_ring_b_corridor
 # music: rts_deep
 # unlock_codex: rts_t_bone_therapy
 # unlock_codex: rts_t_recycle_pellet

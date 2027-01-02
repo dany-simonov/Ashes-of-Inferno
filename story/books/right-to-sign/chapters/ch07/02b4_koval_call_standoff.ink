@@ -1,9 +1,10 @@
 === rts_ch07_koval_standoff ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_orbdozor_tug
 # music: rts_mars
 # unlock_codex: rts_c_koval
 # unlock_codex: rts_charter_art_44
+# portrait: rts_irina
 # speaker: Ирина Коваль
 # speaker_role: CEO «Перигей» · Луна (RTT 2,56 с)
 

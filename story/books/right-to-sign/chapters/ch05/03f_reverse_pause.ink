@@ -1,6 +1,6 @@
 === rts_ch05_rev_summary_pause ===
 # format: narrative
-# bg: library_hero
+# bg: rts_mass_driver
 # music: rts_mars
 # unlock_codex: rts_w_signal_latency
 # unlock_codex: rts_w_mars_atmosphere

@@ -1,7 +1,8 @@
 === rts_ch04_klein_dialogue ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_vector_clinic
 # music: rts_pulse
+# portrait: rts_klein
 # speaker: д-р Маркус Кляйн
 # speaker_role: CEO «Вектор-Мед»
 
@@ -33,8 +34,9 @@
 
 === rts_ch04_klein_poker ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_vector_clinic
 # music: rts_pulse
+# portrait: rts_klein
 # speaker: д-р Маркус Кляйн
 # speaker_role: CEO «Вектор-Мед»
 
@@ -47,8 +49,9 @@
 
 === rts_ch04_klein_resist ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_vector_clinic
 # music: rts_pulse
+# portrait: rts_klein
 # speaker: д-р Маркус Кляйн
 # speaker_role: CEO «Вектор-Мед»
 
@@ -59,8 +62,9 @@
 
 === rts_ch04_klein_direct ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_vector_clinic
 # music: rts_pulse
+# portrait: rts_klein
 # speaker: д-р Маркус Кляйн
 # speaker_role: CEO «Вектор-Мед»
 

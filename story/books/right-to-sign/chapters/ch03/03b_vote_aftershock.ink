@@ -1,6 +1,6 @@
 === rts_ch03_vote_aftershock ===
 # format: narrative
-# bg: library_hero
+# bg: rts_quorum_stack
 # music: rts_pulse
 # unlock_codex: rts_w_slang_commit
 # unlock_codex: rts_w_slang_ping

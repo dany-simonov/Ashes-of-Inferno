@@ -2,7 +2,7 @@
 # format: spread
 # chapter: Глава VIII · Коммит в Прод
 # subtitle: Бит 111 · Зал Хартии, двухфазная фиксация
-# bg: library_hero
+# bg: rts_charter_hall
 # music: rts_finale
 # unlock_codex: rts_mem_zenit_day
 # unlock_codex: rts_tech_pq_lattice

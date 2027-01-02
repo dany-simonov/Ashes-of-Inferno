@@ -1,6 +1,6 @@
 === rts_ch02_pressure ===
 # format: narrative
-# bg: library_hero
+# bg: rts_radiator_wing
 # music: rts_pulse
 # unlock_codex: rts_p_quorum_vault
 # unlock_codex: rts_t_laser_comms

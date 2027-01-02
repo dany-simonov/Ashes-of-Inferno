@@ -2,7 +2,7 @@
 # format: spread
 # chapter: Итог Главы II · Бит 001 пройден
 # subtitle: Стек «Кворум-Нет» · Уровень 0-B
-# bg: library_hero
+# bg: rts_zero_g_hub
 # music: rts_lobby
 ~ location_name = "Зенит-0 · Подход к стеку Кворум-Нет"
 

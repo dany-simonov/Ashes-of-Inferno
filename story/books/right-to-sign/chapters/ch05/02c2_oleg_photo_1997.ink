@@ -1,9 +1,10 @@
 === rts_ch05_oleg_past ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_mass_driver
 # music: rts_mars
 # unlock_codex: rts_w_orbitals_physiology
 # unlock_codex: rts_t_mag_boots
+# portrait: rts_oleg
 # speaker: Олег Савин
 # speaker_role: Главный диспетчер катапульты · «Шеклтон»
 

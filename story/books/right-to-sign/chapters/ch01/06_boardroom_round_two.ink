@@ -1,10 +1,11 @@
 === rts_ch01_round_two ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_boardroom_sla
 # music: rts_pulse
 # unlock_codex: rts_c_klein
 # unlock_codex: rts_c_chen
 # unlock_codex: rts_c_koval
+# portrait: rts_klein
 # speaker: д-р Маркус Кляйн
 # speaker_role: CEO «Вектор-Мед»
 Маркус Кляйн заговорил тихо, почти ласково — так разговаривает хирург, объясняющий пациенту, почему обезболивание нужно оплачивать отдельно. На его правой скуле в ровном холодном свете едва блеснула тонкая титановая полоска лицевого протеза.
@@ -42,7 +43,7 @@
 
 === rts_ch01_r2_refuse ===
 # format: narrative
-# bg: library_hero
+# bg: rts_boardroom_sla
 # music: rts_pulse
 # unlock_codex: rts_charter_art_31
 # unlock_codex: rts_t_throttle_mode
@@ -59,10 +60,11 @@
 
 === rts_ch01_r2_koval ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_boardroom_sla
 # music: rts_mars
 # unlock_codex: rts_slang_ping_tax
 # unlock_codex: rts_p_shackleton
+# portrait: rts_irina
 # speaker: Ирина Коваль
 # speaker_role: CEO «Перигей» · канал с Луны (RTT 2,56 с)
 — Если «Зенит-0» не научится слышать «Шеклтон» с задержкой в две с половиной секунды, — сказал Макс, глядя прямо в объектив на стене, — скоро вы начнёте разговаривать с нами только через катапульту. Я не собираюсь перекладывать цену орбитального комфорта на южный кратер.
@@ -77,7 +79,7 @@
 
 === rts_ch01_r2_freeze ===
 # format: narrative
-# bg: library_hero
+# bg: rts_boardroom_sla
 # music: rts_lobby
 # unlock_codex: rts_charter_art_60
 

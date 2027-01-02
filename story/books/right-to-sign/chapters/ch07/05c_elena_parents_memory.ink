@@ -1,9 +1,10 @@
 === rts_ch07_elena_parents ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_charter_hall
 # music: rts_finale
 # unlock_codex: rts_c_anna
 # unlock_codex: rts_c_heinrich
+# portrait: rts_elena
 # speaker: Елена Сторм
 # speaker_role: Старший секретарь Президиума
 

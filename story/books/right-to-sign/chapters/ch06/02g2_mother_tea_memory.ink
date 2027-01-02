@@ -1,6 +1,6 @@
 === rts_ch06_tea_memory ===
 # format: narrative
-# bg: library_hero
+# bg: rts_ring_a_atrium
 # music: rts_deep
 # unlock_codex: rts_w_sleep_cycles
 # unlock_codex: rts_w_earth_view_effect

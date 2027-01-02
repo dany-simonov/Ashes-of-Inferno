@@ -1,6 +1,6 @@
 === rts_ch05_koval_enter ===
 # format: narrative
-# bg: library_hero
+# bg: rts_shackleton_rim
 # music: rts_corp
 # unlock_codex: rts_p_perigee_tower
 # unlock_codex: rts_f_perigee

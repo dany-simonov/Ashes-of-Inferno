@@ -1,6 +1,6 @@
 === rts_ch01_hub_intro ===
 # format: narrative
-# bg: library_hero
+# bg: rts_ring_a_atrium
 # music: rts_deep
 # unlock_codex: rts_p_werner_office
 # unlock_codex: rts_w_sla
@@ -17,7 +17,7 @@
 
 === rts_ch01_hub ===
 # format: choice
-# bg: library_hero
+# bg: rts_ring_a_atrium
 # music: rts_deep
 
 На табло 07:24 + {ch01_visits * 48} мин. {ch01_visits == 0:У тебя чистый запас времени.|{ch01_visits == 1:Остаётся время ещё на одну-две плотные проверки.|До совета остаётся меньше часа — пора решать, идёшь ли дальше или сразу в предбанник зала.}}

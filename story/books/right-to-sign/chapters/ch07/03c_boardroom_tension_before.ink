@@ -1,6 +1,6 @@
 === rts_ch07_five_before_eight ===
 # format: narrative
-# bg: library_hero
+# bg: rts_charter_hall
 # music: rts_corp
 # unlock_codex: rts_c_laurens
 # unlock_codex: rts_c_tanaka

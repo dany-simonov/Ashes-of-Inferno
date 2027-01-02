@@ -1,9 +1,10 @@
 === rts_ch02_post_drill_talk ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_radiator_wing
 # music: rts_deep
 # unlock_codex: rts_w_data_delay_politics
 # unlock_codex: rts_w_globalists
+# portrait: rts_david
 # speaker: Давид Коэн
 # speaker_role: Главный инженер радиаторов · «Шеврон-0»
 

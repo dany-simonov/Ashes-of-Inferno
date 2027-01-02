@@ -1,9 +1,10 @@
 === rts_ch05_koval_history ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_shackleton_rim
 # music: rts_corp
 # unlock_codex: rts_w_confed_birth
 # unlock_codex: rts_case_kepler_2179
+# portrait: rts_irina
 # speaker: Ирина Коваль
 # speaker_role: CEO «Перигей»
 

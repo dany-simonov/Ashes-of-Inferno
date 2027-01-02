@@ -2,7 +2,7 @@
 # format: spread
 # chapter: Итог Главы VI · Бит 101 пройден
 # subtitle: Вектор 2³ собран · Впереди ЧП на «Зените-0»
-# bg: library_hero
+# bg: rts_meridian_mars
 # music: rts_crisis
 ~ location_name = "Зенит-0 · Чрезвычайное положение"
 

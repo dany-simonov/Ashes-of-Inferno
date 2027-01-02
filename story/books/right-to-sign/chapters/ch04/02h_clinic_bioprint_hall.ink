@@ -1,9 +1,10 @@
 === rts_ch04_clinic_bioprint ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_vector_clinic
 # music: rts_corp
 # unlock_codex: rts_t_throttle_mode
 # unlock_codex: rts_t_bioprint
+# portrait: rts_klein
 # speaker: д-р Маркус Кляйн
 # speaker_role: CEO «Вектор-Мед»
 

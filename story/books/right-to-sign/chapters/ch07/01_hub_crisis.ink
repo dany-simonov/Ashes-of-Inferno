@@ -1,6 +1,6 @@
 === rts_ch07_hub_intro ===
 # format: narrative
-# bg: library_hero
+# bg: rts_airlock_b04
 # music: rts_crisis
 # unlock_codex: rts_w_slang_blackout
 # unlock_codex: rts_t_airlock_cycle
@@ -17,7 +17,7 @@
 
 === rts_ch07_hub ===
 # format: choice
-# bg: library_hero
+# bg: rts_airlock_b04
 # music: rts_crisis
 
 Гул тревоги ровно стучит по обшивке. {ch07_visits == 0:Куда бросаешься первым?|{ch07_visits == 1:Остаётся время ещё на два узла — температура ползёт вверх.|{ch07_visits == 2:Последняя линия перед очной ставкой в 20:00.|Все ключевые узлы пройдены — пора прорываться в зал импичмента и к Залу Хартии.}}}

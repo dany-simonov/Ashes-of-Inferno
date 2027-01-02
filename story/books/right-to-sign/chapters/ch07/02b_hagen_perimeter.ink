@@ -1,10 +1,11 @@
 === rts_ch07_hagen_standoff ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_orbdozor_tug
 # music: rts_crisis
 # unlock_codex: rts_p_orbdosor_tower
 # unlock_codex: rts_c_hagen
 # unlock_codex: rts_t_lidar_debris
+# portrait: rts_nora
 # speaker: Нора Хаген
 # speaker_role: Капитан буксирного звена «ОрбДозор»
 ~ ch07_done_hagen = true
@@ -35,8 +36,9 @@
 
 === rts_ch07_hagen_key ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_orbdozor_tug
 # music: rts_mars
+# portrait: rts_oleg
 # speaker: Олег Савин
 # speaker_role: Главный диспетчер катапульты · «Шеклтон» (RTT 2,56 с)
 
@@ -54,7 +56,7 @@
 
 === rts_ch07_hagen_block ===
 # format: narrative
-# bg: library_hero
+# bg: rts_orbdozor_tug
 # music: rts_crisis
 
 — Ставь свои буксиры поперёк коридора, капитан, — тихо сказал Макс. — Пусть приказ Лауренса висит в воздухе. Я беру всю ответственность на токен TIER-1.

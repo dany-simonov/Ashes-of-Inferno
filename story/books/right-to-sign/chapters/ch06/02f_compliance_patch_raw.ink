@@ -1,6 +1,6 @@
 === rts_ch06_compliance_raw ===
 # format: narrative
-# bg: library_hero
+# bg: rts_quartz_vault
 # music: rts_pulse
 # unlock_codex: rts_w_compliance_ai
 # unlock_codex: rts_t_nm6

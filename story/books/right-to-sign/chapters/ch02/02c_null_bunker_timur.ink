@@ -1,6 +1,6 @@
 === rts_ch02_null_hall_enter ===
 # format: narrative
-# bg: library_hero
+# bg: rts_null_bunker
 # music: rts_deep
 ~ ch02_done_null = true
 ~ ch02_visits += 1
@@ -8,12 +8,13 @@
 
 === rts_ch02_null_enter ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_null_bunker
 # music: rts_pulse
 # unlock_codex: rts_c_timur
 # unlock_codex: rts_w_zero_class
 # unlock_codex: rts_t_key_shaper
 # unlock_codex: rts_t_faraday_case
+# portrait: rts_timur
 # speaker: Тимур Асадов
 # speaker_role: Бывший аналитик «Комплаенса» · Сектор «Нулевых»
 ~ location_name = "Зенит-0 · Клетка Фарадея"
@@ -44,9 +45,10 @@
 
 === rts_ch02_timur_why ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_null_bunker
 # music: rts_pulse
 # unlock_codex: rts_f_independent_devs
+# portrait: rts_timur
 # speaker: Тимур Асадов
 # speaker_role: Бывший аналитик «Комплаенса» · Сектор «Нулевых»
 

@@ -1,6 +1,6 @@
 === rts_ch07_evac_corridor ===
 # format: narrative
-# bg: library_hero
+# bg: rts_airlock_b04
 # music: rts_crisis
 # unlock_codex: rts_t_airlock_cycle
 # unlock_codex: rts_w_noise_discipline

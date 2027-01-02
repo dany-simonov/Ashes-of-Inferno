@@ -1,6 +1,6 @@
 === rts_ch05_rev_0015 ===
 # format: narrative
-# bg: library_hero
+# bg: rts_mass_driver
 # music: rts_mars
 # unlock_codex: rts_tech_dtns_bundle
 # unlock_codex: rts_case_m4_window

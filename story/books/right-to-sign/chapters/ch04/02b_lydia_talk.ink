@@ -1,11 +1,12 @@
 === rts_ch04_lydia_talk ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_underground_bypass
 # music: rts_deep
 # unlock_codex: rts_c_lydia
 # unlock_codex: rts_tech_fibrosis_patch
 # unlock_codex: rts_t_fibrosis
 # unlock_codex: rts_t_key_bypass
+# portrait: rts_lidia
 # speaker: Лидия Грей
 # speaker_role: Подпольный микрохирург · Бывший резидент «Вектор-Мед»
 
@@ -36,8 +37,9 @@
 
 === rts_ch04_lydia_past ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_underground_bypass
 # music: rts_deep
+# portrait: rts_lidia
 # speaker: Лидия Грей
 # speaker_role: Подпольный микрохирург
 

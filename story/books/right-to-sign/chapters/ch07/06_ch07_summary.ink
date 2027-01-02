@@ -2,7 +2,7 @@
 # format: spread
 # chapter: Итог Главы VII · Бит 110 пройден
 # subtitle: Финальное голосование · Зал Хартии
-# bg: library_hero
+# bg: rts_charter_hall
 # music: rts_finale
 ~ location_name = "Зенит-0 · Пульт Пятого Пересмотра"
 

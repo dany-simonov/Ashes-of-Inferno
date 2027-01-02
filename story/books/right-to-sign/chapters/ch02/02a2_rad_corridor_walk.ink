@@ -1,6 +1,6 @@
 === rts_ch02_rad_walk ===
 # format: narrative
-# bg: library_hero
+# bg: rts_radiator_wing
 # music: rts_deep
 # unlock_codex: rts_w_radiation_belts
 # unlock_codex: rts_w_solar_storms

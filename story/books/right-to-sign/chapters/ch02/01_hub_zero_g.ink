@@ -1,6 +1,6 @@
 === rts_ch02_hub_intro ===
 # format: narrative
-# bg: library_hero
+# bg: rts_zero_g_hub
 # music: rts_deep
 # unlock_codex: rts_t_mag_boots
 # unlock_codex: rts_p_dock_gamma
@@ -17,7 +17,7 @@
 
 === rts_ch02_hub ===
 # format: choice
-# bg: library_hero
+# bg: rts_zero_g_hub
 # music: rts_deep
 
 {ch02_visits == 0:Ось гудит ровным низким басом насосов. Куда двинешься первым?|{ch02_visits == 1:Прошло около сорока минут. Реестр на Кольце A пока не дёргается — есть время ещё на два узла.|Остаётся последняя точка перед тем, как Давид Коэн позовёт на разговор без протокола.}}

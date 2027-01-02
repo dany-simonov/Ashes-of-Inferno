@@ -1,6 +1,6 @@
 === rts_ch03_broker_corridor ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_quorum_stack
 # music: rts_lobby
 # unlock_codex: rts_f_proxy_brokers
 # unlock_codex: rts_f_insurance_synd
@@ -28,7 +28,7 @@
 
 === rts_ch03_broker_done ===
 # format: narrative
-# bg: library_hero
+# bg: rts_quorum_stack
 # music: rts_lobby
 
 Брокер даже не улыбнулся — просто молча кивнул, будто подтвердил доставку коробки болтов, и отошёл к лифту. Внутри осталась неприятная пустота: как легко на этом уровне любое правило превращается в строчку сметы.
@@ -38,7 +38,7 @@
 
 === rts_ch03_broker_refuse ===
 # format: narrative
-# bg: library_hero
+# bg: rts_quorum_stack
 # music: rts_lobby
 
 — Вы ещё слишком молоды для этого коридора, господин Вернер, — негромко обронил посредник. — Надеюсь, через неделю вы всё ещё будете в этом кресле, чтобы понять, сколько стоит чистая совесть в вакууме.

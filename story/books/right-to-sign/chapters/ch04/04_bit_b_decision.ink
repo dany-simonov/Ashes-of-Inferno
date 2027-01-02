@@ -1,9 +1,10 @@
 === rts_ch04_bit_b ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_ring_b_corridor
 # music: rts_pulse
 # unlock_codex: rts_charter_art_60
 # unlock_codex: rts_w_slang_hardfork
+# portrait: rts_timur
 # speaker: Тимур Асадов
 # speaker_role: Защищённый канал · Шейпер трафика
 ~ location_name = "Зенит-0 · Галерея второго сектора"
@@ -40,7 +41,7 @@
 
 === rts_ch04_bit_b_closed ===
 # format: narrative
-# bg: library_hero
+# bg: rts_ring_b_corridor
 # music: rts_corp
 
 — Собирай закрытый контейнер, Тимур. Если мы сейчас обрушим доверие на Кольце B без готового плана, в панике пострадают те же люди, которых мы пытаемся спасти.
@@ -51,7 +52,7 @@
 
 === rts_ch04_bit_b_open ===
 # format: narrative
-# bg: library_hero
+# bg: rts_ring_b_corridor
 # music: rts_pulse
 
 — Готовь открытый дамп, Тимур. Хватит держать людей в темноте ради красивого графика. Когда придёт пакет с Марса, каждый должен увидеть собственный контракт без мелкого шрифта.

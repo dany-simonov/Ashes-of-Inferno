@@ -1,10 +1,11 @@
 === rts_ch03_laurens_earth_coast ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_rotterdam_dam
 # music: rts_corp
 # unlock_codex: rts_f_earth_dams
 # unlock_codex: rts_w_kwc
 # unlock_codex: rts_f_helios
+# portrait: rts_laurens
 # speaker: Виктор Лауренс
 # speaker_role: CEO «Гелиос-Грид»
 

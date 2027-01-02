@@ -1,11 +1,12 @@
 === rts_ch01_anteroom_enter ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_ring_a_atrium
 # music: rts_corp
 # unlock_codex: rts_c_blanche
 # unlock_codex: rts_p_council_anteroom
 # unlock_codex: rts_w_lobby_mechanics
 ~ location_name = "Зенит-0 · Предбанник зала"
+# portrait: rts_blanche
 # speaker: Артур Бланш
 # speaker_role: Старший юрист-лоббист
 Без пятнадцати десять длинный полукруглый предбанник перед залом заседаний опустел. На полированных сланцевых стенах не было ни портретов, ни флагов — только тонкие латунно-титановые таблички со статьями Хартии и редкие индикаторы давления. Из-за толстой двойной створки впереди не просачивалось ни звука.
@@ -42,8 +43,9 @@
 
 === rts_ch01_blanche_accept ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_ring_a_atrium
 # music: rts_corp
+# portrait: rts_blanche
 # speaker: Артур Бланш
 # speaker_role: Старший юрист-лоббист
 Макс провёл пальцем по холодной стеклянной полосе. Устройство тихо щёлкнуло — хэш подтверждён.
@@ -58,8 +60,9 @@
 
 === rts_ch01_blanche_refuse ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_ring_a_atrium
 # music: rts_corp
+# portrait: rts_blanche
 # speaker: Артур Бланш
 # speaker_role: Старший юрист-лоббист
 — Я не подписываю резюме до того, как увижу оригинальные приложения, Артур. Статья шестидесятая требует сорок восемь часов на подготовку.
@@ -74,8 +77,9 @@
 
 === rts_ch01_blanche_leverage ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_ring_a_atrium
 # music: rts_pulse
+# portrait: rts_blanche
 # speaker: Артур Бланш
 # speaker_role: Старший юрист-лоббист
 — Прежде чем я что-то подпишу, объясните мне одну вещь: почему в официальном рапорте клапан рвётся за 1,8 секунды, а в железном буфере «В-04» кто-то аккуратно сбрасывает давление по двенадцать килопаскалей за три минуты до аварии?

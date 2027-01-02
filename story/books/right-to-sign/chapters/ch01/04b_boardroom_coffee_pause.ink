@@ -1,6 +1,6 @@
 === rts_ch01_boardroom_pause ===
 # format: choice
-# bg: library_hero
+# bg: rts_boardroom_sla
 # music: rts_lobby
 # unlock_codex: rts_p_quiet_salons
 # unlock_codex: rts_w_coriolis
@@ -23,10 +23,11 @@
 
 === rts_ch01_pause_tanaka ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_boardroom_sla
 # music: rts_lobby
 # unlock_codex: rts_p_water_ring
 # unlock_codex: rts_w_closed_loop
+# portrait: rts_naoko
 # speaker: Наоко Танака
 # speaker_role: CEO «АкваСинтез»
 
@@ -44,10 +45,11 @@
 
 === rts_ch01_pause_laurens ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_boardroom_sla
 # music: rts_corp
 # unlock_codex: rts_p_earth_dams
 # unlock_codex: rts_case_jakarta_2164
+# portrait: rts_laurens
 # speaker: Виктор Лауренс
 # speaker_role: CEO «Гелиос-Грид»
 
@@ -67,10 +69,11 @@
 
 === rts_ch01_pause_chen ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_boardroom_sla
 # music: rts_pulse
 # unlock_codex: rts_w_compliance_ai
 # unlock_codex: rts_w_dark_data
+# portrait: rts_chen
 # speaker: Саймон Чен
 # speaker_role: CEO «Кворум-Нет»
 

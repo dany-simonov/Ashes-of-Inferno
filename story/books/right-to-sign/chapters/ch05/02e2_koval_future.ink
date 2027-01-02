@@ -1,9 +1,10 @@
 === rts_ch05_koval_earth_vs_moon ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_shackleton_rim
 # music: rts_corp
 # unlock_codex: rts_w_earth_view_effect
 # unlock_codex: rts_w_radiation_belts
+# portrait: rts_irina
 # speaker: Ирина Коваль
 # speaker_role: CEO «Перигей»
 

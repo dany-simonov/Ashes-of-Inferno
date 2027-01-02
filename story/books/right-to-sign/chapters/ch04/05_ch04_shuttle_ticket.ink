@@ -1,10 +1,11 @@
 === rts_ch04_shuttle_ticket ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_ring_b_corridor
 # music: rts_mars
 # unlock_codex: rts_p_shackleton
 # unlock_codex: rts_p_mass_driver
 # unlock_codex: rts_c_oleg
+# portrait: rts_elena
 # speaker: Елена Сторм
 # speaker_role: Старший секретарь Президиума · Канал стыковки
 ~ location_name = "Зенит-0 · Грузовой док на Луну"

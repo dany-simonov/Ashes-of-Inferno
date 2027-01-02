@@ -1,9 +1,10 @@
 === rts_ch02_bit_a_meeting ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_radiator_wing
 # music: rts_corp
 # unlock_codex: rts_t_analog_phone
 # unlock_codex: rts_f_presidium
+# portrait: rts_elena
 # speaker: Елена Сторм
 # speaker_role: Аналоговая линия · Кольцо A
 ~ location_name = "Зенит-0 · Экранированный коллектор"
@@ -40,8 +41,9 @@
 
 === rts_ch02_bit_a_corp ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_radiator_wing
 # music: rts_corp
+# portrait: rts_david
 # speaker: Давид Коэн
 # speaker_role: Главный инженер радиаторов · «Шеврон-0»
 
@@ -55,8 +57,9 @@
 
 === rts_ch02_bit_a_union ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_radiator_wing
 # music: rts_pulse
+# portrait: rts_david
 # speaker: Давид Коэн
 # speaker_role: Главный инженер радиаторов · «Шеврон-0»
 

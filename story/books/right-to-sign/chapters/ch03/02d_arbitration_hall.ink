@@ -1,6 +1,6 @@
 === rts_ch03_arb_enter ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_quorum_stack
 # music: rts_lobby
 # unlock_codex: rts_f_arbitration
 # unlock_codex: rts_w_arbitration_law
@@ -40,7 +40,7 @@
 
 === rts_ch03_arb_promise ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_quorum_stack
 # music: rts_lobby
 # speaker: Референт Арбитража
 # speaker_role: Старый аппарат Генриха Вернера
@@ -54,7 +54,7 @@
 
 === rts_ch03_arb_safe ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_quorum_stack
 # music: rts_deep
 # unlock_codex: rts_t_cold_log
 # speaker: Референт Арбитража

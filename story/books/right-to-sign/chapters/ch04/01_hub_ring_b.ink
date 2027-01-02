@@ -1,6 +1,6 @@
 === rts_ch04_hub_intro ===
 # format: narrative
-# bg: library_hero
+# bg: rts_ring_b_corridor
 # music: rts_deep
 # unlock_codex: rts_t_nm5_legacy
 # unlock_codex: rts_w_slang_leasing_body
@@ -17,7 +17,7 @@
 
 === rts_ch04_hub ===
 # format: choice
-# bg: library_hero
+# bg: rts_ring_b_corridor
 # music: rts_deep
 
 На запястье отсчитывают минуты до 15:00. {ch04_visits == 0:Куда пойдёшь сначала?|{ch04_visits == 1:Остаётся время ещё на два узла — клиника ждёт.|{ch04_visits == 2:Последний шаг перед встречей с Кляйном и вторым ударом компромата.|Пора заходить на приём в «Вектор-Мед» и решать вопрос с режимом публикации (bit_b).}}}

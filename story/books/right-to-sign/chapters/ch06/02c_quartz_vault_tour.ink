@@ -1,10 +1,11 @@
 === rts_ch06_quartz_vault ===
 # format: dialogue
-# bg: library_hero
+# bg: rts_quartz_vault
 # music: rts_mars
 # unlock_codex: rts_t_quartz_storage
 # unlock_codex: rts_t_key_mars
 # unlock_codex: rts_f_cold_archives
+# portrait: rts_sofia
 # speaker: д-р София Морено
 # speaker_role: Руководитель форпоста «Меридиан-4»
 
