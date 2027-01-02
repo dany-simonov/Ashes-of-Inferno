@@ -47,6 +47,25 @@ VAR ch01_kept_cool = false
 VAR ch01_nm6_refused = false
 VAR ch01_koval_respect = false
 
+// Флаги Главы II («Теневая Сторона»)
+VAR ch02_done_rad = false
+VAR ch02_done_null = false
+VAR ch02_done_hagen = false
+VAR ch02_visits = 0
+VAR ch02_dump_analyzed = false
+VAR ch02_hagen_debris = false
+VAR ch02_drill_mode = ""
+
+// Флаги Главы III («Трафик и Лобби»)
+VAR ch03_done_optics = false
+VAR ch03_done_arb = false
+VAR ch03_done_salon = false
+VAR ch03_visits = 0
+VAR ch03_shaper_used = false
+VAR ch03_arb_votes = 0
+VAR ch03_broker_paid = false
+VAR ch03_vote_result = ""
+
 // Кодекс и финал
 VAR codex_unlocked = ""
 VAR ending_id = ""
