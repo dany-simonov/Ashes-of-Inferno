@@ -97,3 +97,101 @@ test('Право Подписи: полное прохождение Главы 
   assert.equal(restored.variablesState['key_sig'], true);
   assert.equal(restored.variablesState['key_dump'], true);
 });
+
+function chooseBy(story, re) {
+  const idx = story.currentChoices.findIndex((c) => re.test(c.text));
+  assert.ok(idx >= 0, `Не найден выбор по ${re}; доступны: ${story.currentChoices.map((c) => c.text).join(' | ')}`);
+  story.ChooseChoiceIndex(idx);
+  story.ContinueMaximally();
+}
+
+test('Право Подписи: полное прохождение Главы II (токены key_rad, key_shaper, лидар Хаген и выбор bit_a)', () => {
+  const story = loadStory();
+  story.variablesState['key_sig'] = true;
+  story.variablesState['key_dump'] = true;
+  story.ChoosePathString('rts_ch02_start');
+  story.ContinueMaximally();
+  chooseBy(story, /шагнуть на ось/i);
+  chooseBy(story, /осмотреть маршруты|Выбрать направление/i);
+  if (/Выбрать направление/i.test(story.currentChoices[0]?.text || '')) chooseBy(story, /Выбрать направление/i);
+
+  // Ветка 1: южные радиаторы и Давид Коэн -> key_rad
+  chooseBy(story, /южным радиаторам/i);
+  chooseBy(story, /техническому рукаву/i);
+  chooseBy(story, /мастерскую «Шеврон-0»/i);
+  chooseBy(story, /решению о ключе/i);
+  chooseBy(story, /Обещать не трогать/i);
+  assert.equal(story.variablesState['key_rad'], true);
+  chooseBy(story, /Вернуться к центральному/i);
+
+  // Ветка 2: Тимур Асадов -> key_shaper + разбор дампа В-04
+  chooseBy(story, /клетку Фарадея/i);
+  chooseBy(story, /Постучать/i);
+  chooseBy(story, /Принять шейпер/i);
+  assert.equal(story.variablesState['key_shaper'], true);
+  chooseBy(story, /буфера? «В-04»/i);
+  chooseBy(story, /сырого буфера/i);
+  assert.equal(story.variablesState['ch02_dump_analyzed'], true);
+  chooseBy(story, /Вернуться к коридору/i);
+
+  // Ветка 3: Нора Хаген -> ch02_hagen_debris
+  chooseBy(story, /Норе Хаген/i);
+  chooseBy(story, /Понаблюдать/i);
+  chooseBy(story, /Задать вопрос/i);
+  chooseBy(story, /не давить/i);
+  assert.equal(story.variablesState['ch02_hagen_debris'], true);
+  chooseBy(story, /Вернуться к коридору/i);
+
+  // Переход к учебному сбою в секторе 4 -> встреча и bit_a = 1
+  chooseBy(story, /учебному сбою/i);
+  chooseBy(story, /аварийный ключ радиаторов/i);
+  chooseBy(story, /с Давидом/i);
+  chooseBy(story, /переборке экранированной/i);
+  chooseBy(story, /Войти в экранированную/i);
+  chooseBy(story, /bit_a = 1/i);
+  assert.equal(story.variablesState['bit_a'], 1);
+  chooseBy(story, /Подняться обратно/i);
+  chooseBy(story, /торцевого иллюминатора/i);
+  chooseBy(story, /Подвести итог/i);
+  chooseBy(story, /Трафик и Лобби/i);
+  assert.equal(story.variablesState['level_num'], 3);
+});
+
+test('Право Подписи: полное прохождение Главы III (оптика, Арбитраж, салоны, голосование SLA и вызов Кляйна)', () => {
+  const story = loadStory();
+  story.variablesState['bit_a'] = 1;
+  story.variablesState['key_sig'] = true;
+  story.variablesState['key_dump'] = true;
+  story.variablesState['key_shaper'] = true;
+  story.variablesState['key_rad'] = true;
+  story.ChoosePathString('rts_ch03_start');
+  story.ContinueMaximally();
+  chooseBy(story, /стеклянной балки/i);
+  chooseBy(story, /Осмотреть направления/i);
+  chooseBy(story, /первый шаг/i);
+
+  // Ветка 1: оптика -> зеркало -> шейпер
+  chooseBy(story, /Оптический зал/i);
+  chooseBy(story, /досье «Комплаенса»/i);
+  chooseBy(story, /прогнать шейпер/i);
+  assert.equal(story.variablesState['ch03_shaper_used'], true);
+  chooseBy(story, /Выйти из оптического/i);
+
+  // Ветка 2: Арбитраж -> Бланш отказ
+  chooseBy(story, /Антимонопольный Арбитраж/i);
+  chooseBy(story, /задержку лечения Варгаса/i);
+  chooseBy(story, /Выйти в коридор к Артуру/i);
+  chooseBy(story, /Отказать и прямо предупредить/i);
+  chooseBy(story, /Вернуться к развилке/i);
+
+  // Голосование -> пинг Кляйна -> Елена -> итог -> Глава IV
+  chooseBy(story, /голосованию по меморандуму/i);
+  assert.equal(story.variablesState['ch03_vote_result'], 'charter');
+  chooseBy(story, /Выйти в коридор сразу после/i);
+  chooseBy(story, /уведомление «Вектор-Мед»/i);
+  chooseBy(story, /Найти Елену/i);
+  chooseBy(story, /последние указания Елены/i);
+  chooseBy(story, /Подвести итог/i);
+  chooseBy(story, /Лизинг Тела/i);
+  assert.equal(story.variablesState['level_num'], 4);
+});

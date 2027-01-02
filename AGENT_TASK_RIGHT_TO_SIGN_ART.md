@@ -1,0 +1,135 @@
+# БОЛЬШОЕ ТЕХНИЧЕСКОЕ ЗАДАНИЕ: Генерация и установка всех 48 артов Книги V «Право Подписи» (`right-to-sign`, 2222 год)
+
+> Этот файл подготовлен как **самодостаточная инструкция** для генерации изображений (в Gemini / Midjourney / Flux / Яндекс Браузере / через ИИ-агента, управляющего ноутбуком) и безопасной установки всех **48 уникальных 35мм-иллюстраций** в проект **Story Vault** (`D:\Рабочий стол\Проекты\Infernos\Ashes-of-Inferno`).
+>
+> **Почему отдельным файлом:** на 2027-01-02 11:40 МСК бесплатные API-лимиты временно исчерпаны:
+> - Cloudflare Workers AI (`flux-2-klein-9b` / `flux-1-schnell` / `lucid-origin` / `phoenix-1.0`): `HTTP 429` (`10,000 neurons exhausted`).
+> - Встроенный `image-generator` (Nano Banana): `HTTP 429` (`quota reset after 54h12m21s`).
+> - NVIDIA NIM (`flux-3-image-klein`): `CONTENT_FILTERED`.
+> - AI Horde (`Flux.1-Schnell`): очередь `pos=1351` (`~18 мин` на 1 кадр).
+
+---
+
+## 1. Куда точно класть файлы и какие форматы нужны
+
+**Базовая папка проекта:**
+`D:\Рабочий стол\Проекты\Infernos\Ashes-of-Inferno`
+
+| Тип | Папка назначения | Формат и размер | Оптимизация `ffmpeg` |
+| :--- | :--- | :--- | :--- |
+| **Обложка (1 шт.)** | `public/assets/shared/cover_right_to_sign.jpg` | **16:9**, JPG **`1280×720`** | `-vf "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720" -q:v 4` |
+| **Локации и финалы (31 шт.)** | `public/assets/books/right-to-sign/places/<key>.jpg` | **16:9**, JPG **`1280×720`** | `-vf "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720" -q:v 4` |
+| **Портреты (16 шт.)** | `public/assets/books/right-to-sign/portraits/<key>.jpg` | **3:4**, JPG **`640×854`** | `-vf "scale=640:854:force_original_aspect_ratio=increase,crop=640:854" -q:v 4` |
+
+> **ВАЖНО:** Не запекайте блюр, рамки или виньетки в JPG! В движке **Story Vault** уже настроена динамическая тема **`.cobalt-theme`** (графит `#070a0f`, титан `#8fa6ba`, натриевый янтарь `#d48f3e`, телеметрическая SVG-сетка, многоступенчатый блюр `1.1 / 2.2 / 3.5 / 0 px` и двойная цинк-янтарная рамка портретов). Картинки должны быть **чистыми реалистичными 35мм-фотографиями**.
+
+---
+
+## 2. Единый художественный стиль и жёсткий чек-лист отбраковки
+
+**Эталон настроения:** *NASA ISS real photography + The Expanse + Andor + Interstellar*, съёмка на плёнку **35mm Kodak Vision3 500T**, естественное зерно, утилитарная инженерная правда 2222 года: матовый титан, графит, потёртый анодированный алюминий, кабели, термоэкраны MLI, иней на шлюзах, холодный белый LED `4500K` и редкий натриевый янтарь `2400K`.
+
+**Если на картинке есть хотя бы одно из этого — ПЕРЕГЕНЕРИРОВАТЬ:**
+1. Любой розовый, фиолетовый или кислотно-голубой киберпанк-неон.
+2. Летающие машины, неоновые иероглифы, голографические девушки, аниме/мультяшность.
+3. Любой читаемый текст, буквы, логотипы, интерфейсы HUD, водяные знаки, рамки.
+4. Фэнтези-атрибуты: мечи, плащи, руны, светящиеся кристаллы, магия.
+5. На **локациях (16:9)**: крупные люди на переднем плане (допускаются только крошечные далёкие силуэты для масштаба).
+6. На **портретах (3:4)**: обрезанная голова, лицо НЕ в верхней трети, лишние руки/пальцы, глянцевая «кукольная» кожа.
+
+---
+
+## 3. ПРИОРИТЕТ 1 — Обложка + Глава I «Исполняющий обязанности» (уже написана! — **13 ассетов**)
+
+### 3.1. Обложка (`public/assets/shared/`)
+1. **`cover_right_to_sign.jpg`** (16:9, `1280×720`)
+   > Wide 16:9 cinematic 35mm photograph from low Earth orbit, massive rotating double-ring space station Zenith-0 silhouetted against Earth's thin slate-blue atmospheric limb, four huge dark titanium thermal radiator wings glowing faintly dull cherry-amber in shadow, crisp sunlit aluminum truss hub, realistic NASA ISS engineering detail, deep graphite space backdrop, subtle Kodak Vision3 film grain, zero neon, no text, no logos
+
+### 3.2. Локации Главы I (`public/assets/books/right-to-sign/places/`, 16:9, `1280×720`)
+2. **`rts_zenit_exterior.jpg`** — Внешний вид орбитальной столицы «Зенит-0» (2 400 км)
+   > Wide 16:9 realistic orbital photography of a twin rotating torus space city Zenith-0 at 2400 km altitude, matte titanium Whipple shields, docked cargo tugs at the zero-g hub, curved solar wings and radiator arrays, Earth curvature below muted overcast steel-blue, 35mm film grain, harsh natural sunlight and deep graphite shadows, zero neon, no text
+3. **`rts_ring_a_atrium.jpg`** — Атриум Кольца A Президиума (`0,78 g`, пол загибается вверх)
+   > Wide 16:9 architectural 35mm interior of a calm high-trust orbital government atrium, gently upward-curving corridor floor revealing centrifugal torus geometry, dark brushed basalt and matte titanium ribs, tall armored viewport showing Earth's thin slate-blue limb, muted sodium-amber floor strips, cool diffused ceiling light, empty quiet morning atmosphere, realistic wear, zero neon, no text
+4. **`rts_boardroom_sla.jpg`** — Зал заседаний Большой Пятёрки (5 больших кресел + 1 маленькое)
+   > Wide 16:9 austere corporate boardroom inside a rotating space station, long matte dark slate conference table with recessed metallic hardware token slots, five minimalist black leather executive chairs and one noticeably lower narrow chair at the far end, tall armored window showing dark orbit and Earth edge, overcast cold white skylight panels, subtle condensation lines on reinforced glass, graphite and muted zinc palette, photorealistic 35mm film, zero neon, no text
+5. **`rts_airlock_b04.jpg`** — Стыковочный шлюз «В-04» (место инцидента родителей)
+   > Wide 16:9 industrial spacecraft airlock vestibule interior, heavy bolted circular titanium hatch sealed with four locking bars and faded orange security tape, mechanical analog pressure gauges, scuffed yellow-amber caution paint faded by wear, braided umbilical hoses clamped to bulkheads, faint frost condensation near valve seals, harsh cold 4500K utility LED lighting with one dim amber status lamp, authentic NASA The Expanse realism, 35mm grain, no text
+
+### 3.3. Портреты Главы I (`public/assets/books/right-to-sign/portraits/`, 3:4, `640×854`)
+6. **`rts_max.jpg`** — Макс Вернер (26, ГГ, и.о. куратора Хартии)
+   > Vertical 3:4 cinematic 35mm portrait of a 26-year-old European man, tired intelligent grey-brown eyes, slight dark circles, tailored dark charcoal wool-synthetic junior advisor collar jacket without ties or badges, tiny brushed titanium medical seam subtly visible near wrist/neck edge, face in upper third, cold slate rim light, dark orbital corridor bokeh, zero neon, no text
+7. **`rts_elena.jpg`** — Елена Сторм (34, старший секретарь Президиума)
+   > Vertical 3:4 35mm portrait of a poised 34-year-old European senior executive secretary woman, dark hair neatly pulled back, observant guarded gaze, minimalist dark slate structured high-collar blazer, subtle fatigue under eyes, cool overcast corridor light, face in upper third, dark neutral background
+8. **`rts_laurens.jpg`** — Виктор Лауренс (64, CEO «Гелиос-Грид»)
+   > Vertical 3:4 35mm portrait of a formidable 64-year-old energy corporation CEO, swept silver hair, cold pragmatic half-smile, impeccably cut obsidian textured suit with dark titanium collar clasp, moody dark boardroom shadows, face in upper third
+9. **`rts_naoko.jpg`** — Наоко Танака (51, CEO «АкваСинтез»)
+   > Vertical 3:4 35mm portrait of a serene 51-year-old Japanese woman CEO, precision-cut dark bob with subtle grey strands, polite unreadable expression, tailored deep slate silk-matte coat, cool white diffused top light, minimalist dark architectural bokeh, face in upper third
+10. **`rts_klein.jpg`** — д-р Маркус Кляйн (58, CEO «Вектор-Мед»)
+    > Vertical 3:4 35mm portrait of a 58-year-old German biotech executive, gaunt sharp face, faint hairline titanium seam along right cheekbone and jaw suggesting medical prosthesis, high-collared stark charcoal clinical coat, cold steel rim light, dark background, face in upper third
+11. **`rts_chen.jpg`** — Саймон Чен (44, CEO «Кворум-Нет»)
+    > Vertical 3:4 35mm portrait of a 44-year-old East Asian systems architect CEO, minimalist rimless titanium glasses without glare, intense detached gaze, sleek matte black technical jacket, muted cold data-hall lighting, zero neon, face in upper third
+12. **`rts_irina.jpg`** — Ирина Коваль (49, CEO «Перигей» на канале с Луны)
+    > Vertical 3:4 35mm portrait of a tough 49-year-old Eastern European aerospace CEO raised on the Moon, short blonde-grey hair, candid hard gaze, dark utilitarian flight-executive jacket with scuffed zipper over dark turtleneck, crisp side lighting, dim lunar bulkhead bokeh, face in upper third
+13. **`rts_blanche.jpg`** — Артур Бланш (39, корпоративный юрист-лоббист)
+    > Vertical 3:4 35mm portrait of a smooth 39-year-old corporate lobbyist lawyer, impeccably shaved, courteous practiced smile that does not reach the eyes, tailored navy-charcoal wool coat, soft low-key office shadows, face in upper third
+
+---
+
+## 4. ПРИОРИТЕТ 2 — Глава II «Теневая Сторона» (уже написана! — **7 ассетов**)
+
+### 4.1. Локации Главы II (`public/assets/books/right-to-sign/places/`, 16:9)
+14. **`rts_zero_g_hub.jpg`** — Ось `0 g` · деротирующий лифт и доки
+    > Wide 16:9 cylindrical zero-gravity station axis tunnel, padded blue and amber handrail bars bolted along titanium trusses, floating tether straps, magnetic transfer ring airlock at center, cold 4500K maintenance lights with single warm amber status beacon, realistic wear marks, 35mm film grain, no text
+15. **`rts_radiator_wing.jpg`** — Южные радиаторы «Зенита-0» (вишнёвый ИК-отлив)
+    > Wide 16:9 external spacewalk view along colossal black carbon-titanium heat radiator panels extending from an orbital truss, subtle dull cherry-amber infrared warmth at the manifold base, Earth terminator horizon in distance, crisp starless vacuum blacks, utilitarian pipes and coolant valves, realistic NASA photography, no text
+16. **`rts_chevron_workshop.jpg`** — Мастерская профсоюза «Шеврон-0»
+    > Wide 16:9 cramped orbital maintenance workshop in low-gravity module, Velcro tool walls, thermal paste tubes, cracked polycarbonate helmet faceplate resting on bench, scuffed composite panels, muted tungsten clamp lamp casting long shadows, lived-in industrial realism, 35mm grain, no text
+17. **`rts_null_bunker.jpg`** — Клетка Фарадея «Нулевых» (укрытие Тимура Асадова)
+    > Wide 16:9 clandestine Faraday-shielded server room hidden behind station hull ribs, bare copper grounding mesh lining the walls and hatch, patched fiber-optic bundles, stripped monochrome green-grey oscilloscope screen without readable text, cool slate darkness lit by one low amber work lamp, gritty hard sci-fi realism, no neon
+18. **`rts_orbdozor_tug.jpg`** — Пост и буксир «ОрбДозора» на дежурстве
+    > Wide 16:9 realistic orbital utility tug spacecraft maneuvering beside a debris cage near Earth's horizon, thrusters venting faint cold gas puffs, scarred matte grey-white thermal blankets, long magnetic grapple arm, camera mounted on exterior boom, NASA realism, 35mm grain, no text
+
+### 4.2. Портреты Главы II (`public/assets/books/right-to-sign/portraits/`, 3:4)
+19. **`rts_david.jpg`** — Давид Коэн (41, главный инженер радиаторов, «Шеврон-0»)
+    > Vertical 3:4 35mm portrait of a weathered 41-year-old orbital radiator chief engineer, short salt-and-pepper hair, practical dark grey insulated jumpsuit with unfastened collar and grease-smudged harness strap, steady amber worklight rim, dark mechanical bulkhead bokeh, face in upper third
+20. **`rts_timur.jpg`** — Тимур Асадов (31, бывший аналитик `Комплаенса`, «Нулевой»)
+    > Vertical 3:4 35mm portrait of a 31-year-old Central Asian former data analyst turned off-grid tech, lean angular face, short beard, worn graphite canvas jacket with copper-braided lanyard, subdued slate lighting with faint amber side glow, dark Faraday room bokeh, face in upper third
+21. **`rts_nora.jpg`** — Капитан Нора Хаген (43, командир буксирного звена `ОрбДозор`)
+    > Vertical 3:4 35mm portrait of a 43-year-old Scandinavian orbital tug commander woman, short windswept dark blonde hair, resolute calm gaze, heavy dark slate pressure-suit neck ring and utility harness, cool metallic bulkhead bokeh, face in upper third
+
+*(Итого на Главы I–II вместе с обложкой: **21 ассет** — 1 обложка + 9 локаций + 11 портретов!)*
+
+---
+
+## 5. ПРИОРИТЕТ 3 — Глава III «Трафик и Лобби» (уже написана! — **+2 новые локации**)
+
+*(Портреты Саймона Чена, Артура Бланша, Виктора Лауренса, Наоко Танаки, Ирины Коваль, Елены Сторм и д-ра Маркуса Кляйна уже входят в Приоритет 1! Для Главы III нужно сгенерировать **2 новых фона** 16:9 `1280×720` в `public/assets/books/right-to-sign/places/` — и опционально 1 доп. портрет `rts_broker.jpg` или использовать нейтральный `ID`.)*
+
+22. **`rts_quorum_stack.jpg`** — Серверный стек «Кворум-Нет» (уровень `0-B`, чёрный анодированный алюминий, жидкий хладагент)
+    > Wide 16:9 monumental zero-g optical data hall inside Zenith-0 station, towering symmetrical racks of matte black anodized compute blades bathed in faint cool-white 4500K maintenance glow, transparent thick liquid-coolant manifolds running beneath floor grating into darkness, stark industrial silence, zero neon blue or pink cyberpunk clichés, subtle condensation mist, 35mm film grain, no text
+23. **`rts_atacama_relay.jpg`** — Оптический гребень Атакама (лазерная башня в горах Чили)
+    > Wide 16:9 twilight photograph of high-altitude desert laser communication domes on a barren Chilean mountain ridge, thin dry dust haze, concrete bunker slabs, steel perimeter fence, dim sodium-amber security lamps, deep indigo-graphite dusk sky, NASA/Andor grounded realism, 35mm film grain, no text, no neon
+
+*(Итого на Главы I–III вместе с обложкой: **23 ассета** — 1 обложка + 11 локаций + 11 портретов!)*
+
+---
+
+## 6. ПРИОРИТЕТ 4 — Главы IV–VIII и 8 финалов `000..111` (остальные **25 ассетов**)
+
+Полные тексты промтов для оставшихся локаций (`rts_ring_b_corridor`, `rts_vector_clinic`, `rts_underground_bypass`, `rts_shackleton_rim`, `rts_mass_driver`, `rts_shackleton_gallery`, `rts_meridian_mars`, `rts_quartz_vault`, `rts_rotterdam_dam`, `rts_malacca_raft`, `rts_l4_drydock`, `rts_charter_hall`), 8 финалов (`rts_end_000..rts_end_111`) и 5 портретов (`rts_anna`, `rts_heinrich`, `rts_oleg`, `rts_sofia`, `rts_lidia`) лежат в `IMAGE_PROMPTS_RIGHT_TO_SIGN.md` в корне репозитория.
+
+---
+
+## 7. После того как файлы будут скачаны — что сделать
+
+1. Проверить и сжать все файлы через `ffmpeg` (в папке `public/assets/shared/` и `public/assets/books/right-to-sign/{places,portraits}/`).
+2. Зарегистрировать все новые ключи в `public/assets/manifest.json` (`places` и `portraits` с русскими `name` и `role`).
+3. Заменить временный `# bg: library_hero` на настоящие ключи `# bg: rts_*` и добавить `# portrait: rts_*` в диалоги Глав I–III (`story/books/right-to-sign/chapters/ch01/`, `ch02/`, `ch03/`), обновить `coverBgKey` и `menuHeroKey` на `cover_right_to_sign`.
+4. Прогнать полную проверку:
+   ```powershell
+   npm run test:engine
+   npm run test:audit
+   npx tsc -b; npx vite build
+   npm run test:e2e:rts
+   ```
+5. Осмотреть свежие скриншоты глазами и закоммитить.
