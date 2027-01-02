@@ -46,6 +46,16 @@ test('Право Подписи: вектор 2³ честно маршрути�
     assert.equal(story.variablesState['ending_id'], expected, `Ожидался финал ${expected}`);
     assert.equal(story.variablesState['game_completed'], true);
     assert.ok(text.includes(expected), `Текст финала не содержит код ${expected}`);
+    // Проверяем все 3 экрана финала (Экран 1 -> Часть II -> Эпилог -> DONE)
+    assert.equal(story.currentChoices.length, 1, `Финал ${expected}: ожидался переход к Части II`);
+    story.ChooseChoiceIndex(0);
+    const part2 = story.ContinueMaximally();
+    assert.ok(part2.trim().length > 80, `Пустая Часть II в финале ${expected}`);
+    assert.equal(story.currentChoices.length, 1, `Финал ${expected}: ожидался переход к Эпилогу`);
+    story.ChooseChoiceIndex(0);
+    const epilogue = story.ContinueMaximally();
+    assert.ok(epilogue.includes(expected), `Эпилог финала ${expected} не содержит код ${expected}`);
+    assert.equal(story.currentChoices.length, 0, `Финал ${expected}: после эпилога должен быть DONE`);
   }
 });
 
@@ -410,4 +420,22 @@ test('Право Подписи: полное прохождение Главы 
   chooseBy(story, /Подвести итог/i);
   chooseBy(story, /Коммит в Прод/i);
   assert.equal(story.variablesState['level_num'], 8);
+});
+
+test('Право Подписи: полное прохождение Главы VIII (Фаза 1, сводка, тихая пауза -> финал 111 из 3 экранов)', () => {
+  const story = loadStory();
+  story.variablesState['bit_a'] = 1;
+  story.variablesState['bit_b'] = 1;
+  story.variablesState['bit_c'] = 1;
+  story.ChoosePathString('rts_ch08_start');
+  story.ContinueMaximally();
+  chooseBy(story, /Запустить Фазу 1/i);
+  chooseBy(story, /технической сводкой/i);
+  chooseBy(story, /тихой стены памяти/i);
+  chooseBy(story, /Зафиксировать коммит/i);
+  assert.equal(story.variablesState['ending_id'], '111');
+  assert.equal(story.variablesState['game_completed'], true);
+  chooseBy(story, /Часть II/i);
+  chooseBy(story, /личный эпилог/i);
+  assert.equal(story.currentChoices.length, 0);
 });

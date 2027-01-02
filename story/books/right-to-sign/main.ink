@@ -172,6 +172,18 @@ INCLUDE chapters/ch07/05_vargas_ruling.ink
 INCLUDE chapters/ch07/05b_ch07_aftermath.ink
 INCLUDE chapters/ch07/05c_elena_parents_memory.ink
 INCLUDE chapters/ch07/06_ch07_summary.ink
-INCLUDE chapters/ch08_commit_prod.ink
+INCLUDE chapters/ch08/00_commit_console.ink
+INCLUDE chapters/ch08/01_two_phase_vote.ink
+INCLUDE chapters/ch08/02a_technical_readout.ink
+INCLUDE chapters/ch08/02_final_walk.ink
+INCLUDE chapters/ch08/03_route_ending.ink
+INCLUDE chapters/ch08/end_000_quiet_sla.ink
+INCLUDE chapters/ch08/end_001_orbital_oligarchy.ink
+INCLUDE chapters/ch08/end_010_transparent_monolith.ink
+INCLUDE chapters/ch08/end_011_open_space.ink
+INCLUDE chapters/ch08/end_100_hard_mandate.ink
+INCLUDE chapters/ch08/end_101_vacuum_republic.ink
+INCLUDE chapters/ch08/end_110_hard_fork.ink
+INCLUDE chapters/ch08/end_111_beyond_ping.ink
 
 -> rts_ch01_start
