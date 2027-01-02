@@ -1,7 +1,7 @@
 === rts_ch02_start ===
 # format: spread
-# spread_title: Глава II · Теневая Сторона
-# spread_subtitle: Бит 001 · Зенит-0, Ось 0 g и радиаторы
+# chapter: Глава II · Теневая Сторона
+# subtitle: Бит 001 · Зенит-0, Ось 0 g и радиаторы
 # bg: library_hero
 # music: rts_deep
 # unlock_codex: rts_place_zenit_rad_ring

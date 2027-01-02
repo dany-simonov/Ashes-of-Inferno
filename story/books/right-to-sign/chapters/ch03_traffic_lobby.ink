@@ -1,7 +1,7 @@
 === rts_ch03_start ===
 # format: spread
-# spread_title: Глава III · Трафик и Лобби
-# spread_subtitle: Бит 010 · Стек «Кворум-Нет»
+# chapter: Глава III · Трафик и Лобби
+# subtitle: Бит 010 · Стек «Кворум-Нет»
 # bg: library_hero
 # music: rts_lobby
 # unlock_codex: rts_case_silent_tuesday

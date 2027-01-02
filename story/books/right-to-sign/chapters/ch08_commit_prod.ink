@@ -1,7 +1,7 @@
 === rts_ch08_start ===
 # format: spread
-# spread_title: Глава VIII · Коммит в Прод
-# spread_subtitle: Бит 111 · Зал Хартии
+# chapter: Глава VIII · Коммит в Прод
+# subtitle: Бит 111 · Зал Хартии
 # bg: library_hero
 # music: rts_finale
 # unlock_codex: rts_mem_zenit_day
@@ -41,8 +41,8 @@
 
 === rts_end_000 ===
 # format: spread
-# spread_title: Финал 000 · Тихий SLA
-# spread_subtitle: Закрытый корпоративный порядок
+# chapter: Финал 000 · Тихий SLA
+# subtitle: Закрытый корпоративный порядок
 # bg: library_hero
 # music: rts_finale
 ~ ending_id = "000"
@@ -53,8 +53,8 @@
 
 === rts_end_001 ===
 # format: spread
-# spread_title: Финал 001 · Орбитальная Олигархия
-# spread_subtitle: Корпоративный сдвиг на Луну
+# chapter: Финал 001 · Орбитальная Олигархия
+# subtitle: Корпоративный сдвиг на Луну
 # bg: library_hero
 # music: rts_finale
 ~ ending_id = "001"
@@ -65,8 +65,8 @@
 
 === rts_end_010 ===
 # format: spread
-# spread_title: Финал 010 · Прозрачный Монолит
-# spread_subtitle: Власть удержана, но код открыт
+# chapter: Финал 010 · Прозрачный Монолит
+# subtitle: Власть удержана, но код открыт
 # bg: library_hero
 # music: rts_finale
 ~ ending_id = "010"
@@ -77,8 +77,8 @@
 
 === rts_end_011 ===
 # format: spread
-# spread_title: Финал 011 · Открытый Космос
-# spread_subtitle: Свободные протоколы вне Земли
+# chapter: Финал 011 · Открытый Космос
+# subtitle: Свободные протоколы вне Земли
 # bg: library_hero
 # music: rts_finale
 ~ ending_id = "011"
@@ -89,8 +89,8 @@
 
 === rts_end_100 ===
 # format: spread
-# spread_title: Финал 100 · Жёсткий Мандат
-# spread_subtitle: Возврат власти Конфедерации
+# chapter: Финал 100 · Жёсткий Мандат
+# subtitle: Возврат власти Конфедерации
 # bg: library_hero
 # music: rts_finale
 ~ ending_id = "100"
@@ -101,8 +101,8 @@
 
 === rts_end_101 ===
 # format: spread
-# spread_title: Финал 101 · Республика Вакуума
-# spread_subtitle: Союз Конфедерации и «Шеклтона»
+# chapter: Финал 101 · Республика Вакуума
+# subtitle: Союз Конфедерации и «Шеклтона»
 # bg: library_hero
 # music: rts_finale
 ~ ending_id = "101"
@@ -113,8 +113,8 @@
 
 === rts_end_110 ===
 # format: spread
-# spread_title: Финал 110 · Хард-Форк Хартии
-# spread_subtitle: Открытый перезапуск на «Зените-0»
+# chapter: Финал 110 · Хард-Форк Хартии
+# subtitle: Открытый перезапуск на «Зените-0»
 # bg: library_hero
 # music: rts_finale
 ~ ending_id = "110"
@@ -125,8 +125,8 @@
 
 === rts_end_111 ===
 # format: spread
-# spread_title: Финал 111 · За Пределом Пинга
-# spread_subtitle: Полный пересмотр архитектуры 2222
+# chapter: Финал 111 · За Пределом Пинга
+# subtitle: Полный пересмотр архитектуры 2222
 # bg: library_hero
 # music: rts_finale
 ~ ending_id = "111"

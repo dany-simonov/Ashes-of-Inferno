@@ -1,7 +1,7 @@
 === rts_ch05_start ===
 # format: spread
-# spread_title: Глава V · Кратер Шеклтон
-# spread_subtitle: Бит 100 · Луна (0,165 g · пинг 1,28 с)
+# chapter: Глава V · Кратер Шеклтон
+# subtitle: Бит 100 · Луна (0,165 g · пинг 1,28 с)
 # bg: library_hero
 # music: rts_mars
 # unlock_codex: rts_case_shackleton_strike

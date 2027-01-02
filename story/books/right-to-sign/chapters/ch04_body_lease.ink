@@ -1,7 +1,7 @@
 === rts_ch04_start ===
 # format: spread
-# spread_title: Глава IV · Лизинг Тела
-# spread_subtitle: Бит 011 · Кольцо B и клиника «Вектор-Мед»
+# chapter: Глава IV · Лизинг Тела
+# subtitle: Бит 011 · Кольцо B и клиника «Вектор-Мед»
 # bg: library_hero
 # music: rts_pulse
 # unlock_codex: rts_charter_art_31

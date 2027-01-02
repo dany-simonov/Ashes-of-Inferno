@@ -114,10 +114,15 @@ try {
   await page.getByRole('button', { name: /Начать чтение/i }).click();
   await page.waitForTimeout(800);
   const ch1Audio = await page.evaluate(() => window.__storyVaultAudio?.());
-  if (!ch1Audio?.currentTrackSrc?.includes('rts_corp')) {
-    errors.push(`Expected rts_corp in Ch I opening, got: ${JSON.stringify(ch1Audio)}`);
+  if (!ch1Audio?.currentTrackSrc?.includes('rts_deep')) {
+    errors.push(`Expected rts_deep in Ch I opening, got: ${JSON.stringify(ch1Audio)}`);
   }
-  await page.screenshot({ path: path.join(outDir, '06_rts_ch01_stub.png') });
+  await page.screenshot({ path: path.join(outDir, '06_rts_ch01_opening.png') });
+
+  // Advance to Elena Storm dialogue to verify # speaker: + # speaker_role: rendering
+  await page.getByRole('button', { name: /Елену Сторм/i }).click();
+  await page.waitForTimeout(700);
+  await page.screenshot({ path: path.join(outDir, '06b_rts_elena_dialogue.png') });
 
   await page.locator('button[title*="Состояние"]').first().click();
   await page.waitForTimeout(500);

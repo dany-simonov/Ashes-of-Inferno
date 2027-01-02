@@ -1,7 +1,7 @@
 === rts_ch07_start ===
 # format: spread
-# spread_title: Глава VII · Шлюз Перекрыт
-# spread_subtitle: Бит 110 · Чрезвычайное положение на «Зените-0»
+# chapter: Глава VII · Шлюз Перекрыт
+# subtitle: Бит 110 · Чрезвычайное положение на «Зените-0»
 # bg: library_hero
 # music: rts_crisis
 # unlock_codex: rts_tech_aerogel_whipple

@@ -33,6 +33,20 @@ VAR rep_quorum = 0
 VAR rep_perigee = 0
 VAR debt_compromat = 0
 
+// Флаги Главы I («Исполняющий обязанности»)
+VAR ch01_done_atrium = false
+VAR ch01_done_b04 = false
+VAR ch01_done_dossier = false
+VAR ch01_visits = 0
+VAR ch01_log_read = false
+VAR ch01_blanche_signed = false
+VAR ch01_blanche_warned = false
+VAR ch01_showed_dump = false
+VAR ch01_cited_charter = false
+VAR ch01_kept_cool = false
+VAR ch01_nm6_refused = false
+VAR ch01_koval_respect = false
+
 // Кодекс и финал
 VAR codex_unlocked = ""
 VAR ending_id = ""

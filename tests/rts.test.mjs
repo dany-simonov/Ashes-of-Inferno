@@ -49,13 +49,46 @@ test('Право Подписи: вектор 2³ честно маршрути�
   }
 });
 
-test('Право Подписи: сквозное прохождение и roundtrip сохранения', () => {
+test('Право Подписи: полное прохождение Главы I с Укусом Компромата № 1 и roundtrip', () => {
   const story = loadStory();
   story.ContinueMaximally();
-  assert.ok(story.currentChoices.length >= 1);
+  // Вход и получение токена от Елены
   story.ChooseChoiceIndex(0);
   story.ContinueMaximally();
-  assert.equal(story.variablesState['compromat'], 1);
+  assert.equal(story.variablesState['key_sig'], true);
+
+  // Выбор молча принять токен -> хаб утра
+  story.ChooseChoiceIndex(1);
+  story.ContinueMaximally();
+  story.ChooseChoiceIndex(0); // Посмотреть направления
+  story.ContinueMaximally();
+
+  // Ветка 2: Шлюз «В-04» (через транзитный вагон)
+  story.ChooseChoiceIndex(1);
+  story.ContinueMaximally();
+  story.ChooseChoiceIndex(0); // Выйти у перехода
+  story.ContinueMaximally();
+  story.ChooseChoiceIndex(1); // Снять буфер осторожно
+  story.ContinueMaximally();
+  assert.equal(story.variablesState['key_dump'], true);
+  story.ChooseChoiceIndex(0); // Разобрать кривую
+  story.ContinueMaximally();
+  story.ChooseChoiceIndex(0); // Вернуться в хаб
+  story.ContinueMaximally();
+
+  // Идём в предбанник -> Артур Бланш -> Зал Совета -> Перерыв -> Раунд 2 -> Укус № 1
+  let steps = 0;
+  while (story.currentChoices.length > 0 && steps < 18) {
+    const ch = story.currentChoices;
+    const goBoardroom = ch.findIndex((c) => /залу заседаний|Довольно/i.test(c.text));
+    story.ChooseChoiceIndex(goBoardroom >= 0 ? goBoardroom : 0);
+    story.ContinueMaximally();
+    if (story.variablesState['compromat'] === 1) break;
+    steps++;
+  }
+
+  assert.equal(story.variablesState['compromat'], 1, 'Должен сработать Укус Компромата № 1');
+  assert.equal(story.variablesState['debt_compromat'], 1);
 
   const saved = story.state.ToJson();
   const restored = loadStory();

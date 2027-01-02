@@ -1,7 +1,7 @@
 === rts_ch06_start ===
 # format: spread
-# spread_title: Глава VI · Пакет с Марса
-# spread_subtitle: Бит 101 · Задержка 14 мин 18 с
+# chapter: Глава VI · Пакет с Марса
+# subtitle: Бит 101 · Задержка 14 мин 18 с
 # bg: library_hero
 # music: rts_mars
 # unlock_codex: rts_charter_art_22
