@@ -76,6 +76,15 @@ VAR ch04_vargas_helped = false
 VAR ch04_klein_scanned = false
 VAR ch04_bite_source = ""
 
+// Флаги Главы V («Кратер Шеклтон»)
+VAR ch05_done_driver = false
+VAR ch05_done_koval = false
+VAR ch05_done_gallery = false
+VAR ch05_visits = 0
+VAR ch05_reverse_done = false
+VAR ch05_koval_pact = false
+VAR ch05_article44_heard = false
+
 // Кодекс и финал
 VAR codex_unlocked = ""
 VAR ending_id = ""

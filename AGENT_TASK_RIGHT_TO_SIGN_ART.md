@@ -132,17 +132,35 @@
 
 ---
 
-## 7. ПРИОРИТЕТ 5 — Главы V–VIII и 8 финалов `000..111` (остальные **21 ассет**)
+## 7. ПРИОРИТЕТ 5 — Глава V «Кратер Шеклтон» (уже написана! — **+4 ассета**)
 
-Полные тексты промтов для оставшихся локаций (`rts_shackleton_rim`, `rts_mass_driver`, `rts_shackleton_gallery`, `rts_meridian_mars`, `rts_quartz_vault`, `rts_rotterdam_dam`, `rts_malacca_raft`, `rts_l4_drydock`, `rts_charter_hall`), 8 финалов (`rts_end_000..rts_end_111`) и 4 портретов (`rts_anna`, `rts_heinrich`, `rts_oleg`, `rts_sofia`) лежат в `IMAGE_PROMPTS_RIGHT_TO_SIGN.md` в корне репозитория.
+### 7.1. Локации Главы V (`public/assets/books/right-to-sign/places/`, 16:9, `1280×720`)
+28. **`rts_shackleton_rim.jpg`** — Гребень кратера Шеклтон на южном полюсе Луны
+    > Wide 16:9 harsh lunar south pole landscape, low razor-sharp grazing sunlight across crater rim dust, permanent pitch-black abyss inside the crater shadow, reinforced regolith-covered dome cluster with communication dish, stark monochrome titanium tones, tiny Earth hanging high above horizon, 35mm film grain, zero neon, no text
+29. **`rts_mass_driver.jpg`** — Электромагнитная катапульта Луны (4,2 км)
+    > Wide 16:9 colossal 4 km electromagnetic launch rail stretching straight up a lunar ridge toward pitch-black sky, superconducting copper-titanium coils, dust-dusted service gantry, dim amber warning strobes along the track, epic hard sci-fi NASA scale, 35mm grain, no text
+30. **`rts_shackleton_gallery.jpg`** — Подповерхностная лавовая галерея Луны
+    > Wide 16:9 vast excavated lava-tube concourse on the Moon, raw dark basalt ceiling braced by sprayed lunar concrete ribs, narrow utilitarian residential doors, water ice transport pipes frosted white, muted zinc lighting, sparse distant worker silhouettes, 35mm film grain, no text
+
+### 7.2. Портрет Главы V (`public/assets/books/right-to-sign/portraits/`, 3:4, `640×854`)
+31. **`rts_oleg.jpg`** — Олег Савин (46, главный диспетчер катапульты «Шеклтона»)
+    > Vertical 3:4 35mm portrait of a 46-year-old Russian lunar mass-driver dispatcher, broad weathered face, faint creases from low-gravity goggles, thick charcoal fleece utility vest, subtle dusty lunar steel bulkhead behind, cool directional light, face in upper third
+
+*(Итого на Главы I–V вместе с обложкой: **31 ассет** — 1 обложка + 17 локаций + 13 портретов!)*
 
 ---
 
-## 8. После того как файлы будут скачаны — что сделать
+## 8. ПРИОРИТЕТ 6 — Главы VI–VIII и 8 финалов `000..111` (остальные **17 ассетов**)
+
+Полные тексты промтов для оставшихся локаций (`rts_meridian_mars`, `rts_quartz_vault`, `rts_rotterdam_dam`, `rts_malacca_raft`, `rts_l4_drydock`, `rts_charter_hall`), 8 финалов (`rts_end_000..rts_end_111`) и 3 портретов (`rts_anna`, `rts_heinrich`, `rts_sofia`) лежат в `IMAGE_PROMPTS_RIGHT_TO_SIGN.md` в корне репозитория.
+
+---
+
+## 9. После того как файлы будут скачаны — что сделать
 
 1. Проверить и сжать все файлы через `ffmpeg` (в папке `public/assets/shared/` и `public/assets/books/right-to-sign/{places,portraits}/`).
 2. Зарегистрировать все новые ключи в `public/assets/manifest.json` (`places` и `portraits` с русскими `name` и `role`).
-3. Заменить временный `# bg: library_hero` на настоящие ключи `# bg: rts_*` и добавить `# portrait: rts_*` в диалоги Глав I–IV (`story/books/right-to-sign/chapters/ch01/`..`ch04/`), обновить `coverBgKey` и `menuHeroKey` на `cover_right_to_sign`.
+3. Заменить временный `# bg: library_hero` на настоящие ключи `# bg: rts_*` и добавить `# portrait: rts_*` в диалоги Глав I–V (`story/books/right-to-sign/chapters/ch01/`..`ch05/`), обновить `coverBgKey` и `menuHeroKey` на `cover_right_to_sign`.
 4. Прогнать полную проверку:
    ```powershell
    npm run test:engine
