@@ -214,16 +214,106 @@
 
 ---
 
-## 11. После того как файлы будут скачаны — что сделать
+## 11. Полная инструкция после скачивания файлов (для ИИ-агента на ноутбуке)
 
-1. Проверить и сжать все файлы через `ffmpeg` (в папке `public/assets/shared/` и `public/assets/books/right-to-sign/{places,portraits}/`).
-2. Зарегистрировать все новые ключи в `public/assets/manifest.json` (`places` и `portraits` с русскими `name` и `role`).
-3. Заменить временный `# bg: library_hero` на настоящие ключи `# bg: rts_*` и добавить `# portrait: rts_*` в диалоги Глав I–VIII (`story/books/right-to-sign/chapters/ch01/`..`ch08/`), обновить `coverBgKey` и `menuHeroKey` на `cover_right_to_sign`.
-4. Прогнать полную проверку:
-   ```powershell
-   npm run test:engine
-   npm run test:audit
-   npx tsc -b; npx vite build
-   npm run test:e2e:rts
-   ```
-5. Осмотреть свежие скриншоты глазами и закоммитить.
+> **ВАЖНО:** Не делать `git commit` и `git push`! Просто аккуратно разложить все 48 файлов, проверить глазами по чек-листу из раздела 2, прописать ссылки, прогнать проверки и выдать отчёт.
+
+### Шаг 1. Подготовка и сжатие через `ffmpeg`
+Создать папки (если не существуют):
+```powershell
+New-Item -ItemType Directory -Force "D:\Рабочий стол\Проекты\Infernos\Ashes-of-Inferno\public\assets\shared" | Out-Null
+New-Item -ItemType Directory -Force "D:\Рабочий стол\Проекты\Infernos\Ashes-of-Inferno\public\assets\books\right-to-sign\places" | Out-Null
+New-Item -ItemType Directory -Force "D:\Рабочий стол\Проекты\Infernos\Ashes-of-Inferno\public\assets\books\right-to-sign\portraits" | Out-Null
+```
+Сжать каждую картинку **без запекания блюра/рамок/виньеток**:
+```powershell
+# Обложка (1 шт., 16:9, 1280×720)
+ffmpeg -y -i "<исходник>" -vf "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720" -q:v 4 "public/assets/shared/cover_right_to_sign.jpg"
+
+# Локации и финалы (31 шт., 16:9, 1280×720)
+ffmpeg -y -i "<исходник>" -vf "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720" -q:v 4 "public/assets/books/right-to-sign/places/<key>.jpg"
+
+# Портреты (16 шт., 3:4, 640×854)
+ffmpeg -y -i "<исходник>" -vf "scale=640:854:force_original_aspect_ratio=increase,crop=640:854" -q:v 4 "public/assets/books/right-to-sign/portraits/<key>.jpg"
+```
+
+### Шаг 2. Итоговая сверка количества файлов на диске
+- `public/assets/shared/cover_right_to_sign.jpg` — **1 файл** (`1280×720`)
+- `public/assets/books/right-to-sign/places/` — **31 файл** (`1280×720`): 23 локации + 8 финалов `rts_end_000..rts_end_111`
+- `public/assets/books/right-to-sign/portraits/` — **16 файлов** (`640×854`)
+- **Всего: 48 файлов**
+
+### Шаг 3. Регистрация в `public/assets/manifest.json`
+Добавить **только после того, как все файлы физически лежат на диске** (тест `tests/engine.test.mjs` проверяет существование каждого пути!).
+
+В секцию `"places"` добавить:
+```json
+    "cover_right_to_sign": "./assets/shared/cover_right_to_sign.jpg",
+    "rts_zenit_exterior": "./assets/books/right-to-sign/places/rts_zenit_exterior.jpg",
+    "rts_ring_a_atrium": "./assets/books/right-to-sign/places/rts_ring_a_atrium.jpg",
+    "rts_boardroom_sla": "./assets/books/right-to-sign/places/rts_boardroom_sla.jpg",
+    "rts_airlock_b04": "./assets/books/right-to-sign/places/rts_airlock_b04.jpg",
+    "rts_zero_g_hub": "./assets/books/right-to-sign/places/rts_zero_g_hub.jpg",
+    "rts_radiator_wing": "./assets/books/right-to-sign/places/rts_radiator_wing.jpg",
+    "rts_chevron_workshop": "./assets/books/right-to-sign/places/rts_chevron_workshop.jpg",
+    "rts_null_bunker": "./assets/books/right-to-sign/places/rts_null_bunker.jpg",
+    "rts_quorum_stack": "./assets/books/right-to-sign/places/rts_quorum_stack.jpg",
+    "rts_atacama_relay": "./assets/books/right-to-sign/places/rts_atacama_relay.jpg",
+    "rts_ring_b_corridor": "./assets/books/right-to-sign/places/rts_ring_b_corridor.jpg",
+    "rts_vector_clinic": "./assets/books/right-to-sign/places/rts_vector_clinic.jpg",
+    "rts_underground_bypass": "./assets/books/right-to-sign/places/rts_underground_bypass.jpg",
+    "rts_shackleton_rim": "./assets/books/right-to-sign/places/rts_shackleton_rim.jpg",
+    "rts_mass_driver": "./assets/books/right-to-sign/places/rts_mass_driver.jpg",
+    "rts_shackleton_gallery": "./assets/books/right-to-sign/places/rts_shackleton_gallery.jpg",
+    "rts_meridian_mars": "./assets/books/right-to-sign/places/rts_meridian_mars.jpg",
+    "rts_quartz_vault": "./assets/books/right-to-sign/places/rts_quartz_vault.jpg",
+    "rts_rotterdam_dam": "./assets/books/right-to-sign/places/rts_rotterdam_dam.jpg",
+    "rts_malacca_raft": "./assets/books/right-to-sign/places/rts_malacca_raft.jpg",
+    "rts_l4_drydock": "./assets/books/right-to-sign/places/rts_l4_drydock.jpg",
+    "rts_orbdozor_tug": "./assets/books/right-to-sign/places/rts_orbdozor_tug.jpg",
+    "rts_charter_hall": "./assets/books/right-to-sign/places/rts_charter_hall.jpg",
+    "rts_end_000": "./assets/books/right-to-sign/places/rts_end_000.jpg",
+    "rts_end_001": "./assets/books/right-to-sign/places/rts_end_001.jpg",
+    "rts_end_010": "./assets/books/right-to-sign/places/rts_end_010.jpg",
+    "rts_end_011": "./assets/books/right-to-sign/places/rts_end_011.jpg",
+    "rts_end_100": "./assets/books/right-to-sign/places/rts_end_100.jpg",
+    "rts_end_101": "./assets/books/right-to-sign/places/rts_end_101.jpg",
+    "rts_end_110": "./assets/books/right-to-sign/places/rts_end_110.jpg",
+    "rts_end_111": "./assets/books/right-to-sign/places/rts_end_111.jpg"
+```
+
+В секцию `"portraits"` добавить:
+```json
+    "rts_max": { "src": "./assets/books/right-to-sign/portraits/rts_max.jpg", "name": "Макс Вернер", "role": "И.о. куратора Хартии" },
+    "rts_anna": { "src": "./assets/books/right-to-sign/portraits/rts_anna.jpg", "name": "Анна Вернер", "role": "Инженер-администратор Хартии" },
+    "rts_heinrich": { "src": "./assets/books/right-to-sign/portraits/rts_heinrich.jpg", "name": "Генрих Вернер", "role": "Конституционный юрист" },
+    "rts_elena": { "src": "./assets/books/right-to-sign/portraits/rts_elena.jpg", "name": "Елена Сторм", "role": "Старший секретарь Президиума" },
+    "rts_david": { "src": "./assets/books/right-to-sign/portraits/rts_david.jpg", "name": "Давид Коэн", "role": "Главный инженер радиаторов · «Шеврон-0»" },
+    "rts_oleg": { "src": "./assets/books/right-to-sign/portraits/rts_oleg.jpg", "name": "Олег Савин", "role": "Главный диспетчер катапульты · «Шеклтон»" },
+    "rts_sofia": { "src": "./assets/books/right-to-sign/portraits/rts_sofia.jpg", "name": "д-р София Морено", "role": "Руководитель форпоста «Меридиан-4»" },
+    "rts_laurens": { "src": "./assets/books/right-to-sign/portraits/rts_laurens.jpg", "name": "Виктор Лауренс", "role": "CEO «Гелиос-Грид»" },
+    "rts_naoko": { "src": "./assets/books/right-to-sign/portraits/rts_naoko.jpg", "name": "Наоко Танака", "role": "CEO «АкваСинтез»" },
+    "rts_klein": { "src": "./assets/books/right-to-sign/portraits/rts_klein.jpg", "name": "д-р Маркус Кляйн", "role": "CEO «Вектор-Мед»" },
+    "rts_chen": { "src": "./assets/books/right-to-sign/portraits/rts_chen.jpg", "name": "Саймон Чен", "role": "CEO «Кворум-Нет»" },
+    "rts_irina": { "src": "./assets/books/right-to-sign/portraits/rts_irina.jpg", "name": "Ирина Коваль", "role": "CEO «Перигей» · Луна" },
+    "rts_blanche": { "src": "./assets/books/right-to-sign/portraits/rts_blanche.jpg", "name": "Артур Бланш", "role": "Корпоративный юрист-лоббист" },
+    "rts_lidia": { "src": "./assets/books/right-to-sign/portraits/rts_lidia.jpg", "name": "Лидия Грей", "role": "Независимый биохирург Кольца B" },
+    "rts_timur": { "src": "./assets/books/right-to-sign/portraits/rts_timur.jpg", "name": "Тимур Асадов", "role": "Бывший аналитик «Комплаенса» · «Нулевой»" },
+    "rts_nora": { "src": "./assets/books/right-to-sign/portraits/rts_nora.jpg", "name": "Нора Хаген", "role": "Капитан буксирного звена «ОрбДозор»" }
+```
+
+### Шаг 4. Привязка в коде и `.ink`-файлах (Глав I–VIII)
+1. В `src/data/books/catalog.ts` и `src/data/books/rightToSign.ts` обновить обложку (`coverBgKey` / `menuHeroKey`) на `"cover_right_to_sign"`, а `bgKey` глав I–VIII на: `rts_ring_a_atrium`, `rts_zero_g_hub`, `rts_quorum_stack`, `rts_ring_b_corridor`, `rts_shackleton_rim`, `rts_meridian_mars`, `rts_radiator_wing`, `rts_charter_hall`.
+2. В `.ink`-файлах `story/books/right-to-sign/chapters/ch01/`..`ch08/` заменить временный `# bg: library_hero` на точные ключи `rts_*` по смыслу каждой сцены (а в `end_000..end_111` — на `rts_end_000..rts_end_111`).
+3. В диалоговых узлах (`# format: dialogue`) добавить `# portrait: rts_*` строго по `# speaker:` (например, `Елена Сторм` → `rts_elena`, `Давид Коэн` → `rts_david`, `Нора Хаген` → `rts_nora`, `Лидия Грей` → `rts_lidia`, `Тимур Асадов` → `rts_timur`, `Олег Савин` → `rts_oleg`, `Ирина Коваль` → `rts_irina`, `София Морено` → `rts_sofia`, `Виктор Лауренс` → `rts_laurens`, `Наоко Танака` → `rts_naoko`, `Маркус Кляйн` → `rts_klein`, `Саймон Чен` → `rts_chen`, `Артур Бланш` → `rts_blanche`).
+   > Для второстепенных спикеров без собственного портрета (например, `Судья Варгас`, `Хендрик ван Дейк`) **не ставить** чужой `# portrait:` — оставить без тега!
+
+### Шаг 5. Проверка (ничего не коммитить!)
+```powershell
+npm run test:engine
+npm run test:audit
+npx tsc -b; npx vite build
+npm run test:e2e:rts
+```
+Ожидаемый результат: `45/45` unit-тестов, `5/5` аудит-скриптов (`0 errors, 0 warnings`), чистая сборка `vite build`, `0` ошибок консоли и `0` упавших запросов в `e2e:rts`.
+В отчёте перечислить: какие файлы перегенерировались (если были браки), сколько файлов в каждой из 3 папок, итог всех 4 команд проверок и подтверждение, что коммит не делался.
